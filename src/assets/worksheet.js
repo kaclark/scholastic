@@ -36,6 +36,7 @@ function show(hash, scroll = false) {
   jump.selectedIndex = index;
   pager.querySelector("label span").textContent = `Exercise ${index + 1} of ${exercises.length}`;
   pager.querySelector("progress").value = index + 1;
+  sheet.dispatchEvent(new CustomEvent("exercise", { detail: exercise }));
   if (scroll && pager.parentElement.getBoundingClientRect().top < 0)
     pager.parentElement.scrollIntoView({ block: "start" });
 }

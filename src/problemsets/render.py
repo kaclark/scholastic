@@ -132,9 +132,9 @@ def lab(key):
     </details>"""
 
 
-def worksheet(num, assignment, solutions):
+def worksheet(num, assignment, solutions, study):
     source = (HERE / "exercises" / f"{num}.typ").read_text()
-    math, defs = typeset(num, source)
+    math, defs = typeset(num, source + "\n" + study.formulas())
     sections = []
     links = []
     labs = []
@@ -181,9 +181,7 @@ def worksheet(num, assignment, solutions):
                 f"""<article id="p{key}">
                   <h3><a href="#p{key}">{label}</a>{badge}</h3>
                   <div class="prompt">{"".join(parts)}</div>{workspace}
-                  <button class="answer" data-answer="{key}" aria-haspopup="dialog" hidden>
-                    <svg class="icon" aria-hidden="true"><use href="#i-sets"/></svg><span>Write answer</span>
-                  </button>
+                  {study.bind(num, key)}
                 </article>"""
             )
         sections.append(
@@ -214,7 +212,7 @@ def worksheet(num, assignment, solutions):
     )
     return f"""{defs}<div class="sheet-intro">
         <p>{count} exercises adapted from Gilbert Strang’s <em>Introduction to Linear Algebra</em>, 4th edition (2009).</p>
-        <div class="downloads"><a href="worksheet-{num}.pdf" target="_blank" rel="noopener">Worksheet PDF</a>{solutions}</div>
+        <div class="downloads"><a href="study-guide.pdf" target="_blank" rel="noopener">Study guide</a><a href="worksheet-{num}.pdf" target="_blank" rel="noopener">Worksheet PDF</a>{solutions}</div>
       </div>
       <div class="worksheet">
         <aside><div class="eyebrow">In this set</div><nav aria-label="Sections">{"".join(links)}</nav>{menu}</aside>
@@ -226,35 +224,53 @@ def worksheet(num, assignment, solutions):
             <progress max="{count}" aria-label="Position in set"></progress>
           </div>
           {"".join(sections)}
+          <div class="answer-home">
+            <div class="answer-panel" hidden>
+              <div class="answer-heading">
+                <svg class="icon" aria-hidden="true"><use href="#i-sets"/></svg>
+                <div><h2 id="answer-title">Your answer</h2><div id="answer-context"></div></div>
+                <button class="study-button" aria-haspopup="dialog">Study more</button>
+                <button class="expand-answer" aria-label="Expand answer editor" title="Expand answer editor">⤢</button>
+              </div>
+              <div class="answer-body">
+                <details class="reference"><summary>Problem statement</summary></details>
+                <div class="answer-tools" role="group" aria-label="Insert Typst">
+                  <button><i aria-hidden="true">x²</i>Inline math</button>
+                  <button><i aria-hidden="true">=</i>Equation</button>
+                  <button><i aria-hidden="true">½</i>Fraction</button>
+                  <button><i aria-hidden="true">[ ]</i>Matrix</button>
+                </div>
+                <div class="answer-panes">
+                  <div class="source-pane">
+                    <label for="answer-source">Typst source</label>
+                    <textarea id="answer-source" spellcheck="false" autocapitalize="off" placeholder="Write your reasoning here…&#10;Use $x^2$ for math."></textarea>
+                  </div>
+                  <div class="preview-pane">
+                    <div class="preview-title">Live preview</div>
+                    <div class="preview" role="status"></div>
+                  </div>
+                </div>
+              </div>
+              <div class="answer-footer"><span class="draft" role="status"></span><button class="done">Done</button></div>
+            </div>
+          </div>
         </div>
       </div>
-      <dialog class="answer-dialog" closedby="any" aria-labelledby="answer-title" aria-describedby="answer-context">
-        <div class="answer-heading">
-          <svg class="icon" aria-hidden="true"><use href="#i-sets"/></svg>
-          <div><h2 id="answer-title">Your answer</h2><div id="answer-context"></div></div>
-          <button class="close-answer" aria-label="Close answer editor"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button>
+      <dialog class="answer-dialog" aria-labelledby="answer-title" closedby="any"></dialog>
+      <dialog class="study-more" aria-labelledby="study-title" closedby="any">
+        <div class="study-heading"><h2 id="study-title">Study more</h2>
+          <button class="close-answer" aria-label="Close study resources"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button>
         </div>
-        <div class="answer-body">
-          <details class="reference"><summary>Problem statement</summary></details>
-          <div class="answer-tools" role="group" aria-label="Insert Typst">
-            <button><i aria-hidden="true">x²</i>Inline math</button>
-            <button><i aria-hidden="true">=</i>Equation</button>
-            <button><i aria-hidden="true">½</i>Fraction</button>
-            <button><i aria-hidden="true">[ ]</i>Matrix</button>
-          </div>
-          <div class="answer-panes">
-            <div class="source-pane">
-              <label for="answer-source">Typst source</label>
-              <textarea id="answer-source" autofocus spellcheck="false" autocapitalize="off" placeholder="Write your reasoning here…&#10;Use $x^2$ for math."></textarea>
-            </div>
-            <div class="preview-pane">
-              <div class="preview-title">Live preview</div>
-              <div class="preview" role="status"></div>
-            </div>
-          </div>
+        <div class="study-scroll">
+          <div class="hint"><strong></strong><p></p></div>
+          <div class="topic-list"></div>
+          <div class="topic-body"></div>
+          <div class="prerequisites"></div>
+          <input type="file" accept="application/pdf" aria-label="Select fourth edition textbook PDF" hidden>
         </div>
-        <div class="answer-footer"><span class="draft" role="status"></span><button class="done">Done</button></div>
       </dialog>
+      {study.templates(num, math)}
+      <script type="module" src="../assets/study.js"></script>
       <script type="module" src="../assets/worksheet.js"></script>
       <script type="module" src="../assets/labs.js"></script>
       <script type="module" src="../assets/answers.js"></script>"""

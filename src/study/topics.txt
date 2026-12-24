@@ -1,0 +1,73 @@
+# id lecture start(s) stop(s) first-page last-page prerequisites | clip topic | Typst reminder
+length 14 168 484 11 14 | Length and perpendicular vectors | norm(v)^2 = v^T v
+angle 15 176 359 15 17 length | Angles and the dot product | v^T w = norm(v) norm(w) cos theta
+combine 1 539 783 32 35 | Linear combinations of columns | A x = sum_j x_j a_j
+plane 1 1772 2008 48 51 combine | When planes fail to intersect | y^T A = 0 ==> y^T b = 0
+pivot 2 238 518 45 48 | Elimination and pivots | R_i <- R_i - (a_(i j) / a_(j j)) R_j
+row 2 1512 1718 57 61 pivot | Row operations as matrices | E_(i j) A
+product 3 385 586 69 72 combine | Multiplying column by column | (A B)_j = A b_j
+cost 4 1800 2108 68 71 product | Counting arithmetic operations | (A B) C = A (B C)
+inverse 3 2168 2425 84 87 row product | Gauss–Jordan and the inverse | [A quad I] --> [I quad A^(-1)]
+lu 4 1324 1530 96 99 row | Multipliers and triangular factors | A = L U
+ldu 4 672 910 99 102 lu | Separating the diagonal pivots | A = L D U
+permutation 5 361 585 111 114 product | Permutations and their inverses | P^T P = I
+transpose 5 788 1040 108 110 product | Reversing a product under transpose | (A B)^T = B^T A^T
+subspace 5 1980 2220 121 124 combine | Testing closure | u,v in V ==> c u + d v in V
+span 6 744 1008 124 127 subspace | Column space as a span | C(A) = {A x : x in RR^n}
+null 6 1772 2070 133 135 combine | Finding the nullspace | N(A) = {x : A x = 0}
+free 7 787 1056 136 139 null pivot | Free variables and special solutions | A x_n = 0
+rref 7 1347 1678 145 149 free | Reading a reduced matrix | R = mat(I,F;0,0)
+solution 8 813 1061 156 159 free | From one solution to all solutions | x = x_p + x_n
+solvable 8 2040 2330 159 162 rref | Full rank and solvability | r <= min(m,n)
+independent 9 528 796 169 172 null | Testing independence | A x = 0 ==> x = 0
+basis 9 1448 1652 172 175 independent span | Choosing a basis | dim V = "number of basis vectors"
+dimensions 10 744 1018 185 189 basis rref | Counting the four dimensions | dim N(A) = n - r
+rankcheck 13 442 680 186 189 dimensions | Review of rank and dimension | dim N(A^T) = m - r
+matspace 11 400 660 175 178 subspace | Spaces of matrices | dim RR^(m times n) = m n
+outer 11 1230 1490 190 192 product | Rank-one matrices | A = u v^T
+edges 12 301 564 421 423 row | Orienting an incidence matrix | (A x)_e = x_j - x_i
+currents 12 1440 1710 423 426 edges | Potential drops and currents | y = -C A x
+loops 12 1940 2212 425 428 edges null | Loops and flow conservation | A^T y = 0
+orthogonal 14 1205 1524 196 199 length null | Orthogonal subspaces | N(A) = C(A^T)^perp
+normal 16 2124 2390 200 203 orthogonal | Why the normal matrix is invertible | x^T A^T A x = norm(A x)^2
+line 15 660 899 207 210 angle | Projecting onto a line | P = (a a^T)/(a^T a)
+projection 15 1880 2165 211 214 line normal | Projecting onto a column space | A^T (b - A hat(x)) = 0
+fit 16 1150 1448 219 223 projection | Building the normal equations | A^T A hat(x) = A^T b
+fitreview 34 2300 2535 220 223 fit | Review of straight-line fitting | b_i approx C + D t_i
+unit 17 242 496 231 234 length | Orthonormal columns | Q^T Q = I
+gram 17 1815 2078 234 236 unit line | Removing projections | b' = b - (q_1^T b) q_1
+qr 17 2644 2880 235 238 gram | Recording Gram–Schmidt in QR | A = Q R
+det 18 1320 1575 247 249 pivot | Triangular determinants | det U = product_i u_(i i)
+singular 18 1670 1842 248 250 det null | Singular matrices and zero determinants | det A = 0 <==> N(A) != {0}
+terms 19 1012 1240 256 259 det | The permutation expansion | det A = sum_sigma "sgn"(sigma) product_i a_(i sigma(i))
+cofactor 19 2110 2394 260 263 terms | Reducing the size with cofactors | det A = sum_j a_(i j) C_(i j)
+adjugate 20 620 848 270 272 cofactor | Why the cofactor transpose works | A C^T = (det A) I
+volume 20 1876 2145 273 275 det | Volume scaling | V' = abs(det A) V
+eigen 21 1145 1430 284 288 singular | The eigenvalue equation | det(A - lambda I) = 0
+trace 21 1430 1620 288 291 eigen | Checking the trace and determinant | op("tr")(A) = sum_i lambda_i
+reciprocal 24b 1420 1620 289 292 eigen | Eigenvalues of inverses | A^(-1) x = lambda^(-1) x
+diagonal 22 325 571 299 302 eigen basis | A basis of eigenvectors | A S = S Lambda
+powers 22 692 919 300 303 diagonal | Powers by diagonalization | A^k = S Lambda^k S^(-1)
+stability 23 1047 1320 316 319 eigen | Growth and oscillation | u(t) = e^(lambda t) x
+exp 23 1916 2205 319 322 diagonal | The matrix exponential | e^(A t) = S e^(Lambda t) S^(-1)
+markov 24 50 293 432 434 product | Probability and column sums | bold(1)^T A = bold(1)^T
+steady 24 1515 1828 433 435 markov powers | Iteration and steady states | A s = s
+spectral 25 255 480 331 334 diagonal unit | Symmetric spectral decomposition | A = Q Lambda Q^T
+real 25 934 1168 334 336 spectral | Why symmetry gives real eigenvalues | A^T = A
+hermitian 26 415 659 502 504 real | The conjugate transpose | A = overline(A)^T
+energy 27 457 689 343 346 spectral | Quadratic forms and positivity | x^T A x > 0 quad (x != 0)
+squares 27 1598 1824 344 346 energy ldu | Completing the square | A = C^T C
+minimum 27 2067 2300 348 351 energy | Second derivatives and minima | H_(i j) = (partial^2 f)/(partial x_i partial x_j)
+poscheck 32 1210 1481 343 346 energy | Checking positive definiteness | lambda_"min" > 0
+similar 28 726 951 356 358 inverse | Similarity and invariant eigenvalues | B = M^(-1) A M
+jordan 28 2095 2387 358 361 similar | Jordan blocks and missing eigenvectors | J = lambda I + N
+svd 29 726 1005 364 367 spectral | Finding the singular directions | A^T A v_i = sigma_i^2 v_i
+pair 29 1050 1365 366 369 svd | Pairing the left and right vectors | A v_i = sigma_i u_i
+derivative 30 2697 2905 385 388 basis | Differentiation in coordinates | D_(i j) = "coordinate" i "of" T(b_j)
+change 31 2280 2468 400 402 similar | Changing a basis | A S = S B
+left 33 940 1172 404 407 normal | One-sided inverses | A_L^(-1) A = I
+springs 12 1350 1581 410 413 edges | From differences to forces | K = A^T C A
+boundary 12 705 970 414 417 springs | Boundary conditions and a free constant | K u = f
+differences 2 1260 1470 22 25 row | Taking differences with matrix rows | (D u)_i = (u_(i+1) - u_i)/h
+functions 24 2472 2752 448 450 unit | Inner products of functions | chevron.l f,g chevron.r = integral_a^b f(x) g(x) dif x
+fourier 24 2752 3042 449 451 functions projection | Extracting Fourier coefficients | c_k = (chevron.l f,q_k chevron.r)/(chevron.l q_k,q_k chevron.r)

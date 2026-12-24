@@ -1,0 +1,72 @@
+length Squaring the length removes the square root. In the squared length of a sum, the cross term disappears precisely when the vectors are perpendicular.
+angle Divide each vector by its length. The dot product of the two resulting unit vectors measures how closely they point in the same direction.
+combine Read the unknowns as weights on columns. A zero weight drops a column, while a negative weight reverses its direction.
+plane A dependence among the left sides constrains the constants too. If two equations imply a different constant for the third, the three planes have no common point.
+pivot The pivot is the entry used to clear a column below it. A zero pivot calls for a row exchange if the column still has a usable entry.
+row Apply one row operation to the identity. The resulting matrix performs that operation on every column of whatever you multiply on its right.
+product Matrix multiplication applies the same linear map separately to every column on the right. This is often faster to reason about than computing entries.
+cost An m by n matrix times an n by p matrix needs m × n × p scalar multiplications by the ordinary algorithm. A different grouping changes the intermediate dimensions.
+inverse Every row operation multiplies both halves of the augmented matrix on the left. When the original half becomes the identity, the other half records the complete transformation.
+lu The entries below the diagonal of L record the multipliers used to eliminate entries of A. Solving a system then takes a forward sweep followed by a backward sweep.
+ldu Dividing each row of the upper factor by its pivot gives a unit diagonal. The extracted pivots form a diagonal matrix between the two triangular factors.
+permutation A permutation moves coordinate vectors without changing their lengths or angles. Reversing that movement puts every coordinate back where it started.
+transpose An entry in the transpose comes from exchanging row and column indices. In a product this also reverses the order of the factors.
+subspace A subspace contains zero and stays closed when you take any linear combination. To disprove closure, one counterexample is enough.
+span The span contains all outputs you can make with the available columns. Adding a column changes the span only when it supplies a direction you could not already reach.
+null The nullspace records all inputs that map to zero. Each nonzero one gives a dependence among columns, with its entries as the coefficients.
+free Set one free coordinate to one and the others to zero. Back substitution determines the pivot coordinates of the corresponding special solution.
+rref Pivot columns of the reduced matrix contain unit vectors. The remaining columns record combinations of those pivots that also hold in the original matrix.
+solution Taking the difference of any two solutions cancels the right side. This turns the problem of describing every solution into a homogeneous problem.
+solvable A pivot in every row makes every right side attainable. A pivot in every column makes any solution unique if it exists.
+independent A dependence is a way to make zero without setting every coefficient to zero. One free variable in the homogeneous system already provides one.
+basis A basis must span the space and have no redundant member. Pivot positions identify which original columns to keep.
+dimensions Each pivot accounts for one dimension in both row space and column space. Subtract the pivot count from the input or output dimension to find the corresponding nullity.
+rankcheck Write the input and output dimensions on opposite sides of your diagram. Each side splits into a rank-dimensional space and its orthogonal complement.
+matspace Think of a matrix as a list of coordinates. A linear constraint on the entries cuts down the possible directions in this space.
+outer Every output of an outer product is a scalar multiple of the left vector. The right vector determines which inputs produce zero.
+edges One signed pair per row records the endpoints of an edge. Multiplication subtracts the potential at the tail from the potential at the head.
+currents First take potential differences, then multiply each drop by its conductance. The transpose gathers signed edge contributions back at the nodes.
+loops A circulating flow enters and leaves each node in equal amounts. Independent cycles give distinct ways to satisfy this balance without external sources.
+orthogonal To be perpendicular to every row is to have zero dot product with each row. Stack those tests to recover the homogeneous system.
+normal The quadratic form of the Gram matrix measures the squared length of the output. Its only zero direction is the zero vector when the columns are independent.
+line Projecting twice has the same effect as projecting once. The component along the line survives, and the perpendicular component disappears.
+projection The closest point in a subspace leaves an error perpendicular to every spanning vector. Taking those dot products gives a system for the coefficients.
+fit Each basis function becomes a column containing its values at the sample points. The best fit makes the residual perpendicular to all these columns.
+fitreview The constant column controls vertical translation and the time column controls slope. Check the fitted residual against each column you kept.
+unit The Gram matrix lists all pairwise dot products. Ones on the diagonal mean unit length, and zeros elsewhere mean pairwise perpendicularity.
+gram Keep the part of the new vector left over after subtracting its projections onto earlier orthonormal directions. Normalize only after removing all those components.
+qr Column j is a combination of the first j orthonormal directions. Its coefficients occupy column j of the triangular factor.
+det For a triangular matrix only one permutation can give a nonzero product. During elimination, track any row swaps and scalings before using the diagonal.
+singular A matrix with a nonzero null vector collapses at least one direction. Its image has zero volume in the original ambient dimension.
+terms Each determinant term uses every row and every column exactly once. Interchanging two chosen columns reverses the sign.
+cofactor Expanding on a sparse row reduces the number of smaller determinants. Delete the chosen row and column and alternate signs in a checkerboard pattern.
+adjugate Matching a row with its own cofactors expands the determinant. Pairing it with the cofactors of a different row expands a determinant with a repeated row.
+volume The absolute determinant measures the change in volume. For a nonlinear coordinate map, the Jacobian gives its local linear approximation.
+eigen Look for a direction that the map only scales. Subtract that scale along the diagonal to turn the search into a nullspace problem.
+trace The trace adds the eigenvalues and the determinant multiplies them, counting multiplicity. These checks can detect a missing root without finding its eigenvector.
+reciprocal An inverse undoes the scaling of every eigenvector. A zero eigenvalue would make this impossible, so test invertibility first.
+diagonal The eigenvector columns convert coordinates from the eigenbasis to the original basis. In eigenvector coordinates, each component evolves independently.
+powers After changing to eigenvector coordinates, repeated application raises each eigenvalue to the same power. Compare magnitudes to decide which components persist.
+stability In continuous time, the real part of an eigenvalue controls growth. For a discrete update, compare its magnitude with one instead.
+exp The exponential solves a constant-coefficient system by evolving each eigenvector component exponentially. At time zero the evolution must return the initial vector.
+markov Each column distributes one unit of mass among the states. Column sums preserve the total, while nonnegative entries preserve nonnegative populations.
+steady A steady distribution is unchanged by one more step. Check its total as well as its direction, since the eigenvector equation alone leaves the scale free.
+spectral A real symmetric matrix has an orthonormal eigenbasis. In that basis a quadratic form becomes a sum of squares weighted by the eigenvalues.
+real For a symmetric matrix the complex inner product of a vector with its image is real. Conjugating the first vector is essential in this argument.
+hermitian In complex coordinates, transposition must be paired with conjugation to preserve positive squared lengths. A Hermitian matrix equals that conjugate transpose.
+energy A positive definite quadratic form is positive along every nonzero direction. A single negative or zero value is enough to rule it out.
+squares Symmetric elimination rewrites a quadratic form as weighted squares. Positive pivots can be split into square roots to produce a triangular factor.
+minimum At a stationary point the Hessian describes second-order changes. Positive curvature in every nonzero direction guarantees a strict local minimum.
+poscheck Symmetry alone allows negative directions. Check the signs of all the eigenvalues, or use the leading principal minors in order.
+similar Similar matrices apply the same map in different coordinates. A change of basis transports eigenvectors while preserving the eigenvalues.
+jordan A Jordan block couples neighboring coordinates. Subtract its eigenvalue and successive powers of the remaining shift reveal the block length.
+svd Find orthonormal input directions from the Gram matrix. Their eigenvalues are squared stretch factors, so take nonnegative square roots.
+pair Apply the matrix to each right singular vector and divide by its nonzero stretch. Complete the left basis using directions perpendicular to the output space.
+derivative Apply the operator to one basis function, then express the result in the original basis. Those coordinates fill one column of the operator matrix.
+change Write the new basis vectors in old coordinates to form the change matrix. Compare applying the map before and after converting coordinates.
+left A left inverse must recover every input from its output. Any nonzero null direction would make two distinct inputs indistinguishable.
+springs A spring extension is a difference of displacements, just as a voltage drop is a difference of potentials in the clip. Stiffness plays the role of conductance.
+boundary Adding a constant to every displacement changes no internal spring length. A fixed support removes that freedom, just as grounding fixes a reference potential.
+differences A difference row subtracts two samples. Choosing a neighbor on the left, the right, or both changes the stencil and the spacing in its denominator.
+functions Replace the sum of component products by an integral of the product. On a symmetric interval the integral of an odd product vanishes.
+fourier Multiply the expansion by a single basis function and integrate. Orthogonality eliminates the other frequencies, leaving a coefficient times a squared norm.

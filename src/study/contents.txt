@@ -1,0 +1,63 @@
+1 1 Introduction to Vectors
+2 1.1 Vectors and Linear Combinations
+11 1.2 Lengths and Dot Products
+22 1.3 Matrices
+31 2 Solving Linear Equations
+31 2.1 Vectors and Linear Equations
+45 2.2 The Idea of Elimination
+56 2.3 Elimination Using Matrices
+67 2.4 Rules for Matrix Operations
+81 2.5 Inverse Matrices
+95 2.6 Elimination and Factorization
+107 2.7 Transposes and Permutations
+120 3 Vector Spaces and Subspaces
+120 3.1 Spaces of Vectors
+132 3.2 The Nullspace of A
+144 3.3 Rank and the Row Reduced Form
+155 3.4 The Complete Solution
+168 3.5 Independence, Basis and Dimension
+184 3.6 Dimensions of the Four Subspaces
+195 4 Orthogonality
+195 4.1 Orthogonality of the Four Subspaces
+206 4.2 Projections
+218 4.3 Least Squares Approximations
+230 4.4 Orthogonal Bases and Gram–Schmidt
+244 5 Determinants
+244 5.1 Properties of Determinants
+255 5.2 Permutations and Cofactors
+269 5.3 Cramer’s Rule, Inverses and Volumes
+283 6 Eigenvalues and Eigenvectors
+283 6.1 Introduction to Eigenvalues
+298 6.2 Diagonalizing a Matrix
+312 6.3 Applications to Differential Equations
+330 6.4 Symmetric Matrices
+342 6.5 Positive Definite Matrices
+355 6.6 Similar Matrices
+363 6.7 Singular Value Decomposition
+375 7 Linear Transformations
+375 7.1 The Idea of a Linear Transformation
+384 7.2 The Matrix of a Linear Transformation
+399 7.3 Diagonalization and the Pseudoinverse
+409 8 Applications
+409 8.1 Matrices in Engineering
+420 8.2 Graphs and Networks
+431 8.3 Markov Matrices, Population and Economics
+440 8.4 Linear Programming
+447 8.5 Fourier Series
+453 8.6 Linear Algebra for Statistics and Probability
+459 8.7 Computer Graphics
+465 9 Numerical Linear Algebra
+465 9.1 Gaussian Elimination in Practice
+475 9.2 Norms and Condition Numbers
+481 9.3 Iterative Methods and Preconditioners
+493 10 Complex Vectors and Matrices
+493 10.1 Complex Numbers
+501 10.2 Hermitian and Unitary Matrices
+509 10.3 Fast Fourier Transform
+516 Solutions to Selected Exercises
+552 Conceptual Questions for Review
+557 Glossary
+564 Matrix Factorizations
+566 Teaching Codes
+567 Index
+574 Linear Algebra in a Nutshell

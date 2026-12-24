@@ -29,3 +29,7 @@ upload:
 	git add -- src ':!src/archive' ':!src/textbook'
 	git commit -m "$(msg)"
 	git push
+
+.PHONY: book
+book: build
+	python3 src/study/local.py

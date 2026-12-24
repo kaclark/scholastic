@@ -55,13 +55,14 @@ for (const lab of document.querySelectorAll(".lab")) {
 }
 
 const dialog = document.querySelector(".answer-dialog");
-const reference = dialog.querySelector(".reference");
-const editor = dialog.querySelector("textarea");
-const preview = dialog.querySelector(".preview");
-const draft = dialog.querySelector(".draft");
+const panel = document.querySelector(".answer-panel");
+const reference = panel.querySelector(".reference");
+const editor = panel.querySelector("textarea");
+const preview = panel.querySelector(".preview");
+const draft = panel.querySelector(".draft");
 const paint = highlight(editor);
 const unsaved = new Map();
-let trigger, key, objectUrl, timer, previousWidth;
+let key, objectUrl, timer, previousWidth;
 let version = 0;
 
 // The shared editor only needs the newest pending revision.
@@ -130,7 +131,6 @@ function update() {
   cancelPreview();
   const source = editor.value;
   const saved = read(key);
-  trigger.querySelector("span").textContent = source.trim() ? "Edit answer" : "Write answer";
   draft.textContent =
     !source && !saved
       ? "Drafts save on this device"
@@ -157,7 +157,7 @@ editor.addEventListener("input", () => {
   update();
 });
 const snippets = ["$x$", "$ x = 1 $", "(a)/(b)", "mat(1, 0; 0, 1)"];
-dialog.querySelectorAll(".answer-tools button").forEach((button, index) => {
+panel.querySelectorAll(".answer-tools button").forEach((button, index) => {
   button.onclick = () => {
     const { selectionStart: start, selectionEnd: end, value } = editor;
     const selection = value.slice(start, end);
@@ -172,37 +172,46 @@ dialog.querySelectorAll(".answer-tools button").forEach((button, index) => {
   };
 });
 new ResizeObserver(() => {
-  if (dialog.open && previousWidth !== preview.clientWidth) update();
+  if (previousWidth !== preview.clientWidth) update();
 }).observe(preview);
 
-for (const button of document.querySelectorAll(".answer")) {
-  const storageKey = "answer:" + button.dataset.answer;
-  button.hidden = false;
-  if (read(storageKey)?.trim()) button.querySelector("span").textContent = "Edit answer";
-  button.onclick = () => {
-    trigger = button;
-    key = storageKey;
-    const article = button.closest("article");
-    const section = article.closest("section").querySelector("h2 span").textContent;
-    const problem = article.querySelector("h3 a").textContent;
-    dialog.querySelector("#answer-context").textContent = `Section ${section} · ${problem}`;
-    reference.querySelector(".prompt")?.remove();
-    reference.append(article.querySelector(".prompt").cloneNode(true));
-    reference.open = matchMedia("(min-width: 760px) and (min-height: 700px)").matches;
-    editor.value = unsaved.get(key) ?? read(key) ?? "";
-    dialog.showModal();
-    dialog.querySelector(".answer-body").scrollTop = 0;
-    paint();
-    update();
-  };
+const sheet = document.querySelector(".worksheet");
+const home = sheet.querySelector(".answer-home");
+const expand = panel.querySelector(".expand-answer");
+function selectExercise(article) {
+  const storageKey = "answer:" + article.id.slice(1);
+  if (storageKey === key) return;
+  if (dialog.open) dialog.close();
+  key = storageKey;
+  const section = article.closest("section").querySelector("h2 span").textContent;
+  const problem = article.querySelector("h3 a").textContent;
+  panel.querySelector("#answer-context").textContent = `Section ${section} · ${problem}`;
+  reference.querySelector(".prompt")?.remove();
+  reference.append(article.querySelector(".prompt").cloneNode(true));
+  editor.value = unsaved.get(key) ?? read(key) ?? "";
+  editor.scrollTop = 0;
+  paint();
+  update();
 }
-dialog.querySelector(".done").onclick = dialog.querySelector(".close-answer").onclick = () =>
-  dialog.close();
+panel.hidden = false;
+sheet.addEventListener("exercise", (e) => selectExercise(e.detail));
+selectExercise(sheet.querySelector("article:not([hidden])"));
+
+expand.onclick = () => {
+  dialog.append(panel);
+  reference.open = matchMedia("(min-width: 760px) and (min-height: 700px)").matches;
+  dialog.showModal();
+  editor.focus({ preventScroll: true });
+  panel.querySelector(".answer-body").scrollTop = 0;
+};
+panel.querySelector(".done").onclick = () => dialog.close();
 dialog.addEventListener("keydown", (event) => {
   if (event.key === "Enter" && (event.ctrlKey || event.metaKey)) {
     event.preventDefault();
     dialog.close();
   }
 });
-dialog.addEventListener("close", cancelPreview);
-window.addEventListener("hashchange", () => dialog.close());
+dialog.addEventListener("close", () => {
+  home.append(panel);
+  expand.focus({ preventScroll: true });
+});

@@ -8,7 +8,7 @@ Run `make serve` and open http://localhost:8000, or use `make build` to generate
 
 The build reads the extracted course in `src/archive/`, or uses `src/archive/18.06-spring-2010.zip` in a temporary directory. If neither is present, Make fetches the ZIP from MIT with curl. The original top-level Typst files are prototypes. Edit `src/index.html`, `src/build.py`, `src/notes.json` and `src/assets/` for the current site. All internal links are relative so the output can also be served under a GitHub Pages project path.
 
-Videos stream from Internet Archive with YouTube links as an alternative. Serve the site over HTTP so the transcript viewer can load local WebVTT captions. Durations are estimated from the last caption. Assignment prompts refer to the fourth edition of *Introduction to Linear Algebra*. The textbook is not bundled.
+Videos stream from Internet Archive with YouTube links as an alternative. Serve the site over HTTP so the transcript viewer can load local WebVTT captions. Durations are estimated from the last caption. Assignment prompts refer to the fourth edition of *Introduction to Linear Algebra*. The public build excludes the textbook.
 
 ## Problem sets and interactive Typst
 
@@ -16,11 +16,19 @@ Each file in `src/problemsets/exercises/` is a printable Typst source. Use a lev
 
 Use **Previous**, **Next**, or the exercise menu to move through a problem set. Copy the problem number link to return to a specific exercise. The worksheet PDF includes the whole set.
 
-Select **Write answer** to open the Typst editor. Expand **Problem statement** to see the question while you work. Use **Done**, Escape, or Ctrl/Command + Enter to return to the exercise. Type plain text, delimit inline math with `$x$`, or add spaces for a display equation like `$ A x = b $`. Answer drafts are saved per problem in this browser. A dedicated WebAssembly worker renders the preview as a static image. The answer editor and calculation workspaces share syntax highlighting, but only the workspaces import the numerical helpers.
+The Typst editor opens under each exercise. Select the expand icon for a larger workspace with a collapsible problem statement. Use **Done**, Escape, or Ctrl/Command + Enter to return to the inline view. Type plain text, delimit inline math with `$x$`, or add spaces for a display equation like `$ A x = b $`. Answer drafts are saved per problem in this browser. A dedicated WebAssembly worker renders the preview as a static image. The answer editor and calculation workspaces share syntax highlighting, but only the workspaces import the numerical helpers.
 
 Workspaces use `src/labs/<section>-<problem>.typ` and import `math.typ` automatically. Select **Run Typst** or press Ctrl/Command + Enter. Use `#result("Label", value)` for numbers, vectors and matrices. Add `plot: true` to plot the columns against row number, with `start: 0` for zero-based indices. Edits stay in local storage. The compiler runs inside a dedicated browser worker and is fetched only on the first run. Serve the build over HTTP, including the runtime files, with JavaScript MIME types for .js and .mjs.
 
 The first build downloads the checksum-pinned web compiler from npm. No Node installation or computation service is required. The compiler is served locally as compressed WASM. The large random determinant example uses a Typst plugin to calculate signed log determinants with partial pivoting. Its compiled binary is included. To rebuild with Clang and LLD, run `clang-15 --target=wasm32 -O3 -nostdlib -Wl,--no-entry -o src/labs/det.wasm src/labs/det.c`. Run `python3 tests/labs.py` for numerical checks.
+
+## Study resources
+
+**Study more** opens a first step, a formula, a short explanation, textbook references, and a timed video excerpt with its transcript. Select another topic or follow **Review first** to work back through prerequisites. Each lecture’s notes link to the associated exercises. You can select your fourth-edition PDF for direct page links in a browser tab. The file stays on your device.
+
+The study index in `src/study/` uses printed fourth-edition page numbers and clip boundaries in seconds. Define prerequisites before dependent concepts in `topics.txt`. The build validates these against all 35 caption files, pairs them with `ideas.txt` and `problems.txt`, and compiles the linked study guide. Page zero denotes an OCW-only problem. Run `uv run --with playwright python tests/study.py http://127.0.0.1:8000` against a served build with Playwright Chromium installed.
+
+For a private study copy, put the supplied PDF at `src/textbook/linalg.pdf`, run `make book`, then serve `local/` over HTTP. The edition in `src/textbook/edition.typ` imports the original 586 pages with their existing layout. It adds PDF bookmarks, links from readings and assigned problems, and 72 native Typst review pages. Both the original PDF and `local/` are excluded from Git.
 
 ## Credits
 

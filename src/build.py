@@ -2,6 +2,7 @@
 
 import json
 from problemsets.render import prepare, worksheet
+from study import Study, transcript as read_captions
 import re
 import shutil
 from html import escape, unescape
@@ -108,6 +109,7 @@ zoom_pages = {
     ]
     for n in chapters.split()
 }
+lectures = {}
 for slug, resource in resources.items():
     match = re.match(r"Lecture (\d+b?): (.+)", resource["title"])
     if not match:
@@ -135,6 +137,8 @@ for slug, resource in resources.items():
     minutes, seconds = divmod(round(int(end[0]) * 3600 + int(end[1]) * 60 + float(end[2])), 60)
     url = resource["archive_url"].replace("http://www.archive.org/", "https://archive.org/")
     youtube = resource["youtube_key"]
+    lectures[num] = dict(title=title, url=url, youtube=youtube, captions=captions, slug=slug,
+                         cues=list(read_captions(OUT / captions)))
     summary, example = map(escape, notes[num])
     zoom = doc(
         "../" + readings[0][0] + "#page=" + str(zoom_pages[num]),
@@ -152,7 +156,7 @@ for slug, resource in resources.items():
       <section class="study">
         <nav><a href="#notes">{icon('notes')}Notes</a><a href="#transcript">{icon('text')}Transcript</a></nav>
         <article id="notes"><h2>Key idea</h2><p>{summary}</p><h2>In practice</h2><p>{example}</p>
-          <small>Study notes by Scholastic</small>{zoom}</article>
+          <small>Study notes by Scholastic</small>{zoom}<!-- practice --></article>
         <article id="transcript" hidden>
           {doc('../' + transcript, 'Transcript PDF')}
           <input type="search" aria-label="Search transcript" placeholder="Search transcript…">
@@ -174,6 +178,7 @@ items["lectures"].sort(key=lambda row: row["num"].zfill(2))
 assert {row["num"] for row in items["lectures"]} == set(notes), "Check lecture numbering"
 
 prepare()
+study = Study(lectures, OUT)
 assignments = data("pages/assignments")["content"]
 # The assignment table is plain text in the stored archive and HTML in newer exports.
 if "<table" in assignments:
@@ -183,7 +188,7 @@ for num, text in re.findall(r"Problem set (\d+)\s+(.*?)\(PDF\)", assignments, re
     title = f"Problem Set {num}"
     solution = media(next(r["file"] for r in resources.values() if r["title"] == title + " Solutions"))
     sections = ", ".join(re.findall(r"from section (\d+\.\d+)", text))
-    body = worksheet(num, text, doc("../" + solution, "Solutions PDF"))
+    body = worksheet(num, text, doc("../" + solution, "Solutions PDF"), study)
     items["problemsets"].append(
         dict(
             num=num,
@@ -196,6 +201,9 @@ for num, text in re.findall(r"Problem set (\d+)\s+(.*?)\(PDF\)", assignments, re
         )
     )
 assert len(items["problemsets"]) == 10
+study.compile()
+for lecture in items["lectures"]:
+    lecture["body"] = lecture["body"].replace("<!-- practice -->", study.practice(lecture["num"]))
 
 for num, scope in enumerate(
     [

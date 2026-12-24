@@ -1,0 +1,130 @@
+# Exercise, printed page (0 for the OCW supplement), focus topic, supporting topics and first step.
+1.2-23 21 angle length | Draw both unit vectors. Which products appear when you expand the cosine of the angle between them?
+1.2-28 21 angle length | Sketch three rays from one origin. What angle makes the cosine negative for every pair?
+1.3-4 29 independent combine plane | Compare successive column differences. What relation would place all three columns in a single plane?
+1.3-13 30 differences plane | Write each row as a difference. Which rows can you add so that every unknown cancels?
+2.1-29 43 markov product | Add the entries in each column before doing any iteration. What does that tell you about the next total?
+2.1-30 43 steady markov | Run both starting columns through the same update. Compare their distance after each step.
+2.2-20 54 plane pivot | Combine the two left sides first. How could you choose the third constant to contradict that combination?
+2.2-32 55 plane null | Trace the zero row back through elimination. What did the same multipliers do to the original rows?
+2.3-22 65 row product | Track just row two through each multiplication. Which other row stays available for a second subtraction?
+2.3-29 66 row lu | Compare adjacent Pascal rows, starting at the bottom so the preceding row is still unchanged.
+2.4-32 80 product inverse | Treat each column of X as a separate input and assemble the resulting outputs in order.
+2.4-36 80 cost product | Write the dimensions of each intermediate product before counting scalar multiplications.
+2.5-7 89 plane pivot | Apply the relation between rows to the entries on the right. What happens if those entries violate it?
+2.5-24 91 inverse row | Append the identity and work upward from the last pivot, updating the right half at every step.
+2.5-40 92 inverse product | Solve for one inverse column at a time by back substitution. Look for a pattern above the diagonal.
+2.6-13 104 lu pivot | Subtract consecutive original rows. Which differences must stay nonzero to avoid a missing pivot?
+2.6-18 105 ldu inverse | Compare a lower triangular product and an upper triangular product entry by entry, then compare their diagonals.
+2.6-25 106 lu differences | Compute two elimination multipliers before guessing how one pivot generates the next.
+2.6-26 106 product lu | Check one column against the three-point stencil. Look separately at the point where its slope changes.
+2.7-13 116 permutation product | Follow one basis vector around a cycle. When will every basis vector be back at its starting position?
+2.7-36 119 permutation transpose | Test the identity, a product of two different members, and an inverse in each proposed family.
+2.7-40 119 unit transpose | Interpret each entry of the product as a dot product. Compare the diagonal and off-diagonal entries separately.
+3.1-18 129 matspace subspace | Start with the zero matrix. For each surviving family, test a sum and a negative scalar multiple.
+3.1-23 130 span combine | Ask whether the new column is already a combination of the old columns.
+3.1-30 131 subspace span | Combine two typical sums and regroup their terms by the original subspaces.
+3.1-32 131 span product | Write each new column as A times one column of B. Test your second claim with a matrix whose square vanishes.
+3.2-18 142 solution free | Find a single point first. Subtract it from a general point to identify two homogeneous directions.
+3.2-24 142 null span | Translate both nullspace requirements into column relations before assigning the remaining columns.
+3.2-36 143 null subspace | Split the stacked product into its upper and lower blocks. What has to vanish simultaneously?
+3.2-37 143 loops free | Pick a consistent sign for arrivals. Check that every edge occurs twice with opposite signs.
+3.3-17 153 product dimensions | Apply A to both sides of a dependence relation among columns of B. Which coefficients survive?
+3.3-19 153 left solvable | Bound the rank of the identity product by the rank of A. How does being square help?
+3.3-25 154 rref span | Select pivot columns from the original matrix. Read the combination coefficients from the reduced rows.
+3.3-27 154 rref free | Count the pivot and free coordinates separately before labeling the block sizes.
+3.3-28 154 rref row | Reduce the rows first. Which pivot columns can then clear the free-column block?
+3.4-13 164 solution null | Substitute a weighted sum into the original equation and check which weights reproduce the given right side.
+3.4-25 165 solvable rankcheck | Separate two questions. Is the right side in the column space? How many free variables remain?
+3.4-28 166 solution rref | Put a divider before the last column. Check for a contradiction before setting free variables.
+3.4-35 167 differences lu | Write the second difference of a quadratic. Which two endpoint values would reproduce the first and last rows?
+3.4-36 167 product solution | Choose the right side to be the image of one arbitrary input under A. What must C do to the same input?
+3.5-2 178 independent rref | Search for pivot columns, then check whether the remaining columns are combinations of those pivots.
+3.5-20 180 basis free | Choose two independent free coordinates in the plane. What restriction does the intersection add?
+3.5-37 182 matspace product | Compare the directions in which left and right multiplication by the shift move entries.
+3.5-41 183 matspace independent permutation | Treat each matrix position as one coordinate. Which entries isolate a coefficient in a zero combination?
+3.5-44 183 dimensions basis | Count dimensions of the domain, kernel and image of the sum map. Which vectors can occur in the kernel pairs?
+3.6-11 192 solvable dimensions | A missing right side says something about the column space. Compare its dimension with the number of rows.
+3.6-24 193 dimensions transpose | Identify the output space of each linear map before solving either system.
+3.6-28 194 dimensions independent | Group repeated rows and columns by parity. Count independent patterns in each group.
+3.6-30 194 outer orthogonal | Track what happens to a vector perpendicular to the right factor and a vector parallel to it.
+3.6-31 194 matspace dimensions product | Apply the map to one column at a time. Count the independent choices for all three columns.
+4.1-7 203 orthogonal plane | Look for row multipliers that cancel every variable. Test the same multipliers on the constants.
+4.1-9 203 normal orthogonal | Multiply on the left by the transpose of the unknown. Which squared length appears?
+4.1-31 205 orthogonal dimensions | Identify the column space of N first. Then take its orthogonal complement.
+4.1-32 205 orthogonal outer | Pair spaces that live in the same copy of the plane. Which two directions could be the factors of a rank-one matrix?
+4.1-33 205 orthogonal dimensions | Check that each proposed pair is independent. Test cross-pair perpendicularity in the input and output spaces.
+4.2-13 215 projection unit | Identify the coordinate direction missing from the span. What should projection do to each standard basis vector?
+4.2-16 215 projection fit | Put the two spanning vectors into columns. Write the two conditions for the error to be perpendicular.
+4.2-17 215 line projection | Expand the square using idempotence. For an orthogonal projector, draw the projected vector and the leftover error.
+4.2-30 217 line outer | Remove dependent columns before building a projector. Repeat with a spanning vector for the row space.
+4.2-31 217 projection orthogonal | You know the candidate lies in the span. Test the residual against each spanning vector.
+4.2-34 217 normal dimensions left | Apply the full-column-rank test to the transpose of B. Compare ranks before and after multiplication.
+8.2-13 430 currents edges | Build one row per oriented edge. Fix a reference potential before solving to eliminate the arbitrary constant.
+8.2-17 430 loops dimensions | Identify the constant potential vector. Use connectedness to count the remaining independent columns.
+4.3-4 226 fit fitreview | Write one row per observation, with a constant column and a time column. Which sums enter the normal equations?
+4.3-7 227 fit line | Reuse the four observations from problem 4. Which design column disappears when the intercept is fixed?
+4.3-9 227 fit projection | Add a squared-time column to the design from problem 4. Check your residual against every column.
+4.3-26 229 fit projection | List one row per corner. Use opposite corners to simplify the dot products between design columns.
+4.3-29 229 basis orthogonal | Look at the span of the displacement vectors. How many dimensions should be left for possible normal vectors?
+4.4-10 240 unit independent | Take the dot product of a proposed zero combination with just one member of the family.
+4.4-18 241 gram free | Find three independent vectors whose entries sum to zero. Remove projections in sequence.
+4.4-35 243 qr gram | Start by normalizing the first column. Record each removed component in the corresponding entry of R.
+4.4-36 243 qr orthogonal | Split the orthogonal matrix into two column blocks. Which block spans the directions perpendicular to A?
+5.1-10 252 singular null | Multiply by the all-ones vector to translate the row sums into a nullspace test.
+5.1-18 253 det row | Subtract the first row from each remaining row. Factor the differences before expanding.
+5.1-31 254 det lu | Compare successive determinants and inspect the final pivot. Small pivots can make rounding errors visible.
+5.1-32 254 det volume | Compare repeated samples at a fixed size first. Track sign and log magnitude separately for large matrices.
+5.2-16 265 cofactor det | Expand on the first row. In the second minor, find the column with only one surviving entry.
+5.2-32 268 cofactor powers | Substitute a geometric sequence into the recurrence and use the two starting values to fix its coefficients.
+5.2-33 268 cofactor det | Vary only the specified entry. Its cofactor measures how fast the determinant changes.
+5.3-8 279 adjugate cofactor | Check the alternating signs first. Interpret each off-diagonal product as an expansion with a repeated row.
+5.3-28 281 volume det | Put each coordinate derivative in a separate column. Look for orthogonal columns before expanding.
+5.3-40 282 terms cofactor | Group permutation terms by the two columns chosen in the first two rows. What minor uses the remaining columns?
+5.3-41 282 terms product | Expand the small determinant, cancel repeated intermediate indices, then group each unordered index pair.
+6.1-19 295 trace reciprocal | Apply each polynomial or inverse to a single eigenvector before combining the transformed eigenvalues.
+6.1-29 296 eigen trace | Look for triangular structure, invariant coordinate directions and repeated rows before expanding a cubic.
+6.2-6 308 diagonal reciprocal | Find a basis in each eigenspace. Which rescalings and reorderings preserve a diagonalization?
+6.2-16 309 powers steady | Separate the eigenvalue of magnitude one from any decaying mode. Track the two coordinate inputs independently.
+6.2-37 311 outer diagonal | Write the product as a sum of columns times rows. Which row of the inverse pairs with each eigenvector?
+6.2-Lab 0 cofactor terms | Draw the nonzero pattern for a small size. Separate the two corner contributions in a first-row expansion.
+6.3-14 327 exp transpose | Differentiate the squared length as an inner product. Pair each appearance of A with its transpose.
+6.3-24 328 exp diagonal | Exponentiate the diagonal entries separately. Test both the value and derivative at zero.
+6.3-28 328 powers stability | Form the one-step matrix first. Use trace and determinant to locate the roots before raising them to a power.
+6.3-29 329 powers jordan | Test whether each repeated root supplies enough independent eigenvectors before using diagonalization.
+6.3-30 329 unit inverse | Compare the two update factors by transposition. What does orthogonality say about the length at each step?
+6.4-7 338 spectral trace | Test when the determinant changes sign. What would a negative eigenvalue do to a quadratic form?
+6.4-10 338 real hermitian | Read each transpose carefully. Where does a complex vector require conjugation to guarantee a positive length?
+6.4-23 340 spectral unit markov | Check each defining identity separately. A single matrix can pass several tests at once.
+6.4-28 340 hermitian eigen | Multiply the conjugate off-diagonal entries together before solving the characteristic equation.
+6.4-30 341 spectral unit | Multiply the first row by the weighted first column. Which squared coefficients must add to one?
+8.3-9 438 markov product | Check nonnegativity and column sums independently. Use a row of ones to test both factors.
+8.3-12 438 exp markov | Track what subtracting the identity does to each eigenvalue. Which mode survives for large time?
+8.3-16 439 steady trace | Identify two eigenvalues from singularity and column sums. Use the trace to constrain the remaining one.
+6.5-25 353 squares ldu | Split each positive diagonal pivot into two square roots and group the factors by transposition.
+6.5-26 353 squares lu | Begin with the positive square root of the first diagonal entry, then match the first row of the product.
+6.5-27 353 squares energy | Expand the triangular product as a weighted sum of squared linear expressions. Which weights control its sign?
+6.5-29 353 minimum poscheck | Solve the gradient equations first. Evaluate the Hessian at each stationary point separately.
+6.5-32 354 permutation exp det | Test closure under multiplication and inversion separately. Try two members that do not commute.
+6.5-33 354 energy spectral | Multiply the eigenvalue equation on the left by the transpose of Bx. Identify two positive quadratic forms.
+6.5-34 354 spectral trace | Apply a single stencil row to a sine column. Use the sum of neighboring sines to read off its multiplier.
+6.5-35 354 energy normal | Substitute the vector Ax into the positivity test. Why can it never vanish for a nonzero input?
+8.1-3 418 boundary solution | Sum the equations before solving. Which rigid displacement changes no spring lengths?
+8.1-5 418 boundary currents | Integrate the force equation from the known boundary and check the sign by differentiating.
+8.1-7 419 springs product | Write one extension per spring. Include the two extensions measured against fixed supports.
+8.1-10 419 springs lu | Assemble the stiffness matrix from signed differences. Compare adjacent displacements after solving.
+8.1-11 419 boundary springs | Keep the interior stencil unchanged. Which last row represents a missing end spring?
+8.1-12 419 differences boundary | Write three stencils for the first derivative at the same interior point. Keep the second derivative and boundary data fixed.
+6.6-12 361 jordan dimensions | Compare the dimensions of the kernels of successive powers. What does each block contribute?
+6.6-14 361 jordan similar | Try reversing the basis order within each block. Track the superdiagonal after the reversal.
+6.6-20 362 similar change | Write the change-of-basis formula twice. Look for adjacent factors that cancel in the square.
+6.6-22 362 jordan powers | Follow a basis vector down a nilpotent block. How many steps can the largest possible block require?
+6.6-23 362 similar qr | Conjugate the shifted product by Q. Check what happens to the scalar shift when you add it back.
+6.6-24 362 reciprocal similar | Compare the entire list of eigenvalues with its reciprocals. Can two distinct values exchange places?
+6.7-4 372 pair svd | Normalize each right eigenvector before applying A. Choose the left vector’s sign to match the product.
+6.7-11 372 svd unit | Compute the Gram matrix of the columns first. Separate each column into length and direction.
+6.7-17 373 pair orthogonal | Normalize the columns of AV. Which space contains the missing left singular vector?
+8.5-4 451 functions gram | Check the parity of each product on the symmetric interval. Which integral still depends on the unknown?
+8.5-5 451 fourier functions | Integrate on the two constant intervals separately. Divide each inner product by the squared norm of its basis function.
+8.5-12 452 derivative basis | Differentiate one basis function at a time and put its coordinates into the corresponding column.
+8.5-13 452 fourier functions | Use parity before integrating. Limit the remaining integral to the support of the pulse before taking the limit.

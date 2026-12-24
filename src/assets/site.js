@@ -122,11 +122,26 @@ if (search) {
   });
 }
 
-const player = $("video");
+const player = $(".watch video");
 if (player) {
   player.onerror = () => {
     $(".fallback").hidden = false;
   };
+  let clipEnd;
+  for (const button of $$(".practice button")) {
+    button.onclick = () => {
+      clipEnd = Number(button.dataset.stop);
+      player.currentTime = Number(button.dataset.start);
+      player.scrollIntoView({ block: "nearest" });
+      player.play().catch(() => ($(".fallback").hidden = false));
+    };
+  }
+  player.addEventListener("timeupdate", () => {
+    if (clipEnd && player.currentTime >= clipEnd) {
+      player.pause();
+      clipEnd = null;
+    }
+  });
   const container = $("#cues");
   const track = $("track");
   const input = $("#transcript input");
@@ -141,6 +156,7 @@ if (player) {
       stamp.textContent = Math.floor(time / 60) + ":" + String(Math.floor(time % 60)).padStart(2, "0");
       line.append(stamp, text);
       line.onclick = () => {
+        clipEnd = null;
         player.currentTime = time;
         player.play().catch(() => {
           $(".fallback").hidden = false;
