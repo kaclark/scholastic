@@ -937,43 +937,84 @@ iframe {
 .sheet-intro p {
   font-size: 0.96rem;
 }
-.worksheet {
-  display: grid;
-  grid-template-columns: minmax(190px, 24%) minmax(0, 1fr);
-  gap: 6%;
-  margin: 26px auto 0;
+.set-index {
+  margin: 14px 0 20px;
 }
-.worksheet aside {
-  position: sticky;
-  top: 25px;
-  align-self: start;
+.set-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 8px;
 }
-.worksheet nav {
-  display: grid;
-  gap: 4px;
-  margin-top: 16px;
+.section-links {
+  align-items: stretch;
+  gap: 7px;
+  overflow-x: auto;
+  scrollbar-width: thin;
+  padding-bottom: 4px;
 }
-.worksheet nav a {
-  font-size: 0.94rem;
-  gap: 15px;
-  align-items: baseline;
-  line-height: 1.45;
-  padding: 9px 12px;
-  border-radius: 6px;
+.section-links a {
+  flex: 1 1 auto;
+  justify-content: center;
+  min-height: 44px;
+  gap: 8px;
+  padding: 11px 10px;
+  font-size: 0.9rem;
+  font-weight: 500;
+  line-height: 1.35;
+  text-wrap: balance;
+  background: var(--panel);
+  border-radius: 8px;
 }
-.worksheet nav a[aria-current],
-.worksheet nav a:not(.lab-link):hover {
+.section-links a:focus-visible {
+  outline-offset: -2px;
+}
+.section-links span {
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+  color: var(--muted);
+}
+.section-links a[aria-current],
+.section-links a:hover {
   color: var(--label-ink);
   background: var(--label-paper);
 }
-.worksheet nav a[aria-current] span {
+.section-links a:is([aria-current], :hover) span {
   color: inherit;
-  font-weight: 700;
 }
-.worksheet nav span {
-  color: var(--muted);
-  font-size: 0.875rem;
-  font-variant-numeric: tabular-nums;
+.workspace-menu {
+  position: relative;
+  font-size: 0.88rem;
+  font-weight: 550;
+}
+.workspace-menu summary {
+  cursor: pointer;
+  color: var(--lab-ink);
+  padding: 6px 10px;
+  background: var(--lab-paper);
+  border-radius: 7px;
+}
+.workspace-menu nav {
+  position: absolute;
+  top: calc(100% + 5px);
+  right: 0;
+  z-index: 2;
+  display: grid;
+  width: max-content;
+  padding: 5px;
+  border: 1px solid var(--line);
+  background: var(--bg);
+  border-radius: 9px;
+  box-shadow: 0 6px 20px #1017121c;
+}
+.workspace-menu a {
+  padding: 10px 14px;
+  border-radius: 6px;
+}
+.workspace-menu a:is([aria-current], :hover) {
+  color: var(--lab-ink);
+  background: var(--lab-paper);
 }
 .problems section + section {
   margin-top: clamp(3rem, 5vw, 4.5rem);
@@ -1165,29 +1206,10 @@ p .typst-frame {
   padding: 2px 8px;
 }
 @media (max-width: 800px) {
-  .worksheet {
-    display: flex;
-    flex-direction: column;
-    gap: 36px;
-    margin-top: 14px;
-  }
-  .worksheet aside {
-    position: static;
-    order: 1;
-    margin: 0;
-  }
-  .worksheet nav {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-    margin-top: 12px;
-  }
-  .worksheet nav a {
-    background: var(--panel);
-    padding: 6px 9px;
-    gap: 6px;
-    border-radius: 5px;
-    font-size: 0.88rem;
+  .section-links a {
+    flex-shrink: 0;
+    max-width: min(75%, 12.5rem);
+    padding: 9px 10px;
   }
   .problems h2 {
     font-size: 1.8rem;
@@ -1206,25 +1228,6 @@ p .typst-frame {
   .editor textarea {
     font-size: 1rem;
     padding: 10px;
-  }
-}
-.worksheet aside nav + .eyebrow {
-  margin-top: 30px;
-}
-.worksheet aside {
-  max-height: calc(100vh - 52px);
-  overflow: auto;
-}
-.worksheet .lab-link {
-  color: var(--lab-ink);
-  background: var(--lab-paper);
-}
-.worksheet .lab-link:hover {
-  text-decoration: underline;
-}
-@media (max-width: 800px) {
-  .worksheet aside {
-    max-height: none;
   }
 }
 @media (max-width: 1000px) {

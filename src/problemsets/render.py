@@ -205,9 +205,8 @@ def worksheet(num, assignment, solutions, study):
         raise ValueError(f"Check problem set {num}: {expected} vs {numbers}")
     count = source.count("\n== ")
     menu = (
-        '<div class="eyebrow">Typst workspaces</div><nav aria-label="Typst workspaces">'
-        + "".join(labs)
-        + "</nav>"
+        '<details class="workspace-menu"><summary>Typst workspaces</summary>'
+        '<nav aria-label="Typst workspaces">' + "".join(labs) + "</nav></details>"
         if labs
         else ""
     )
@@ -216,7 +215,10 @@ def worksheet(num, assignment, solutions, study):
         <div class="downloads"><a href="../study/index.html?set={num}">Study guide</a><a href="worksheet-{num}.html">Full worksheet</a>{solutions}</div>
       </div>
       <div class="worksheet">
-        <aside><div class="eyebrow">In this set</div><nav aria-label="Sections">{"".join(links)}</nav>{menu}</aside>
+        <div class="set-index">
+          <div class="set-heading"><div class="eyebrow">In this set</div>{menu}</div>
+          <nav class="section-links" aria-label="Sections">{"".join(links)}</nav>
+        </div>
         <div class="problems">
           <div class="pager" role="group" aria-label="Exercise navigation" hidden>
             <label><span aria-live="polite"></span><select aria-label="Jump to exercise"></select></label>

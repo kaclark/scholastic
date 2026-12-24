@@ -50,11 +50,28 @@ with sync_playwright() as playwright:
         page.goto(f"{base}/problemsets/problemset-{num}.html")
         page.set_viewport_size({"width": 390 if num % 2 else 1280, "height": 844})
         page.locator(".pager").wait_for()
+        resources = page.locator(".sheet-intro").bounding_box()
+        strip = page.locator(".section-links").bounding_box()
+        pager = page.locator(".pager").bounding_box()
+        assert resources["y"] + resources["height"] <= strip["y"]
+        assert strip["y"] + strip["height"] <= pager["y"]
+        assert page.locator(".section-links a").evaluate_all(
+            "links => new Set(links.map(link => link.getBoundingClientRect().top)).size === 1"
+        )
+        for selector in (".problems", ".answer-panel"):
+            assert abs(page.locator(selector).bounding_box()["width"] - resources["width"]) < 1
         for index in range(page.locator(".pager option").count()):
             if index:
                 page.locator(".next").click()
             article = page.locator(".problems article:visible")
             key = article.get_attribute("id")[1:]
+            assert page.locator(".section-links [aria-current]").evaluate(
+                """link => {
+                  const row = link.parentElement.getBoundingClientRect();
+                  const item = link.getBoundingClientRect();
+                  return item.left >= row.left - 1 && item.right <= row.right + 1;
+                }"""
+            ), key
             assert editor.is_visible()
             assert page.evaluate("document.documentElement.scrollWidth <= innerWidth"), key
             help_button.click()
