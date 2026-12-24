@@ -903,6 +903,22 @@ iframe {
 }
 
 /* Typeset exercise sheets */
+.worksheet {
+  --label-ink: #a33812;
+  --label-paper: #ffead7;
+  --math-ink: #214c76;
+  --math-paper: #f0f6fc;
+  --lab-ink: #11685e;
+  --lab-paper: #e5f6f0;
+}
+.dark .worksheet {
+  --label-ink: #ffb184;
+  --label-paper: #482e21;
+  --math-ink: #b9daff;
+  --math-paper: #1e2d3b;
+  --lab-ink: #8fe1cc;
+  --lab-paper: #18362f;
+}
 .sheet-intro {
   display: flex;
   align-items: center;
@@ -928,14 +944,25 @@ iframe {
 }
 .worksheet nav {
   display: grid;
-  gap: 15px;
-  margin-top: 22px;
+  gap: 4px;
+  margin-top: 16px;
 }
 .worksheet nav a {
   font-size: 0.94rem;
   gap: 15px;
   align-items: baseline;
   line-height: 1.45;
+  padding: 9px 12px;
+  border-radius: 6px;
+}
+.worksheet nav a[aria-current],
+.worksheet nav a:not(.lab-link):hover {
+  color: var(--label-ink);
+  background: var(--label-paper);
+}
+.worksheet nav a[aria-current] span {
+  color: inherit;
+  font-weight: 700;
 }
 .worksheet nav span {
   color: var(--muted);
@@ -943,7 +970,7 @@ iframe {
   font-variant-numeric: tabular-nums;
 }
 .problems section + section {
-  margin-top: 52px;
+  margin-top: clamp(3rem, 5vw, 4.5rem);
 }
 .problems section,
 .problems article {
@@ -953,7 +980,8 @@ iframe {
   font-size: 2.15rem;
   letter-spacing: -0.032em;
   line-height: 1.2;
-  margin: 0 0 6px;
+  margin: 0;
+  text-wrap: balance;
 }
 .problems h2 span {
   color: var(--accent);
@@ -962,11 +990,11 @@ iframe {
   font-variant-numeric: lining-nums;
 }
 .problems article {
-  padding: 22px 0 26px;
+  padding: clamp(2rem, 3.2vw, 2.85rem) 0;
   border-bottom: 1px solid var(--line);
 }
 .problems article h3 {
-  margin: 0 0 11px;
+  margin: 0 0 18px;
   display: flex;
   gap: 12px;
   align-items: center;
@@ -974,9 +1002,20 @@ iframe {
   font-size: 1rem;
   font-weight: 650;
 }
+.problems h3 a {
+  color: var(--label-ink);
+  background: var(--label-paper);
+  padding: 4px 12px;
+  border-radius: 5px;
+}
+.problems article:target h3 a,
+.problems h3 a:hover {
+  background: #b94017;
+  color: white;
+}
 .problems h3 span {
-  color: var(--accent);
-  background: var(--tint);
+  color: var(--sub);
+  background: var(--chip);
   padding: 3px 8px;
   border-radius: 5px;
   font:
@@ -986,8 +1025,18 @@ iframe {
 .problems article > p {
   font: 1.24rem/1.65 var(--serif);
   color: var(--ink);
-  margin-top: 6px;
+  margin-top: 12px;
   overflow-wrap: anywhere;
+}
+.problems .part {
+  padding-left: 2em;
+  position: relative;
+}
+.part > span {
+  position: absolute;
+  left: 0;
+  color: var(--math-ink);
+  font-weight: bold;
 }
 .problems code {
   font-size: 0.86em;
@@ -1004,9 +1053,16 @@ p .typst-frame {
   display: flex;
   justify-content: safe center;
   align-items: center;
-  padding: 18px 3px;
+  padding: 22px 12px;
+  margin: 22px 0;
+  border-radius: 7px;
+  color: var(--math-ink);
+  background: var(--math-paper);
   font-size: 1.28rem;
   overflow-x: auto;
+}
+.formula:last-child {
+  margin-bottom: 0;
 }
 .formula svg {
   flex-shrink: 0;
@@ -1020,11 +1076,11 @@ p .typst-frame {
 }
 .lab summary {
   cursor: pointer;
-  color: var(--accent);
+  color: var(--lab-ink);
   font-size: 0.95rem;
   font-weight: 600;
-  padding: 12px 16px;
-  background: var(--panel);
+  padding: 14px 16px;
+  background: var(--lab-paper);
 }
 .lab summary span {
   margin: 0 6px;
@@ -1131,6 +1187,8 @@ p .typst-frame {
     font-size: 1.16rem;
   }
   .formula {
+    margin: 18px 0;
+    padding: 18px 6px;
     font-size: 1.05rem;
   }
   .editor {
@@ -1149,7 +1207,8 @@ p .typst-frame {
   overflow: auto;
 }
 .worksheet .lab-link {
-  color: var(--accent);
+  color: var(--lab-ink);
+  background: var(--lab-paper);
 }
 .worksheet .lab-link:hover {
   text-decoration: underline;
@@ -1158,8 +1217,194 @@ p .typst-frame {
   .worksheet aside {
     max-height: none;
   }
+}
+@media (max-width: 1000px) {
   .formula svg {
     max-width: 100%;
     height: auto !important;
   }
+}
+
+/* Term colors correspond to the print and preview rules in colors.typ. */
+.dark .problems [fill="#006b62"] {
+  fill: #65dcc9;
+}
+.dark .problems [fill="#2353a3"] {
+  fill: #8ebcff;
+}
+.dark .problems [fill="#79429c"] {
+  fill: #d5a7ff;
+}
+.dark .problems [fill="#ae431c"] {
+  fill: #ffac88;
+}
+.answer {
+  margin-top: 22px;
+}
+.answer > summary {
+  cursor: pointer;
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  width: fit-content;
+  font-size: 0.94rem;
+  font-weight: 600;
+  color: var(--math-ink);
+  padding: 6px 0;
+}
+.answer > summary::-webkit-details-marker {
+  display: none;
+}
+.answer > summary::before {
+  content: "+";
+  font-size: 1.15rem;
+  line-height: 1;
+  border: 1px solid currentColor;
+  border-radius: 4px;
+  width: 18px;
+  height: 18px;
+  text-align: center;
+}
+.answer[open] > summary::before {
+  content: "−";
+}
+.answer > summary:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.answer-body {
+  margin-top: 12px;
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  background: var(--panel);
+}
+.answer-tools {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  align-items: center;
+  padding: 12px;
+}
+.answer-tools button {
+  font-size: 0.86rem;
+  font-weight: 550;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  padding: 6px 10px;
+  border-radius: 6px;
+}
+.draft {
+  margin-left: auto;
+  font-size: 0.82rem;
+  color: var(--sub);
+}
+.preview-title {
+  color: var(--sub);
+  font-size: 0.87rem;
+  font-weight: 600;
+  padding: 10px 14px;
+}
+.preview {
+  padding: 14px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font-size: 0.94rem;
+  background: white;
+  color: #424951;
+  border-top: 1px solid var(--line);
+  min-height: 78px;
+}
+.preview img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.typst-input {
+  position: relative;
+  isolation: isolate;
+  background: #19252a;
+  color: #f7f8f5;
+  overflow: hidden;
+}
+.editor .typst-input {
+  margin: 12px 0;
+  border-radius: 7px;
+}
+.typst-input:focus-within {
+  box-shadow: inset 0 0 0 2px #4991b8;
+}
+.typst-input pre,
+.typst-input textarea {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  margin: 0;
+  padding: 16px;
+  font:
+    1rem/1.65 ui-monospace,
+    "DejaVu Sans Mono",
+    monospace;
+  font-variant-ligatures: none;
+  letter-spacing: normal;
+  word-spacing: normal;
+  tab-size: 2;
+  white-space: pre-wrap;
+  word-break: normal;
+  overflow-wrap: break-word;
+  border: 0;
+}
+.typst-input pre {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: -1;
+}
+.typst-input textarea {
+  color: transparent;
+  caret-color: white;
+  resize: vertical;
+  outline: 0;
+  background: transparent;
+  min-height: 90px;
+}
+.typst-input textarea::placeholder {
+  color: #bdc9cd;
+}
+.typst-input textarea::selection {
+  background: #639dda66;
+  color: transparent;
+}
+.typst-input .tok-variable {
+  color: #79e3ce;
+}
+.typst-input .tok-keyword {
+  color: #98caff;
+}
+.typst-input .tok-number {
+  color: #e4adff;
+}
+.typst-input .tok-delimiter,
+.typst-input .tok-operator {
+  color: #ffad86;
+}
+.typst-input .tok-comment {
+  color: #a2b7ba;
+}
+.typst-input .tok-string {
+  color: #d9e8a4;
+}
+@media (forced-colors: active) {
+  .typst-input pre {
+    display: none;
+  }
+  .typst-input textarea {
+    color: CanvasText;
+  }
+}
+.answer .typst-input textarea {
+  field-sizing: content;
+  min-height: 10rem;
+  max-height: 24rem;
 }

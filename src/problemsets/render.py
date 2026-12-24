@@ -21,24 +21,60 @@ PACKAGE = (
 DIGEST = "07aa4e9a92632eba4898df1e09c9b91456e3c0c6e0ac8d44375979f2375e4cca"
 
 
+RENDERER = "https://registry.npmjs.org/@myriaddreamin/typst-ts-renderer/-/typst-ts-renderer-0.7.0.tgz"
+FONTS = "https://static.crates.io/crates/typst-assets/typst-assets-0.14.2.crate"
+COLORS = (HERE / "colors.typ").read_text() + "\n#show math.equation: color-terms\n"
+
+
+def extract(url, checksum, files):
+    if all((RUNTIME / name).exists() for name in files):
+        return
+    package = urllib.request.urlopen(url, timeout=90).read()
+    if hashlib.sha256(package).hexdigest() != checksum:
+        raise ValueError(f"Unexpected package checksum for {url}")
+    with tarfile.open(fileobj=BytesIO(package), mode="r:gz") as archive:
+        for name, path in files.items():
+            data = archive.extractfile(path).read()
+            if name.endswith(".gz"):
+                data = gzip.compress(data, compresslevel=6, mtime=0)
+            (RUNTIME / name).write_bytes(data)
+
+
 def prepare():
     RUNTIME.mkdir(parents=True, exist_ok=True)
     for name in ("math.typ", "det.wasm", "worker.js", "Apache-2.0.txt"):
         shutil.copyfile(LABS / name, RUNTIME / name)
     shutil.copyfile(LABS / "math.typ", RUNTIME / "helpers.txt")
-    # Pin and self-host the compiler. Only fetch it on first build or version change.
-    binary = RUNTIME / "compiler-0.7.0.wasm.gz"
-    module = RUNTIME / "compiler.mjs"
-    if not (binary.exists() and module.exists()):
-        package = urllib.request.urlopen(PACKAGE, timeout=90).read()
-        if hashlib.sha256(package).hexdigest() != DIGEST:
-            raise ValueError("Unexpected Typst web compiler package")
-        with tarfile.open(fileobj=BytesIO(package), mode="r:gz") as archive:
-            prefix = "package/pkg/typst_ts_web_compiler"
-            module.write_bytes(archive.extractfile(prefix + ".mjs").read())
-            binary.write_bytes(
-                gzip.compress(archive.extractfile(prefix + "_bg.wasm").read(), compresslevel=6, mtime=0)
-            )
+    (RUNTIME / "colors.typ").write_text(COLORS)
+    extract(
+        PACKAGE,
+        DIGEST,
+        {
+            "compiler.mjs": "package/pkg/typst_ts_web_compiler.mjs",
+            "compiler-0.7.0.wasm.gz": "package/pkg/typst_ts_web_compiler_bg.wasm",
+        },
+    )
+    extract(
+        RENDERER,
+        "9d565c18c2d4e2f93a5631300cb11963cc3ba8394434c2766f6deca69b5696ad",
+        {
+            "renderer.mjs": "package/pkg/typst_ts_renderer.mjs",
+            "renderer-0.7.0.wasm.gz": "package/pkg/typst_ts_renderer_bg.wasm",
+        },
+    )
+    root = "typst-assets-0.14.2/"
+    fonts = [
+        "LibertinusSerif-Regular.otf",
+        "LibertinusSerif-Italic.otf",
+        "LibertinusSerif-Bold.otf",
+        "NewCMMath-Regular.otf",
+        "DejaVuSansMono.ttf",
+    ]
+    extract(
+        FONTS,
+        "5613cb719a6222fe9b74027c3625d107767ec187bff26b8fc931cf58942c834f",
+        {"font-notices.txt": root + "NOTICE", **{name: root + "files/fonts/" + name for name in fonts}},
+    )
 
 
 def typeset(num, source):
@@ -50,7 +86,9 @@ def typeset(num, source):
     )
     # Batch the distinct expressions. Preserve Typst's inline vs display math spacing.
     expressions = list(dict.fromkeys(re.findall(r"\$[^$\n]+\$", source)))
-    math = '#set math.mat(delim:"[")\n#set math.vec(delim:"[")\n#show math.equation: html.frame\n'
+    math = (
+        COLORS + '#set math.mat(delim:"[")\n#set math.vec(delim:"[")\n#show math.equation: html.frame\n'
+    )
     output = subprocess.run(
         cli + ["--features", "html", "--format", "html", "-", "-"],
         input=math + "\n\n".join(expressions),
@@ -131,13 +169,16 @@ def worksheet(num, assignment, solutions):
                     )
                     for c in chunks
                 )
-                parts.append("<p>" + prose + "</p>")
+                if re.match(r"^\([a-z]\) ", line):
+                    parts.append(f'<p class="part"><span>{prose[:3]}</span>{prose[4:]}</p>')
+                else:
+                    parts.append(f"<p>{prose}</p>")
             workspace = lab(key)
             if workspace:
                 labs.append(f'<a class="lab-link" href="#p{key}">{sec} · {label}</a>')
             badge = f"<span>{escape(tag)}</span>" if tag else ""
             body.append(
-                f'<article id="p{key}"><h3><a href="#p{key}">{label}</a>{badge}</h3>{"".join(parts)}{workspace}</article>'
+                f'<article id="p{key}"><h3><a href="#p{key}">{label}</a>{badge}</h3>{"".join(parts)}{workspace}<details class="answer" data-answer="{key}"><summary>Write answer</summary></details></article>'
             )
         sections.append(
             f'<section id="{anchor}"><h2><span>{sec}</span>{escape(name)}</h2>{"".join(body)}</section>'
@@ -172,4 +213,4 @@ def worksheet(num, assignment, solutions):
       <div class="worksheet">
         <aside><div class="eyebrow">In this set</div><nav aria-label="Sections">{"".join(links)}</nav>{menu}</aside>
         <div class="problems">{"".join(sections)}</div>
-      </div><script type="module" src="../assets/labs.js"></script>"""
+      </div><script type="module" src="../assets/labs.js"></script><script type="module" src="../assets/answers.js"></script>"""
