@@ -212,7 +212,7 @@ def worksheet(num, assignment, solutions, study):
     )
     return f"""{defs}<div class="sheet-intro">
         <p>{count} exercises adapted from Gilbert Strang’s <em>Introduction to Linear Algebra</em>, 4th edition (2009).</p>
-        <div class="downloads"><a href="study-guide.pdf" target="_blank" rel="noopener">Study guide</a><a href="worksheet-{num}.pdf" target="_blank" rel="noopener">Worksheet PDF</a>{solutions}</div>
+        <div class="downloads"><a href="../study/index.html?set={num}">Study guide</a><a href="worksheet-{num}.html">Full worksheet</a>{solutions}</div>
       </div>
       <div class="worksheet">
         <aside><div class="eyebrow">In this set</div><nav aria-label="Sections">{"".join(links)}</nav>{menu}</aside>

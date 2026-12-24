@@ -31,5 +31,5 @@ upload:
 	git push
 
 .PHONY: book
-book: build
-	python3 src/study/local.py
+book: materials
+	python3 src/build.py --book

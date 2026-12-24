@@ -6,6 +6,8 @@ import subprocess
 from html import escape
 from pathlib import Path
 
+from .html_export import articles
+
 HERE = Path(__file__).parent
 
 
@@ -39,7 +41,7 @@ class Study:
         self.contents = []
         self.topics = {}
         self.questions = {}
-        self.clips = {}
+
         for (line,) in rows("contents.txt"):
             page, title = line.split(" ", 1)
             self.contents.append(dict(page=int(page), title=title))
@@ -57,7 +59,11 @@ class Study:
             clip = [(s, text) for s, end, text in cues if end > start and s < stop]
             if not clip:
                 raise ValueError(f"Empty clip for {topic}")
-            self.clips[topic] = clip
+            paragraphs = []
+            for cue_start, line in clip:
+                if not paragraphs or cue_start - paragraphs[-1][0] >= 25:
+                    paragraphs.append((int(cue_start), []))
+                paragraphs[-1][1].append(line)
             section = next(row["title"] for row in reversed(self.contents) if row["page"] <= first)
             self.topics[topic] = dict(
                 id=topic,
@@ -67,6 +73,12 @@ class Study:
                 parents=parents,
                 page=len(self.topics) + 1,
                 lecture=lecture,
+                lectureTitle=source["title"],
+                slug=source["slug"],
+                video=source["url"],
+                thumb=source["thumb"],
+                captions=source["captions"],
+                transcript=[dict(time=timestamp(s), text=" ".join(lines)) for s, lines in paragraphs],
                 start=start,
                 end=stop,
                 first=first,
@@ -118,13 +130,8 @@ class Study:
     def template(self, t, math):
         source = self.lectures[t["lecture"]]
         formula = math[f"$ {t['formula']} $"]
-        paragraphs = []
-        for start, line in self.clips[t["id"]]:
-            if not paragraphs or start - paragraphs[-1][0] >= 25:
-                paragraphs.append((int(start), []))
-            paragraphs[-1][1].append(line)
         transcript_html = "".join(
-            f"<p><time>{timestamp(s)}</time>{escape(' '.join(lines))}</p>" for s, lines in paragraphs
+            f"<p><time>{p['time']}</time>{escape(p['text'])}</p>" for p in t["transcript"]
         )
         return f"""<template id="topic-{t["id"]}" data-name="{escape(t["name"])}" data-parents="{" ".join(t["parents"])}">
           <h3>{escape(t["name"])}</h3>
@@ -132,7 +139,7 @@ class Study:
           <p class="idea">{escape(t["idea"])}</p>
           <div class="reading"><strong>Read pp. {t["first"]}–{t["last"]}</strong> · §{escape(t["section"])}
             <div class="resources">
-              <a href="study-guide.pdf#page={t["page"]}" target="_blank" rel="noopener">Typst study guide ↗</a>
+              <a href="../study/{t["id"]}.html">Study guide →</a>
               <a class="book-link" data-page="{t["first"] + 11}" hidden target="_blank" rel="noopener">Open textbook ↗</a>
               <button class="choose-book">Use my textbook PDF</button>
             </div>
@@ -164,8 +171,43 @@ class Study:
             cards.append(f"""<details><summary>{escape(t["name"])} · {t["times"]}</summary>
                 <p>{escape(t["idea"])}</p><div class="resources">
                 <button data-start="{t["start"]}" data-stop="{t["end"]}">▶ Play clip</button>
+                <a href="../study/{t["id"]}.html">Study guide →</a>
                 {"".join(links)}</div></details>""")
         return '<div class="practice"><h2>Practice this lecture</h2>' + "".join(cards) + "</div>"
+
+    def web_pages(self, page):
+        (self.out / "study").mkdir(exist_ok=True)
+        sections = articles(HERE / "web.typ")
+        if list(sections) != ["index", *self.topics]:
+            raise ValueError("Check study guide HTML export")
+        topics = list(self.topics.values())
+        for key, content in sections.items():
+            path = f"study/{key}.html"
+            crumb = '<a href="../index.html">Linear Algebra</a>'
+            if key == "index":
+                title = "Study guide"
+                bottom = '<a class="guide-download" href="../problemsets/study-guide.pdf" download>Download printable guide (PDF)</a>'
+            else:
+                t = self.topics[key]
+                title = t["name"]
+                crumb += ' / <a href="index.html">Study guide</a>'
+                neighbors = []
+                for i, direction in ((t["page"] - 2, "Previous"), (t["page"], "Next")):
+                    if 0 <= i < len(topics):
+                        other = topics[i]
+                        neighbors.append(
+                            f'<a href="{other["id"]}.html"><small>{direction}</small>{escape(other["name"])}</a>'
+                        )
+                    else:
+                        neighbors.append("<span></span>")
+                bottom = f'<nav class="adjacent" aria-label="Topics">{"".join(neighbors)}</nav>'
+            page(
+                path,
+                title,
+                f"""<div class="wrap guide">
+                <div class="crumb">{crumb}</div>{content.replace("#000000", "currentColor")}{bottom}
+              </div><script type="module" src="../assets/guide.js"></script>""",
+            )
 
     def compile(self):
         if any("set" not in q for q in self.questions.values()):

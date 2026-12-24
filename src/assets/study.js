@@ -19,6 +19,10 @@ function links(container, ids) {
   }
 }
 
+function bookPage(n) {
+  return modal.dataset.book ? book + "page-" + n + ".html" : book + "#page=" + n;
+}
+
 function reading() {
   const link = body.querySelector(".book-link");
   const choose = body.querySelector(".choose-book");
@@ -26,13 +30,13 @@ function reading() {
   choose.onclick = () => picker.click();
   if (book) {
     link.hidden = false;
-    link.href = book + "#page=" + link.dataset.page;
+    link.href = bookPage(link.dataset.page);
     choose.textContent = "Change PDF";
     body.querySelector(".source-page")?.remove();
     if (Number(plan.dataset.page)) {
       const source = document.createElement("a");
       source.className = "source-page";
-      source.href = book + "#page=" + (Number(plan.dataset.page) + 11);
+      source.href = bookPage(Number(plan.dataset.page) + 11);
       source.textContent = "Exercise on p. " + plan.dataset.page + " ↗";
       source.target = "_blank";
       source.rel = "noopener";

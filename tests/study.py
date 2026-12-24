@@ -59,7 +59,7 @@ with sync_playwright() as playwright:
                     assert (
                         modal.locator(".book-link")
                         .get_attribute("href")
-                        .endswith(f"#page={topic['first'] + 11}")
+                        .endswith(f"page-{topic['first'] + 11}.html")
                     )
                 assert modal.locator(".study-scroll").evaluate("e => e.scrollWidth <= e.clientWidth")
             page.keyboard.press("Escape")

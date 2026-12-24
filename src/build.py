@@ -3,8 +3,10 @@
 import json
 from problemsets.render import prepare, worksheet
 from study import Study, transcript as read_captions
+from study.html_export import articles
 import re
 import shutil
+import sys
 from html import escape, unescape
 from pathlib import Path
 from string import Template
@@ -62,7 +64,7 @@ def doc(url, title):
     return f'<a href="{url}" target="_blank" rel="noopener">{icon("notes")}{escape(title)}</a>'
 
 
-def page(path, title, body, root="../"):
+def page(path, title, body, root="../", destination=OUT):
     materials = "".join(doc(root + url, name) for url, name in readings)
     html = template.substitute(
         title=escape(title),
@@ -73,7 +75,7 @@ def page(path, title, body, root="../"):
         description=escape(course_data["course_description"]),
         **{i: icon(i) for i in ["info", "bookmark", "moon", "sun", "close"]},
     )
-    (OUT / path).write_text(html)
+    (destination / path).write_text(html)
 
 
 def bookmark(key, title):
@@ -137,8 +139,10 @@ for slug, resource in resources.items():
     minutes, seconds = divmod(round(int(end[0]) * 3600 + int(end[1]) * 60 + float(end[2])), 60)
     url = resource["archive_url"].replace("http://www.archive.org/", "https://archive.org/")
     youtube = resource["youtube_key"]
-    lectures[num] = dict(title=title, url=url, youtube=youtube, captions=captions, slug=slug,
-                         cues=list(read_captions(OUT / captions)))
+    lectures[num] = dict(
+        thumb=thumb, title=title, url=url, youtube=youtube, captions=captions, slug=slug,
+        cues=list(read_captions(OUT / captions)),
+    )
     summary, example = map(escape, notes[num])
     zoom = doc(
         "../" + readings[0][0] + "#page=" + str(zoom_pages[num]),
@@ -202,6 +206,21 @@ for num, text in re.findall(r"Problem set (\d+)\s+(.*?)\(PDF\)", assignments, re
     )
 assert len(items["problemsets"]) == 10
 study.compile()
+study.web_pages(page)
+for key, content in articles(SRC / "problemsets/web.typ").items():
+    num = key.split("-")[1]
+    page(f"problemsets/{key}.html", f"Worksheet {num}", f"""
+        <div class="wrap guide full-sheet">
+          <div class="crumb"><a href="../index.html#problemsets">Problem sets</a> / <a href="problemset-{num}.html">Problem Set {num}</a></div>
+          <div class="eyebrow">MIT 18.06 / Full worksheet</div>
+          <h1>Problem Set {num}</h1>
+          <div class="downloads">
+            <a href="problemset-{num}.html">Solve one at a time →</a>
+            <a href="../study/index.html?set={num}">Study guide</a>
+            <a href="{key}.pdf" download>Download PDF</a>
+          </div>
+          <div class="prompt">{content.replace("#000000","currentColor")}</div>
+        </div>""")
 for lecture in items["lectures"]:
     lecture["body"] = lecture["body"].replace("<!-- practice -->", study.practice(lecture["num"]))
 
@@ -257,7 +276,7 @@ for group, (label, glyph) in groups.items():
             cover = f'<span class="paper-icon">{icon(glyph)}</span>'
             actions = doc(item["solution"], "Solutions")
             if group == "problemsets":
-                actions = doc(f"problemsets/worksheet-{num}.pdf", "Worksheet") + actions
+                actions = f'<a href="problemsets/worksheet-{num}.html">{icon("notes")}Worksheet</a>' + actions
             if group == "exams":
                 actions = doc(item["exam"], "Exam PDF") + actions
             heading = label
@@ -295,6 +314,7 @@ page(
     <div class="eyebrow">MIT OpenCourseWare <b>/</b> 18.06</div>
     <h1>Linear Algebra</h1>
     <div class="metadata"><span>{icon('person')}Prof. Gilbert Strang</span><span>{icon('calendar')}Spring 2010</span><span>{icon('cap')}Undergraduate</span></div>
+    <div><a class="guide-entry" href="study/index.html">{icon("notes")}Study guide →</a></div>
   </div></section>
   <section class="wrap library" aria-label="Course materials">
     <div class="toolbar">
@@ -307,4 +327,9 @@ page(
   </section>""",
     "",
 )
-print("Built", len(rows), "course pages and index.")
+print("Built", len(rows), "course pages, HTML worksheets, study guide and index.")
+
+if "--book" in sys.argv:
+    from study.local import build
+
+    build(page, study)

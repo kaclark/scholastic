@@ -14,7 +14,7 @@ Videos stream from Internet Archive with YouTube links as an alternative. Serve 
 
 Each file in `src/problemsets/exercises/` is a printable Typst source. Use a level-one heading for a section, a level-two heading for each problem and a separate line for each paragraph or display equation. The builder validates the numbering against the OCW assignments, compiles the print PDFs and embeds the equations as SVG. Exercise wording is adapted from the supplied textbook. The optional problem in set 3, the extra computing challenge in set 7, and the numbering difference in set 9 are preserved.
 
-Use **Previous**, **Next**, or the exercise menu to move through a problem set. Copy the problem number link to return to a specific exercise. The worksheet PDF includes the whole set.
+Use **Previous**, **Next**, or the exercise menu to move through a problem set. Copy the problem number link to return to a specific exercise. Open **Full worksheet** to read every exercise on one page. Each numbered heading links back to the answer editor. A printable PDF is available from that page.
 
 The Typst editor opens under each exercise. Select the expand icon for a larger workspace with a collapsible problem statement. Use **Done**, Escape, or Ctrl/Command + Enter to return to the inline view. Type plain text, delimit inline math with `$x$`, or add spaces for a display equation like `$ A x = b $`. Answer drafts are saved per problem in this browser. A dedicated WebAssembly worker renders the preview as a static image. The answer editor and calculation workspaces share syntax highlighting, but only the workspaces import the numerical helpers.
 
@@ -24,11 +24,13 @@ The first build downloads the checksum-pinned web compiler from npm. No Node ins
 
 ## Study resources
 
+The homepage links to a searchable HTML guide with a filter for each problem set. Typst exports the topic pages and full worksheets from the same content as the print editions.
+
 **Study more** opens a first step, a formula, a short explanation, textbook references, and a timed video excerpt with its transcript. Select another topic or follow **Review first** to work back through prerequisites. Each lecture’s notes link to the associated exercises. You can select your fourth-edition PDF for direct page links in a browser tab. The file stays on your device.
 
-The study index in `src/study/` uses printed fourth-edition page numbers and clip boundaries in seconds. Define prerequisites before dependent concepts in `topics.txt`. The build validates these against all 35 caption files, pairs them with `ideas.txt` and `problems.txt`, and compiles the linked study guide. Page zero denotes an OCW-only problem. Run `uv run --with playwright python tests/study.py http://127.0.0.1:8000` against a served build with Playwright Chromium installed.
+The study index in `src/study/` uses printed fourth-edition page numbers and clip boundaries in seconds. Define prerequisites before dependent concepts in `topics.txt`. The build validates these against all 35 caption files, pairs them with `ideas.txt` and `problems.txt`, and compiles the linked study guide. Page zero denotes an OCW-only problem. Use `python3 tests/guide.py` after the public build or `python3 tests/guide.py local` after the private build to check the HTML pages and links. Run `uv run --with playwright python tests/study.py http://127.0.0.1:8000` against a served build with Playwright Chromium installed.
 
-For a private study copy, put the supplied PDF at `src/textbook/linalg.pdf`, run `make book`, then serve `local/` over HTTP. The edition in `src/textbook/edition.typ` imports the original 586 pages with their existing layout. It adds PDF bookmarks, links from readings and assigned problems, and 72 native Typst review pages. Both the original PDF and `local/` are excluded from Git.
+For a private study copy, install Poppler’s `pdftotext`, put the supplied PDF at `src/textbook/linalg.pdf`, run `make book`, then serve `local/` over HTTP. The edition in `src/textbook/edition.typ` imports the original 586 pages with their existing layout. It adds PDF bookmarks, links from readings and assigned problems, and 72 native Typst review pages. The local HTML reader in `local/textbook/index.html` pairs each scanned page with searchable OCR text, which can contain errors in equations. Typst’s HTML export of the scans is cached on subsequent builds. Both the original PDF and `local/` are excluded from Git.
 
 ## Credits
 
