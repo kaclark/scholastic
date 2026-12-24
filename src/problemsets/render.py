@@ -1,0 +1,175 @@
+"""Render the same Typst exercises for print and responsive, selectable HTML."""
+
+import gzip
+import hashlib
+import re
+import shutil
+import subprocess
+import tarfile
+import urllib.request
+from html import escape
+from io import BytesIO
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+LABS = HERE.parent / "labs"
+TARGET = HERE.parents[1] / "dist" / "problemsets"
+RUNTIME = TARGET / "runtime"
+PACKAGE = (
+    "https://registry.npmjs.org/@myriaddreamin/typst-ts-web-compiler/-/typst-ts-web-compiler-0.7.0.tgz"
+)
+DIGEST = "07aa4e9a92632eba4898df1e09c9b91456e3c0c6e0ac8d44375979f2375e4cca"
+
+
+def prepare():
+    RUNTIME.mkdir(parents=True, exist_ok=True)
+    for name in ("math.typ", "det.wasm", "worker.js", "Apache-2.0.txt"):
+        shutil.copyfile(LABS / name, RUNTIME / name)
+    shutil.copyfile(LABS / "math.typ", RUNTIME / "helpers.txt")
+    # Pin and self-host the compiler. Only fetch it on first build or version change.
+    binary = RUNTIME / "compiler-0.7.0.wasm.gz"
+    module = RUNTIME / "compiler.mjs"
+    if not (binary.exists() and module.exists()):
+        package = urllib.request.urlopen(PACKAGE, timeout=90).read()
+        if hashlib.sha256(package).hexdigest() != DIGEST:
+            raise ValueError("Unexpected Typst web compiler package")
+        with tarfile.open(fileobj=BytesIO(package), mode="r:gz") as archive:
+            prefix = "package/pkg/typst_ts_web_compiler"
+            module.write_bytes(archive.extractfile(prefix + ".mjs").read())
+            binary.write_bytes(
+                gzip.compress(archive.extractfile(prefix + "_bg.wasm").read(), compresslevel=6, mtime=0)
+            )
+
+
+def typeset(num, source):
+    cli = ["typst", "compile", "--ignore-system-fonts"]
+    subprocess.run(
+        cli
+        + ["--input", f"number={num}", str(HERE / "sheet.typ"), str(TARGET / f"worksheet-{num}.pdf")],
+        check=True,
+    )
+    # Batch the distinct expressions. Preserve Typst's inline vs display math spacing.
+    expressions = list(dict.fromkeys(re.findall(r"\$[^$\n]+\$", source)))
+    math = '#set math.mat(delim:"[")\n#set math.vec(delim:"[")\n#show math.equation: html.frame\n'
+    output = subprocess.run(
+        cli + ["--features", "html", "--format", "html", "-", "-"],
+        input=math + "\n\n".join(expressions),
+        text=True,
+        capture_output=True,
+    )
+    if output.returncode:
+        raise ValueError(output.stderr)
+    frames = re.findall(r"<svg .*?</svg>", output.stdout, re.S)
+    # Keep a single definition for each glyph across the page.
+    symbols = {}
+    rendered = {}
+    for key, svg in zip(expressions, frames, strict=True):
+        for id, glyph in re.findall(r'<symbol id="([^"]+)"(.*?)</symbol>', svg, re.S):
+            symbols[id] = glyph
+        svg = re.sub(r"<defs>.*?</defs>", "", svg, flags=re.S)
+        svg = svg.replace("#000000", "currentColor").replace(
+            "<svg ", f'<svg role="img" aria-label="{escape(key[1:-1].strip())}" ', 1
+        )
+        rendered[key] = svg
+    defs = "".join(f'<symbol id="{k}"{v}</symbol>' for k, v in symbols.items())
+    return (
+        rendered,
+        f'<svg width="0" height="0" aria-hidden="true" style="position:absolute"><defs>{defs}</defs></svg>',
+    )
+
+
+def lab(key):
+    file = LABS / (key + ".typ")
+    if not file.exists():
+        return ""
+    return f"""<details class="lab" data-lab="{key}">
+      <summary>Typst workspace</summary>
+      <div class="editor">
+        <p>Edit the calculation and run it here. Use <code>#result("Label", value)</code> to display an answer.</p>
+        <textarea spellcheck="false" autocapitalize="off" rows="{min(14,len(file.read_text().splitlines())+1)}" aria-label="Typst code for {key}">{escape(file.read_text())}</textarea>
+        <div class="lab-buttons"><button class="run">Run Typst</button><button class="reset">Reset</button>
+          <a href="runtime/helpers.txt" target="_blank" rel="noopener">Helper functions</a></div>
+        <div class="results" role="status"></div>
+      </div>
+    </details>"""
+
+
+def worksheet(num, assignment, solutions):
+    source = (HERE / "exercises" / f"{num}.typ").read_text()
+    math, defs = typeset(num, source)
+    sections = []
+    links = []
+    labs = []
+    numbers = {}
+    for part in re.split(r"^= ", source, flags=re.M)[1:]:
+        header, *problems = re.split(r"^== ", part, flags=re.M)
+        sec, name = header.strip().split(" ", 1)
+        anchor = "sec-" + sec.replace(".", "-")
+        links.append(f'<a href="#{anchor}"><span>{sec}</span>{escape(name)}</a>')
+        numbers[sec] = []
+        body = []
+        for problem in problems:
+            head, *lines = problem.strip().splitlines()
+            number, _, tag = head.partition(" ")
+            key = sec + "-" + number
+            if number != "Lab":
+                numbers[sec].append(int(number))
+            label = f"Problem {number}" if number != "Lab" else "Computing exercise"
+            parts = []
+            for line in lines:
+                if not line:
+                    continue
+                if line.startswith("$ "):
+                    parts.append(f'<div class="formula">{math[line]}</div>')
+                    continue
+                chunks = re.split(r"(\$[^$]+\$|`[^`]+`)", line)
+                prose = "".join(
+                    (
+                        math[c]
+                        if c.startswith("$")
+                        else f"<code>{escape(c[1:-1])}</code>" if c.startswith("`") else escape(c)
+                    )
+                    for c in chunks
+                )
+                parts.append("<p>" + prose + "</p>")
+            workspace = lab(key)
+            if workspace:
+                labs.append(f'<a class="lab-link" href="#p{key}">{sec} · {label}</a>')
+            badge = f"<span>{escape(tag)}</span>" if tag else ""
+            body.append(
+                f'<article id="p{key}"><h3><a href="#p{key}">{label}</a>{badge}</h3>{"".join(parts)}{workspace}</article>'
+            )
+        sections.append(
+            f'<section id="{anchor}"><h2><span>{sec}</span>{escape(name)}</h2>{"".join(body)}</section>'
+        )
+    expected = {}
+    for line in assignment.splitlines():
+        if "from section" not in line:
+            continue
+        prefix, section = line.split("from section")
+        expected[section.strip()[:3]] = [
+            int(x) for x in re.findall(r"\d+", re.sub(r"\(.*?\)", "", prefix))
+        ]
+    if num == "3":
+        expected["3.3"].insert(0, 17)
+    # The supplied edition numbers the second MIT computing challenge 12.
+    if num == "9":
+        expected["8.1"].append(12)
+    if expected != numbers:
+        raise ValueError(f"Check problem set {num}: {expected} vs {numbers}")
+    count = source.count("\n== ")
+    menu = (
+        '<div class="eyebrow">Typst workspaces</div><nav aria-label="Typst workspaces">'
+        + "".join(labs)
+        + "</nav>"
+        if labs
+        else ""
+    )
+    return f"""{defs}<div class="sheet-intro">
+        <p>{count} exercises adapted from Gilbert Strang’s <em>Introduction to Linear Algebra</em>, 4th edition (2009).</p>
+        <div class="downloads"><a href="worksheet-{num}.pdf" target="_blank" rel="noopener">Worksheet PDF</a>{solutions}</div>
+      </div>
+      <div class="worksheet">
+        <aside><div class="eyebrow">In this set</div><nav aria-label="Sections">{"".join(links)}</nav>{menu}</aside>
+        <div class="problems">{"".join(sections)}</div>
+      </div><script type="module" src="../assets/labs.js"></script>"""

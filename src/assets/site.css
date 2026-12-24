@@ -901,3 +901,265 @@ iframe {
     scroll-margin-top: 390px;
   }
 }
+
+/* Typeset exercise sheets */
+.sheet-intro {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  padding: 0 0 24px;
+  border-bottom: 1px solid var(--line);
+}
+.sheet-intro p {
+  font-size: 0.96rem;
+}
+.worksheet {
+  display: grid;
+  grid-template-columns: minmax(190px, 24%) minmax(0, 1fr);
+  gap: 6%;
+  margin: 38px auto 0;
+}
+.worksheet aside {
+  position: sticky;
+  top: 25px;
+  align-self: start;
+}
+.worksheet nav {
+  display: grid;
+  gap: 15px;
+  margin-top: 22px;
+}
+.worksheet nav a {
+  font-size: 0.94rem;
+  gap: 15px;
+  align-items: baseline;
+  line-height: 1.45;
+}
+.worksheet nav span {
+  color: var(--muted);
+  font-size: 0.875rem;
+  font-variant-numeric: tabular-nums;
+}
+.problems section + section {
+  margin-top: 52px;
+}
+.problems section,
+.problems article {
+  scroll-margin-top: 22px;
+}
+.problems h2 {
+  font-size: 2.15rem;
+  letter-spacing: -0.032em;
+  line-height: 1.2;
+  margin: 0 0 6px;
+}
+.problems h2 span {
+  color: var(--accent);
+  margin-right: 16px;
+  font-size: 0.86em;
+  font-variant-numeric: lining-nums;
+}
+.problems article {
+  padding: 22px 0 26px;
+  border-bottom: 1px solid var(--line);
+}
+.problems article h3 {
+  margin: 0 0 11px;
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  flex-wrap: wrap;
+  font-size: 1rem;
+  font-weight: 650;
+}
+.problems h3 span {
+  color: var(--accent);
+  background: var(--tint);
+  padding: 3px 8px;
+  border-radius: 5px;
+  font:
+    550 0.8rem DM,
+    sans-serif;
+}
+.problems article > p {
+  font: 1.24rem/1.65 var(--serif);
+  color: var(--ink);
+  margin-top: 6px;
+  overflow-wrap: anywhere;
+}
+.problems code {
+  font-size: 0.86em;
+}
+.typst-frame {
+  vertical-align: middle;
+  max-width: 100%;
+}
+p .typst-frame {
+  vertical-align: -0.1em;
+  max-height: 1.75em;
+}
+.formula {
+  display: flex;
+  justify-content: safe center;
+  align-items: center;
+  padding: 18px 3px;
+  font-size: 1.28rem;
+  overflow-x: auto;
+}
+.formula svg {
+  flex-shrink: 0;
+  max-width: none;
+}
+.lab {
+  margin-top: 20px;
+  border-radius: 9px;
+  border: 1px solid var(--line);
+  overflow: hidden;
+}
+.lab summary {
+  cursor: pointer;
+  color: var(--accent);
+  font-size: 0.95rem;
+  font-weight: 600;
+  padding: 12px 16px;
+  background: var(--panel);
+}
+.lab summary span {
+  margin: 0 6px;
+}
+.editor {
+  padding: 16px;
+}
+.editor p {
+  font-size: 0.92rem;
+}
+.editor textarea {
+  margin: 12px 0;
+  width: 100%;
+  padding: 16px;
+  border-radius: 7px;
+  background: #212725;
+  color: #f1f3e8;
+  resize: vertical;
+  font:
+    0.96rem/1.55 ui-monospace,
+    monospace;
+  border: none;
+  tab-size: 2;
+}
+.lab-buttons {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  flex-wrap: wrap;
+  font-size: 0.93rem;
+}
+.lab-buttons a {
+  margin-left: auto;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.run {
+  background: #bb431d;
+  color: white;
+  padding: 9px 17px;
+  border-radius: 6px;
+  font-weight: 600;
+}
+.run:hover {
+  background: #9c3616;
+  color: white;
+}
+.results:not(:empty) {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  margin-top: 16px;
+  border-top: 1px solid var(--line);
+  padding-top: 12px;
+  font-size: 0.92rem;
+}
+.results h4 {
+  margin: 12px 0 6px;
+}
+.results canvas {
+  width: 100%;
+  display: block;
+}
+.matrix {
+  overflow: auto;
+  max-height: 300px;
+}
+.matrix table {
+  font: 0.93rem/1.55 monospace;
+  margin: 8px 0;
+  border-inline: 2px solid var(--sub);
+  border-radius: 6px;
+  padding: 0 6px;
+  text-align: right;
+}
+.matrix td {
+  padding: 2px 8px;
+}
+@media (max-width: 800px) {
+  .worksheet {
+    display: block;
+    margin-top: 24px;
+  }
+  .worksheet aside {
+    position: static;
+    margin-bottom: 30px;
+  }
+  .worksheet nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 12px;
+  }
+  .worksheet nav a {
+    background: var(--panel);
+    padding: 6px 9px;
+    gap: 6px;
+    border-radius: 5px;
+    font-size: 0.88rem;
+  }
+  .problems h2 {
+    font-size: 1.8rem;
+  }
+  .problems article > p {
+    font-size: 1.16rem;
+  }
+  .formula {
+    font-size: 1.05rem;
+  }
+  .editor {
+    padding: 10px;
+  }
+  .editor textarea {
+    font-size: 1rem;
+    padding: 10px;
+  }
+}
+.worksheet aside nav + .eyebrow {
+  margin-top: 30px;
+}
+.worksheet aside {
+  max-height: calc(100vh - 52px);
+  overflow: auto;
+}
+.worksheet .lab-link {
+  color: var(--accent);
+}
+.worksheet .lab-link:hover {
+  text-decoration: underline;
+}
+@media (max-width: 800px) {
+  .worksheet aside {
+    max-height: none;
+  }
+  .formula svg {
+    max-width: 100%;
+    height: auto !important;
+  }
+}

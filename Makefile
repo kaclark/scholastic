@@ -26,6 +26,6 @@ quickstart: materials
 	docker compose up --build -d
 
 upload:
-	git add src/*
+	git add -- src ':!src/archive' ':!src/textbook'
 	git commit -m "$(msg)"
 	git push

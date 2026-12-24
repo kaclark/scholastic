@@ -17,6 +17,12 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
+      - name: Install Typst
+        run: |
+          python3 src/problemsets/install-typst.py "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP" >> "$GITHUB_PATH"
+      - name: Check Typst calculations
+        run: python3 tests/labs.py
       - name: Build course from MIT OpenCourseWare
         run: make build
       - uses: actions/upload-pages-artifact@v5

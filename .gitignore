@@ -1,2 +1,6 @@
 dist/*
 *.wasm
+
+__pycache__/
+/src/textbook/*.pdf
+!/src/labs/det.wasm

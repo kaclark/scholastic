@@ -1,6 +1,7 @@
 """Build static pages from the extracted MIT OCW archive or its original zip."""
 
 import json
+from problemsets.render import prepare, worksheet
 import re
 import shutil
 from html import escape, unescape
@@ -172,6 +173,7 @@ for slug, resource in resources.items():
 items["lectures"].sort(key=lambda row: row["num"].zfill(2))
 assert {row["num"] for row in items["lectures"]} == set(notes), "Check lecture numbering"
 
+prepare()
 assignments = data("pages/assignments")["content"]
 # The assignment table is plain text in the stored archive and HTML in newer exports.
 if "<table" in assignments:
@@ -180,14 +182,8 @@ if "<table" in assignments:
 for num, text in re.findall(r"Problem set (\d+)\s+(.*?)\(PDF\)", assignments, re.S):
     title = f"Problem Set {num}"
     solution = media(next(r["file"] for r in resources.values() if r["title"] == title + " Solutions"))
-    exercises = "".join(
-        f"<li>{escape(line)}</li>" for line in text.removeprefix("Do problems:").strip().splitlines()
-    )
     sections = ", ".join(re.findall(r"from section (\d+\.\d+)", text))
-    body = f"""<article class="paper">
-      <h2>Assigned exercises</h2>
-      <p>From Gilbert Strang, <em>Introduction to Linear Algebra</em>, 4th edition (2009).</p>
-      <ul>{exercises}</ul>{doc('../' + solution, 'Solutions PDF')}</article>"""
+    body = worksheet(num, text, doc("../" + solution, "Solutions PDF"))
     items["problemsets"].append(
         dict(
             num=num,
@@ -196,7 +192,7 @@ for num, text in re.findall(r"Problem set (\d+)\s+(.*?)\(PDF\)", assignments, re
             body=body,
             subtitle="Sections " + sections,
             solution=solution,
-            keywords=text,
+            keywords=text + " " + " ".join(re.findall(r"<h2><span>[^<]+</span>([^<]+)</h2>", body)),
         )
     )
 assert len(items["problemsets"]) == 10
@@ -252,6 +248,8 @@ for group, (label, glyph) in groups.items():
         else:
             cover = f'<span class="paper-icon">{icon(glyph)}</span>'
             actions = doc(item["solution"], "Solutions")
+            if group == "problemsets":
+                actions = doc(f"problemsets/worksheet-{num}.pdf", "Worksheet") + actions
             if group == "exams":
                 actions = doc(item["exam"], "Exam PDF") + actions
             heading = label
