@@ -23,7 +23,7 @@ DIGEST = "07aa4e9a92632eba4898df1e09c9b91456e3c0c6e0ac8d44375979f2375e4cca"
 
 RENDERER = "https://registry.npmjs.org/@myriaddreamin/typst-ts-renderer/-/typst-ts-renderer-0.7.0.tgz"
 FONTS = "https://static.crates.io/crates/typst-assets/typst-assets-0.14.2.crate"
-COLORS = (HERE / "colors.typ").read_text() + "\n#show math.equation: color-terms\n"
+COLORS = (HERE / "colors.typ").read_text()
 
 
 def extract(url, checksum, files):
@@ -87,7 +87,8 @@ def typeset(num, source):
     # Batch the distinct expressions. Preserve Typst's inline vs display math spacing.
     expressions = list(dict.fromkeys(re.findall(r"\$[^$\n]+\$", source)))
     math = (
-        COLORS + '#set math.mat(delim:"[")\n#set math.vec(delim:"[")\n#show math.equation: html.frame\n'
+        COLORS + '\n#show math.equation: color-terms\n'
+        '#set math.mat(delim:"[")\n#set math.vec(delim:"[")\n#show math.equation: html.frame\n'
     )
     output = subprocess.run(
         cli + ["--features", "html", "--format", "html", "-", "-"],

@@ -1549,6 +1549,28 @@ body:has(dialog[open]) {
   color: #992f0d;
   padding: 16px;
 }
+.dark .preview-pane {
+  background: var(--panel);
+  border-color: var(--line);
+  color: var(--ink);
+}
+.dark .preview-title {
+  background: var(--lab-paper);
+  border-color: var(--line);
+}
+.dark .preview-title::before {
+  background: var(--lab-ink);
+  box-shadow: 0 0 0 4px #8fe1cc24;
+}
+.dark .preview.waiting {
+  color: var(--muted);
+}
+.dark .preview.waiting span {
+  color: var(--lab-ink);
+}
+.dark .preview.error {
+  color: var(--label-ink);
+}
 .preview img {
   display: block;
   width: 100%;

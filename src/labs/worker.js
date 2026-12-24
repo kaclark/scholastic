@@ -67,8 +67,9 @@ self.onmessage = async ({ data }) => {
     if (preview) {
       prelude +=
         colors +
-        `#set page(width: ${data.width}pt, height: auto, margin: 9pt, fill: white)
-#set text(size: 13pt)
+        `#show math.equation: color-terms.with(dark: ${Boolean(data.dark)})
+#set page(width: ${data.width}pt, height: auto, margin: 9pt, fill: none)
+#set text(size: 13pt, fill: ${data.dark ? 'rgb("#f6f5f1")' : "black"})
 #set math.mat(delim: "[")
 #set math.vec(delim: "[")
 `;

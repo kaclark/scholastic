@@ -21,6 +21,7 @@ function write(key, value) {
 function setTheme(dark) {
   document.documentElement.classList.toggle("dark", dark);
   $("#theme").setAttribute("aria-pressed", dark);
+  document.dispatchEvent(new Event("themechange"));
 }
 setTheme(read("theme") === "dark");
 $("#theme").onclick = () => {

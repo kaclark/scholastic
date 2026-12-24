@@ -94,7 +94,7 @@ function processNext() {
     });
     worker.onmessage = (event) => finish(event.data);
     worker.onerror = () => finish({ error: "Could not start Typst. Reload and try again." }, true);
-    worker.postMessage({ source, width });
+    worker.postMessage({ source, width, dark: document.documentElement.classList.contains("dark") });
   } catch (error) {
     finish({ error: error.message }, true);
   }
@@ -127,7 +127,7 @@ function cancelPreview() {
   objectUrl = null;
 }
 
-function update() {
+function update(delay = 300) {
   cancelPreview();
   const source = editor.value;
   const saved = read(key);
@@ -147,9 +147,11 @@ function update() {
   timer = setTimeout(() => {
     pending = { source, width: Math.max(190, Math.floor(previousWidth * 0.72)), revision: version };
     processNext();
-  }, 300);
+  }, delay);
 }
 
+// The preview is an isolated SVG image, so it cannot inherit the page's text colors.
+document.addEventListener("themechange", () => update(0));
 editor.addEventListener("input", () => {
   write(key, editor.value);
   if (read(key) === editor.value) unsaved.delete(key);

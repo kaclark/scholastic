@@ -20,8 +20,19 @@ with sync_playwright() as playwright:
     help_button = page.locator(".study-button")
     modal = page.locator(".study-more")
     page.goto(base + "/problemsets/problemset-1.html")
-    editor.fill("A vector $x = (1, 2)$")
-    page.locator(".preview img").wait_for(timeout=40000)
+    editor.fill("A vector $A x = (1, 2)$")
+    preview = page.locator(".preview img")
+    preview.wait_for(timeout=40000)
+    # Check the actual Typst image as well as the panel behind it.
+    theme = page.locator("#theme")
+    pane = page.locator(".preview-pane")
+    theme.click()
+    assert pane.evaluate("el => getComputedStyle(el).backgroundColor") != "rgb(255, 255, 255)"
+    svg = preview.evaluate("async el => (await fetch(el.src)).text()")
+    assert 'fill="#fff"' not in svg
+    assert all(color in svg for color in ("#f6f5f1", "#65dcc9", "#8ebcff", "#d5a7ff", "#ffac88"))
+    theme.click()
+    assert "#006b62" in preview.evaluate("async el => (await fetch(el.src)).text()")
     page.locator(".expand-answer").click()
     help_button.click()
     modal.locator(".prerequisites button").first.click()
