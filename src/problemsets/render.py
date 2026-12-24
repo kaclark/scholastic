@@ -178,7 +178,13 @@ def worksheet(num, assignment, solutions):
                 labs.append(f'<a class="lab-link" href="#p{key}">{sec} · {label}</a>')
             badge = f"<span>{escape(tag)}</span>" if tag else ""
             body.append(
-                f'<article id="p{key}"><h3><a href="#p{key}">{label}</a>{badge}</h3>{"".join(parts)}{workspace}<details class="answer" data-answer="{key}"><summary>Write answer</summary></details></article>'
+                f"""<article id="p{key}">
+                  <h3><a href="#p{key}">{label}</a>{badge}</h3>
+                  <div class="prompt">{"".join(parts)}</div>{workspace}
+                  <button class="answer" data-answer="{key}" aria-haspopup="dialog" hidden>
+                    <svg class="icon" aria-hidden="true"><use href="#i-sets"/></svg><span>Write answer</span>
+                  </button>
+                </article>"""
             )
         sections.append(
             f'<section id="{anchor}"><h2><span>{sec}</span>{escape(name)}</h2>{"".join(body)}</section>'
@@ -212,5 +218,43 @@ def worksheet(num, assignment, solutions):
       </div>
       <div class="worksheet">
         <aside><div class="eyebrow">In this set</div><nav aria-label="Sections">{"".join(links)}</nav>{menu}</aside>
-        <div class="problems">{"".join(sections)}</div>
-      </div><script type="module" src="../assets/labs.js"></script><script type="module" src="../assets/answers.js"></script>"""
+        <div class="problems">
+          <div class="pager" role="group" aria-label="Exercise navigation" hidden>
+            <label><span aria-live="polite"></span><select aria-label="Jump to exercise"></select></label>
+            <button class="previous" aria-label="Previous exercise"><span aria-hidden="true">←</span> Previous</button>
+            <button class="next" aria-label="Next exercise">Next <span aria-hidden="true">→</span></button>
+            <progress max="{count}" aria-label="Position in set"></progress>
+          </div>
+          {"".join(sections)}
+        </div>
+      </div>
+      <dialog class="answer-dialog" closedby="any" aria-labelledby="answer-title" aria-describedby="answer-context">
+        <div class="answer-heading">
+          <svg class="icon" aria-hidden="true"><use href="#i-sets"/></svg>
+          <div><h2 id="answer-title">Your answer</h2><div id="answer-context"></div></div>
+          <button class="close-answer" aria-label="Close answer editor"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button>
+        </div>
+        <div class="answer-body">
+          <details class="reference"><summary>Problem statement</summary></details>
+          <div class="answer-tools" role="group" aria-label="Insert Typst">
+            <button><i aria-hidden="true">x²</i>Inline math</button>
+            <button><i aria-hidden="true">=</i>Equation</button>
+            <button><i aria-hidden="true">½</i>Fraction</button>
+            <button><i aria-hidden="true">[ ]</i>Matrix</button>
+          </div>
+          <div class="answer-panes">
+            <div class="source-pane">
+              <label for="answer-source">Typst source</label>
+              <textarea id="answer-source" autofocus spellcheck="false" autocapitalize="off" placeholder="Write your reasoning here…&#10;Use $x^2$ for math."></textarea>
+            </div>
+            <div class="preview-pane">
+              <div class="preview-title">Live preview</div>
+              <div class="preview" role="status"></div>
+            </div>
+          </div>
+        </div>
+        <div class="answer-footer"><span class="draft" role="status"></span><button class="done">Done</button></div>
+      </dialog>
+      <script type="module" src="../assets/worksheet.js"></script>
+      <script type="module" src="../assets/labs.js"></script>
+      <script type="module" src="../assets/answers.js"></script>"""

@@ -143,32 +143,3 @@ for (const lab of document.querySelectorAll(".lab")) {
     editor.focus();
   };
 }
-
-for (const link of document.querySelectorAll(".lab-link")) {
-  link.addEventListener("click", () => {
-    document.getElementById(link.hash.slice(1)).querySelector(".lab").open = true;
-  });
-}
-
-// Keep the section index aligned with the exercise in view.
-const sectionLinks = [...document.querySelectorAll('.worksheet nav a[href^="#sec-"]')];
-const sections = sectionLinks.map((link) => document.getElementById(link.hash.slice(1)));
-let current;
-function highlightSection() {
-  const atEnd = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 1;
-  const index = atEnd
-    ? sections.length - 1
-    : Math.max(
-        0,
-        sections.findLastIndex((section) => section.getBoundingClientRect().top <= 90),
-      );
-  const next = sectionLinks[index];
-  if (current !== next) {
-    current?.removeAttribute("aria-current");
-    next.setAttribute("aria-current", "location");
-    current = next;
-  }
-}
-highlightSection();
-window.addEventListener("scroll", highlightSection, { passive: true });
-window.addEventListener("resize", highlightSection);

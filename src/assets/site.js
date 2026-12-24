@@ -29,7 +29,7 @@ $("#theme").onclick = () => {
   write("theme", dark ? "dark" : "light");
 };
 
-const dialog = $("dialog");
+const dialog = $('dialog[aria-labelledby="about"]');
 $("#info").onclick = () => dialog.showModal();
 dialog.onclick = (event) => {
   const rect = dialog.getBoundingClientRect();
