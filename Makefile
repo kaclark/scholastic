@@ -1,36 +1,29 @@
-#container shortcuts
-dcompose:
-	sudo docker compose up
+.PHONY: materials build serve dcompose dcompile dclean quickstart
 
-dcompile:
-	sudo docker exec -it scholastic-server-1 bash -c 'cd /var/www/ && bash compile-html.sh'
-
-dcompilepdf:
-	sudo docker exec -it scholastic-server-1 bash -c 'cd /var/www/ && bash compile.sh'
-
-dclean:
-	sudo docker rm scholastic-server-1 
-	sudo docker rmi scholastic-server
-
-quickstart:
-	sudo docker compose -d up #dcompose but modified to be detached
-	sudo docker exec -it scholastic-server-1 bash -c 'cd /var/www/ && bash compile-html.sh' #dcompile
-	qutebrowser http://localhost:9996
-
-#localhost shortcuts
-install_rust:
-	curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs  | sh -s -- -y
-	. "$HOME/.cargo/env"
-
-install:
-	cargo install --locked typst-cli	
-	cargo install simple-http-server
-
-build:
+build: materials
 	bash compile-html.sh
 
-serve:
-	simple-http-server -p 8000 dist/
+materials:
+	@if [ ! -f src/archive/data.json ] && [ ! -f src/archive/18.06-spring-2010.zip ]; then \
+		mkdir -p src/archive && cd src/archive && \
+		curl -fL --retry 3 https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/18.06-spring-2010.zip -o course.zip.part && \
+		mv course.zip.part 18.06-spring-2010.zip; \
+	fi
+
+serve: build
+	python3 -m http.server 8000 --directory dist
+
+dcompose: materials
+	docker compose up --build
+
+dcompile:
+	docker compose exec server bash compile-html.sh
+
+dclean:
+	docker compose down
+
+quickstart: materials
+	docker compose up --build -d
 
 upload:
 	git add src/*
