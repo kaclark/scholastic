@@ -1,89 +1,58 @@
-"""Prepare OCW problem excerpts and index the related Typst review material."""
+"""Render 18.03 assignments as reflowable HTML with color-coded Typst equations."""
 
-import json
-import subprocess
-from html import escape
+import re
 from pathlib import Path
 
+from typst_html import articles
+
 HERE = Path(__file__).parent
-# The first part of each sheet often consists of book exercise numbers.
-# Keep the original references alongside the self-contained Part II problems.
-PART_ONE = {
-    "1": [(621, 766)],
-    "2": [(488, 710)],
-    "3": [(513, 689), (520, 602)],
-    "4": [(565, 715)],
-    "5": [(496, 602), (535, 633)],
-    "6": [(447, 591)],
-    "7": [(460, 607)],
-    "8": [(315, 453), (413, 562)],
-    "9": [(437, 534)],
-}
 SECOND_HALF = {"3": 11, "5": 20, "8": 32}
 
 
-def exercises(out, sheets):
-    cuts, problems, references = [], {}, {}
-
-    def excerpt(file, page, top, bottom, label):
-        cuts.append(dict(file=file, page=page, top=top, bottom=bottom))
-        return (
-            f'<img class="original" loading="lazy" src="question-{len(cuts):02}.png" '
-            f'width="480" height="{bottom - top}" alt="{escape(label)}, MIT worksheet page {page}">'
-        )
-
-    for num, files in sheets.items():
-        references[num] = "".join(
-            excerpt(file, 1, a, b, f"Set {num}, Part I")
-            for file, (a, b) in zip(files, PART_ONE[num], strict=True)
-        )
+def exercises(root, sheets):
+    prompts = articles(HERE / "mit.typ", root)
+    references = articles(HERE / "part-one.typ", root)
+    assert references.keys() == sheets.keys()
+    problems = {}
     for line in (HERE / "problems.txt").read_text().splitlines():
         if line.startswith("#"):
             continue
-        num, key, ranges, title, formula, hint, video, start, parents = line.split("|")
+        num, key, page, title, formula, hint, video, start, parents = line.split("|")
         assert key not in problems and set(parents.split()) <= problems.keys()
         file = sheets[num][int(int(key) >= SECOND_HALF.get(num, 100))]
-        images = ""
-        for region in ranges.split():
-            page, span = region.split(":")
-            top, bottom = map(int, span.split("-"))
-            images += excerpt(file, int(page), top, bottom, f"Problem {key} · {title}")
-        if key == "29":
-            images += excerpt(sheets[num][1], 1, 585, 611, "MIT correction for 29")
         problems[key] = dict(
             num=num,
             title=title,
             hint=hint,
-            images=images,
+            source=f"{file}#page={page}",
+            prompt=prompts.pop(key),
             video=int(video),
             start=int(start),
             parents=parents,
             formula=f"$ {formula} $",
         )
-    target = out / "problemsets"
-    config = target / "excerpts.json"
-    config.write_text(json.dumps(cuts))
-    subprocess.run(
-        [
-            "typst",
-            "compile",
-            "--root",
-            str(out.parent),
-            "--input",
-            "base=" + out.name,
-            "--format",
-            "png",
-            "--ppi",
-            "216",
-            str(HERE / "excerpts.typ"),
-            str(target / "question-{n}.png"),
-        ],
-        check=True,
-    )
-    config.unlink()
-    for i in range(len(cuts)):
-        assert (target / f"question-{i + 1:02}.png").is_file()
+    assert not prompts, "Unassigned MIT problems"
     return problems, references
+
+
+def worksheet_html(html):
+    # Shared glyphs must stay visible when their first exercise is hidden by the pager.
+    symbols = {}
+
+    def collect(match):
+        for name, path in re.findall(r'<symbol id="([^"]+)"(.*?)</symbol>', match[1], re.S):
+            symbols[name] = path
+        return ""
+
+    html = re.sub(r'<defs id="glyph">(.*?)</defs>', collect, html, flags=re.S)
+    # The shared study guide also supplies symbols. Keep those in its existing definition block.
+    for name in re.findall(r'<symbol id="([^"]+)"', html):
+        symbols.pop(name, None)
+    glyphs = "".join(f'<symbol id="{key}"{path}</symbol>' for key, path in symbols.items())
+    return (
+        f'<svg width="0" height="0" aria-hidden="true" style="position:absolute"><defs>{glyphs}</defs></svg>'
+        + html.replace("#000000", "currentColor")
+    )
 
 
 def ep_hint(section, number):

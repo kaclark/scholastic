@@ -14,7 +14,7 @@ sys.path.insert(0, str(ROOT / "shared"))
 from textbook import reader
 from course import Course, doc, icon, watch
 from worksheet import layout
-from problemsets.render import exercises, ep_hint
+from problemsets.render import exercises, ep_hint, worksheet_html
 from captions import transcript, timestamp
 from typst_html import articles
 from runtime import render_math, prepare, RUNTIME
@@ -67,7 +67,7 @@ def mathlets(html):
 
 assignments = {str(i): row for i, row in enumerate(table("assignments"), 1)}
 sheets = {num: files(row[1]) for num, row in assignments.items()}
-questions, part_one = exercises(out, sheets)
+questions, part_one = exercises(ROOT, sheets)
 math, defs = render_math("\n".join(q["formula"] for q in questions.values()))
 
 
@@ -96,7 +96,7 @@ def ep_entries(key):
             anchor = f"pep-{key}-{ref}"
             label = f"§{section} · {number}"
             link = f'<a href="../problemsets/problemset-{num}.html#{anchor}">{label} →</a>'
-            yield anchor, section, number, printed, link, prompts[ref].replace("#000000", "currentColor")
+            yield anchor, section, number, printed, link, prompts[ref]
 
 
 course.shortcuts = [("study/readings.html", "Readings"), ("study/recitations.html", "Recitations")]
@@ -379,7 +379,7 @@ for num, assignment in assignments.items():
     full = f"""<div class="wrap guide"><div class="crumb"><a href="../index.html#problemsets">Problem sets</a> /
       <a href="problemset-{num}.html">Solve one at a time →</a></div>
       <h1>Problem Set {num}</h1>{downloads(originals + solutions + book_link)}
-      <h2>Part I</h2>{part_one[num]}
+      <h2>Part I</h2><div class="prompt mit-task">{part_one[num]}</div>
       {downloads('<a href="../study/readings.html#exercises">Mattuck’s exercises and solutions →</a>')}"""
     for k in selection:
         if ep_problems[k]:
@@ -394,7 +394,9 @@ for num, assignment in assignments.items():
         code = sessions[k]["code"]
         title = escape(q["title"])
         links.append(f'<a href="#sec-{k}"><span>{code}</span>{title}</a>')
-        resources = downloads(session_link(k) + mathlets(assignment[1]))
+        resources = downloads(
+            session_link(k) + mathlets(assignment[1]) + doc("../" + q["source"], "Original MIT problem")
+        )
         extra = ""
         queue = [k]
         for anchor, sec, number, printed, _, prompt in ep_entries(k):
@@ -419,15 +421,15 @@ for num, assignment in assignments.items():
               <span hidden class="plan" data-topics="{related_topics}">{ep_hint(sec, number)}</span></article>"""
         sections.append(f"""<section id="sec-{k}" data-session="{code}"><h2><span>{code}</span>{title}</h2>
           <article id="p{k}"><h3><a href="#p{k}">Problem {k}</a><span>Part II</span></h3>
-          <div class="prompt">{q["images"]}</div>{resources}
+          <div class="prompt mit-task">{q["prompt"]}</div>{resources}
           <span hidden class="plan" data-topics="{k}">{escape(q["hint"])}</span></article>{extra}</section>""")
-        full += f"<h3>{practice(k)} · {title}</h3>{q['images']}{resources}"
+        full += f'<div class="prompt ep-task mit-task"><h3>{practice(k)} · {title}</h3>{q["prompt"]}</div>{resources}'
         while queue:
             topic = queue.pop()
             if topic not in required:
                 required.add(topic)
                 queue.extend(questions[topic]["parents"].split())
-    course.page(f"problemsets/worksheet-{num}.html", "Worksheet " + num, full + "</div>")
+    course.page(f"problemsets/worksheet-{num}.html", "Worksheet " + num, worksheet_html(full + "</div>"))
     body = layout(
         num,
         count,
@@ -444,7 +446,7 @@ for num, assignment in assignments.items():
             num=num,
             title="Problem Set " + num,
             slug="problemset-" + num,
-            body=body,
+            body=worksheet_html(body),
             subtitle=titles[0] + " · " + titles[-1],
             solution=solution,
             keywords=" ".join(titles + [sec for k in selection for sec, _, _ in ep_problems[k]]),

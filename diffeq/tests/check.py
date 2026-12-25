@@ -31,9 +31,16 @@ seen = set()
 for n in range(1, 10):
     sheet = (course / f"problemsets/problemset-{n}.html").read_text()
     full = (course / f"problemsets/worksheet-{n}.html").read_text()
+    for html in (sheet, full):
+        assert 'class="original"' not in html
+        assert 'class="typst-frame"' in html and 'fill="#006b62"' in html
+        assert 'fill="#79429c"' in html and 'fill="#ae431c"' in html
     questions = re.findall(r'<article id="([^"]+)">(.*?)</article>', sheet, re.S)
     assert len(questions) == int(re.search(r'<progress max="(\d+)"', sheet)[1])
     for key, question in questions:
+        assert 'class="typst-frame"' in question, key
+        if key[1:].isdigit():
+            assert "Original MIT problem" in question
         assert key not in seen
         seen.add(key)
         topics = re.search(r'data-topics="([^"]+)"', question)[1].split()

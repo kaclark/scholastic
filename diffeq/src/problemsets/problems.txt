@@ -1,34 +1,34 @@
-# MIT set | problem | page:top-bottom in PDF points | topic | formula | first step | 2003 recording | clip start in seconds | review first
-1|0|2:74-367|Separable growth|x' = k(t) x|Divide by the population only after checking the zero solution. Integrate the time-dependent rate and ask whether that integral stays finite.|1|120|
-1|1|2:367-763 3:50-370|Direction fields|y' = y^2 - x|Fix a slope m and solve for the points that share it. Start with the zero-slope curve.|1|1020|
-1|2|3:370-516|Euler’s method|y_(n+1) = y_n + h f(x_n, y_n)|Mark each left endpoint before adding the slope times the step size. Compare the resulting sum with the integral.|2|1590|1
-1|3|3:516-754|Linear models|x' = I x - r(t)|Write a balance for the fund. Which term grows in proportion to its balance and which term is a withdrawal?|3|75|0
-2|4|2:91-517|Integrating factors|mu(t) = exp(integral p(t) dif t)|Put the decay term on the left. Multiplying by the integrating factor should turn that entire side into a product derivative.|3|2265|3
-2|5|2:517-691|Roots of unity|z = r (cos theta + i sin theta)|Find the modulus and choose the angle from the correct quadrant. Mark the point on the complex plane before taking roots.|6|210|
-2|6|2:691-785 3:67-305|Complex exponentials|e^(i theta) = cos theta + i sin theta|Use the modulus to determine the real part of the exponent. Include every full turn when you solve for the angle.|6|415|5
-2|7|3:305-571|Sinusoidal response|a cos t + b sin t = A cos(t - phi)|Separate real and imaginary parts, then compare the cosine and sine coefficients with the angle subtraction formula.|7|925|6
-3|8|1:711-768 2:68-468|Phase lines|y' = f(y)|Mark the zeros of the right side. Test the sign in each interval before deciding whether arrows point toward or away from each zero.|5|375|1
-3|9|2:468-701|Linearization|u' approx f'(y_0) u|Shift the stable equilibrium to the origin. Separate the term proportional to the displacement from the quadratic correction.|5|1995|8
-3|11|1:629-750 2:50-481|Characteristic roots|m r^2 + b r + k = 0|Try an exponential solution. Relate the two roots to the motion you observe, using both initial position and initial velocity.|9|900|6
-3|12|2:481-718|Damped vibrations|Delta = b^2 - 4 m k|Locate the damping value at which the roots coincide. Then check the sign of the discriminant as the damping decreases.|10|1550|11
-4|13|2:74-454|Exponential response|P(D) e^(s t) = P(s) e^(s t)|Represent each oscillating input as the real part of an exponential. Evaluate the characteristic polynomial before dividing.|13|1320|11 6
-4|14|2:454-633|Complex gain|H(i omega) = k / (k - m omega^2 + i b omega)|Distinguish the spring drive from the displacement. The modulus gives the gain and the argument gives the phase shift.|13|150|7 13
-4|15|2:633-746|Resonance|P(D) (t e^(s t)) = P'(s) e^(s t) quad (P(s)=0)|Test the input exponent against the characteristic polynomial. For a simple root, multiply the trial exponential by time.|14|285|13
-4|16|3:49-628|Frequency response|G(omega) = abs(H(i omega))|With the numerator fixed, look for a minimum of the squared denominator. Remember the endpoint at zero frequency.|14|2295|14
-5|17|1:626-726 2:49-475|RLC circuits|L q'' + R q' + q/C = V(t)|First identify whether the output is charge or current. Differentiating charge changes the amplitude and phase of a sinusoid.|12|590|7 14
-5|18|2:475-622|Damping ratio|zeta = b / (2 sqrt(m k))|Divide the equation by the mass and compare the velocity coefficient with twice the natural frequency.|10|1820|12
-5|20|1:633-748 2:50-476|Fourier coefficients|b_n = 1/pi integral_(-pi)^pi f(t) sin(n t) dif t|Change just one coefficient at a time. Compare the error before and after adding that harmonic.|15|685|6
-5|21|2:476-743|Fourier series|sin(t - a) = sin t cos a - cos t sin a|Expand the phase shift before integrating. Check which frequencies actually occur in the resulting sum.|16|210|20
-6|22|1:617-770 2:48-75|Periodic solutions|x'' + omega_0^2 x = g(t)|Compare each nonzero Fourier frequency of the forcing with the natural frequency. Handle a matching frequency separately.|17|975|15 21
-6|23|2:75-221|Steps and impulses|dif/(dif t) u(t-a) = delta(t-a)|Draw the ordinary pieces first. A jump in the original function contributes an impulse weighted by the signed jump.|23|2500|
-6|24|2:221-398|Impulse response|H(s) = 1 / P(s)|Find the response to a unit impulse with zero prior history. Integrate it to recover the unit step response.|23|15|23
-6|25|2:398-640|Convolution|(f ast g)(t) = integral_0^t f(t-tau) g(tau) dif tau|Write the convolution integral with a separate integration variable. Check the limits before simplifying the trigonometric factors.|21|1635|24
-7|26|1:632-754 2:48-152|Laplace transform|F(s) = integral_0^infinity e^(-s t) f(t) dif t|Substitute a new time variable in the defining integral. Track the change in both the exponential and the differential.|19|1080|
-7|27|2:152-332|Transformed equations|cal(L) (x') = s X(s) - x(0)|Transform the operator first. Compare the transforms of a step and an impulse before solving for the output.|20|1830|26 24
-7|28|2:332-416|Second-order transforms|(s+a)^2 + b^2 = s^2 + 2 a s + a^2 + b^2|Factor out the leading coefficient, complete the square and identify the shift in the transform variable.|20|2280|27
-8|29|1:479-750 2:48-162|Pole diagrams|H(s) = Q(s) / P(s)|List the allowed poles before choosing a numerator. Check for cancellations and pairs of complex conjugates.|19|1725|28
-8|32|1:611-750 2:48-513|First-order systems|x' = v quad v' = -a v - b x|Use displacement and velocity as two coordinates. Write each derivative as a linear combination of those coordinates.|24|15|11
-8|33|2:513-709|Eigenvectors|A v = lambda v|Start with the characteristic polynomial. For each root, find a nonzero direction in which the matrix acts by scaling.|25|2210|32
-9|34|1:560-750 2:67-447|Complex eigenvalues|e^((a+i b)t) = e^(a t) (cos(b t) + i sin(b t))|Work with deviations from the baseline. The real part controls growth or decay and the imaginary part controls rotation.|26|100|33 6
-9|35|2:447-739 3:67-228|Phase portraits|lambda^2 - tr(A) lambda + det(A) = 0|Calculate the trace and determinant. Predict the type of equilibrium before testing a trajectory in the phase plane.|27|2150|33
-9|36|3:228-565|Matrix exponentials|e^(t A) = I + t A + t^2/2 A^2 + dots|Check how multiplying the given matrices corresponds to multiplying complex numbers. Apply that rule to powers in the exponential series.|29|960|33 6
+# MIT set | problem | PDF page | topic | formula | first step | 2003 recording | clip start in seconds | review first
+1|0|2|Separable growth|x' = k(t) x|Divide by the population only after checking the zero solution. Integrate the time-dependent rate and ask whether that integral stays finite.|1|120|
+1|1|2|Direction fields|y' = y^2 - x|Fix a slope m and solve for the points that share it. Start with the zero-slope curve.|1|1020|
+1|2|3|Euler’s method|y_(n+1) = y_n + h f(x_n, y_n)|Mark each left endpoint before adding the slope times the step size. Compare the resulting sum with the integral.|2|1590|1
+1|3|3|Linear models|x' = I x - r(t)|Write a balance for the fund. Which term grows in proportion to its balance and which term is a withdrawal?|3|75|0
+2|4|2|Integrating factors|mu(t) = exp(integral p(t) dif t)|Put the decay term on the left. Multiplying by the integrating factor should turn that entire side into a product derivative.|3|2265|3
+2|5|2|Roots of unity|z = r (cos theta + i sin theta)|Find the modulus and choose the angle from the correct quadrant. Mark the point on the complex plane before taking roots.|6|210|
+2|6|2|Complex exponentials|e^(i theta) = cos theta + i sin theta|Use the modulus to determine the real part of the exponent. Include every full turn when you solve for the angle.|6|415|5
+2|7|3|Sinusoidal response|a cos t + b sin t = A cos(t - phi)|Separate real and imaginary parts, then compare the cosine and sine coefficients with the angle subtraction formula.|7|925|6
+3|8|1|Phase lines|y' = f(y)|Mark the zeros of the right side. Test the sign in each interval before deciding whether arrows point toward or away from each zero.|5|375|1
+3|9|2|Linearization|u' approx f'(y_0) u|Shift the stable equilibrium to the origin. Separate the term proportional to the displacement from the quadratic correction.|5|1995|8
+3|11|1|Characteristic roots|m r^2 + b r + k = 0|Try an exponential solution. Relate the two roots to the motion you observe, using both initial position and initial velocity.|9|900|6
+3|12|2|Damped vibrations|Delta = b^2 - 4 m k|Locate the damping value at which the roots coincide. Then check the sign of the discriminant as the damping decreases.|10|1550|11
+4|13|2|Exponential response|P(D) e^(s t) = P(s) e^(s t)|Represent each oscillating input as the real part of an exponential. Evaluate the characteristic polynomial before dividing.|13|1320|11 6
+4|14|2|Complex gain|H(i omega) = k / (k - m omega^2 + i b omega)|Distinguish the spring drive from the displacement. The modulus gives the gain and the argument gives the phase shift.|13|150|7 13
+4|15|2|Resonance|P(D) (t e^(s t)) = P'(s) e^(s t) quad (P(s)=0)|Test the input exponent against the characteristic polynomial. For a simple root, multiply the trial exponential by time.|14|285|13
+4|16|3|Frequency response|G(omega) = abs(H(i omega))|With the numerator fixed, look for a minimum of the squared denominator. Remember the endpoint at zero frequency.|14|2295|14
+5|17|1|RLC circuits|L q'' + R q' + q/C = V(t)|First identify whether the output is charge or current. Differentiating charge changes the amplitude and phase of a sinusoid.|12|590|7 14
+5|18|2|Damping ratio|zeta = b / (2 sqrt(m k))|Divide the equation by the mass and compare the velocity coefficient with twice the natural frequency.|10|1820|12
+5|20|1|Fourier coefficients|b_n = 1/pi integral_(-pi)^pi f(t) sin(n t) dif t|Change just one coefficient at a time. Compare the error before and after adding that harmonic.|15|685|6
+5|21|2|Fourier series|sin(t - a) = sin t cos a - cos t sin a|Expand the phase shift before integrating. Check which frequencies actually occur in the resulting sum.|16|210|20
+6|22|1|Periodic solutions|x'' + omega_0^2 x = g(t)|Compare each nonzero Fourier frequency of the forcing with the natural frequency. Handle a matching frequency separately.|17|975|15 21
+6|23|2|Steps and impulses|dif/(dif t) u(t-a) = delta(t-a)|Draw the ordinary pieces first. A jump in the original function contributes an impulse weighted by the signed jump.|23|2500|
+6|24|2|Impulse response|H(s) = 1 / P(s)|Find the response to a unit impulse with zero prior history. Integrate it to recover the unit step response.|23|15|23
+6|25|2|Convolution|(f ast g)(t) = integral_0^t f(t-tau) g(tau) dif tau|Write the convolution integral with a separate integration variable. Check the limits before simplifying the trigonometric factors.|21|1635|24
+7|26|1|Laplace transform|F(s) = integral_0^infinity e^(-s t) f(t) dif t|Substitute a new time variable in the defining integral. Track the change in both the exponential and the differential.|19|1080|
+7|27|2|Transformed equations|cal(L) (x') = s X(s) - x(0)|Transform the operator first. Compare the transforms of a step and an impulse before solving for the output.|20|1830|26 24
+7|28|2|Second-order transforms|(s+a)^2 + b^2 = s^2 + 2 a s + a^2 + b^2|Factor out the leading coefficient, complete the square and identify the shift in the transform variable.|20|2280|27
+8|29|1|Pole diagrams|H(s) = Q(s) / P(s)|List the allowed poles before choosing a numerator. Check for cancellations and pairs of complex conjugates.|19|1725|28
+8|32|1|First-order systems|x' = v quad v' = -a v - b x|Use displacement and velocity as two coordinates. Write each derivative as a linear combination of those coordinates.|24|15|11
+8|33|2|Eigenvectors|A v = lambda v|Start with the characteristic polynomial. For each root, find a nonzero direction in which the matrix acts by scaling.|25|2210|32
+9|34|1|Complex eigenvalues|e^((a+i b)t) = e^(a t) (cos(b t) + i sin(b t))|Work with deviations from the baseline. The real part controls growth or decay and the imaginary part controls rotation.|26|100|33 6
+9|35|2|Phase portraits|lambda^2 - tr(A) lambda + det(A) = 0|Calculate the trace and determinant. Predict the type of equilibrium before testing a trajectory in the phase plane.|27|2150|33
+9|36|3|Matrix exponentials|e^(t A) = I + t A + t^2/2 A^2 + dots|Check how multiplying the given matrices corresponds to multiplying complex numbers. Apply that rule to powers in the exponential series.|29|960|33 6

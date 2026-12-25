@@ -1,12 +1,6 @@
 // Concise adaptations of the assigned sixth-edition exercises, keyed by section and number.
-#import "/linalg/src/problemsets/colors.typ": color-terms
-#set math.mat(delim:"[")
-#set math.vec(delim:"[")
-#show math.equation: color-terms
-#show math.equation: it => if it.block {
-  html.elem("div", attrs:(class:"formula"), html.frame(it))
-} else { html.elem("span", html.frame(it)) }
-#let exercise(id, body) = html.elem("article", attrs:(id:id), body)
+#import "web.typ": worksheet, exercise
+#show: worksheet
 #let equation(id, instruction, equation) = exercise(id)[#instruction #equation]
 #let first = [Find the general solution, then apply the initial condition.]
 #let homogeneous = [Find the general real solution.]
@@ -27,8 +21,8 @@
 #equation("1-5-5", first, $ x y' + 2y = 3x, quad y(1) = 5 $)
 #equation("1-5-9", first, $ x y' - y = x, quad y(1) = 7 $)
 #equation("1-5-20", first, $ y' = 1+x+y+x y, quad y(0) = 0 $)
-#exercise("1-5-33")[A well-stirred 1000-liter tank starts with 100 kg of dissolved salt. Fresh water enters at 5 L/s and the mixture leaves at the same rate. Write the salt balance and find when 10 kg remains.]
-#exercise("1-5-45")[A reservoir of area 1 km² and mean depth 2 m initially holds fresh water. Each month 200,000 m³ of water enters at 10 L of pollutant per m³. An equal volume of well-mixed water leaves. Model the pollutant in millions of liters. Show that it rises toward 20 and find when the concentration reaches 5 L/m³.]
+#exercise("1-5-33")[A well-stirred tank holds $1000 "L"$ of water with $100 "kg"$ of dissolved salt. Fresh water enters at $5 "L/s"$ and the mixture leaves at the same rate. Write the salt balance and find when $10 "kg"$ remains.]
+#exercise("1-5-45")[A reservoir of area $1 "km"^2$ and mean depth $2 "m"$ initially holds fresh water. Each month $200 thin 000 "m"^3$ of water enters at $10 "L"$ of pollutant per cubic meter. An equal volume of well-mixed water leaves. Model the pollutant in millions of liters. Show that it rises toward $20$ and find when the concentration reaches $5 "L/m"^3$.]
 #equation("2-1-43", recover, $ y = c_1 + c_2 e^(-10x). $)
 #equation("2-1-44", recover, $ y = c_1 e^(10x) + c_2 e^(-10x). $)
 #equation("2-1-47", recover, $ y = c_1 + c_2 x. $)
