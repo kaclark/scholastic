@@ -8,6 +8,7 @@ from pathlib import Path
 from course import doc, icon
 from problemsets.render import worksheet_html
 from typst_html import articles
+from worksheet import ANSWER_DIALOG, answer_panel, pager
 
 from .original import PAGES, export
 
@@ -47,23 +48,34 @@ def credit(key):
 
 
 def section_links(html, partner=None):
-    jumps = []
-    choices = []
+    intro, *parts = re.split(r"<h2>(.*?)</h2>", html)
+    problems = partner and partner.endswith("_sol")
+    body, jumps, choices = [], [], []
+    for n, (title, text) in enumerate(zip(parts[::2], parts[1::2], strict=True), 1):
+        choices.append(f'<option value="part-{n}">{title}</option>')
+        jumps.append(f'<a href="#part-{n}">{title}</a>')
+        link = ""
+        if partner:
+            action = "View solution" if problems else "Back to problem"
+            link = f'<a class="rec-pair" href="note-{partner}.html#part-{n}">{action} {n} →</a>'
+        if problems:
+            body.append(
+                f'<article id="part-{n}"><h2>{title}</h2>'
+                f'<div class="prompt">{text}</div>{link}</article>'
+            )
+        else:
+            body.append(f'<h2 id="part-{n}">{title}</h2>{text}{link}')
 
-    def pair_link(n):
-        if not partner or not n:
-            return ""
-        action = "View solution" if partner.endswith("_sol") else "Back to problem"
-        return f'<a class="rec-pair" href="note-{partner}.html#part-{n}">{action} {n} →</a>'
-
-    def section(match):
-        n = len(jumps) + 1
-        choices.append(f'<option value="part-{n}">{match[1]}</option>')
-        jumps.append(f'<a href="#part-{n}">{match[1]}</a>')
-        return pair_link(n - 1) + f'<h2 id="part-{n}">{match[1]}</h2>'
-
-    body = re.sub(r"<h2>(.*?)</h2>", section, html) + pair_link(len(jumps))
-    return body, "".join(jumps), "".join(choices)
+    content = "".join(body)
+    if problems:
+        number = int(partner.split("_")[1])
+        content = (
+            f'<div class="worksheet" data-recitation="{number}">'
+            f'{pager(len(body))}{content}{answer_panel(study=False)}</div>'
+        )
+        if intro.strip():
+            intro = f'<div class="rec-intro">{intro}</div>'
+    return intro + content, "".join(jumps), "".join(choices)
 
 
 class Notes:
@@ -128,6 +140,11 @@ class Notes:
                     related.append(practice(session))
             if partner:
                 related.append(self.link(self.files[partner], credit(partner)[0]))
+            editor = ""
+            if partner and partner.endswith("_sol"):
+                editor = f'''{ANSWER_DIALOG}
+                  <script type="module" src="../assets/worksheet.js"></script>
+                  <script type="module" src="../assets/answers.js"></script>'''
             links = "".join(related)
             count = PAGES[key]
             pages = "".join(
@@ -171,5 +188,5 @@ class Notes:
                   <div class="note-end"><a href="#top">Back to top ↑</a>{doc("../" + file, "Source PDF")}</div>
                 </article>
               </div>
-            </div><script type="module" src="../assets/notes.js"></script>""",
+            </div>{editor}<script type="module" src="../assets/notes.js"></script>""",
             )

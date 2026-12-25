@@ -48,7 +48,7 @@ All 68 documents used in 18.03 **Study more** open as HTML. The [reading directo
 
 The files in `diffeq/src/notes/` use `#note` with an OCW filename suffix, title and article body. `#step` creates headings shared by the sidebar and the mobile contents menu. Register a new document’s content-page count in `pages.json`, excluding the last OCW attribution sheet. The builder resolves links from the course archive and associates each reading with every session that uses it. Run `uv run --with playwright python diffeq/tests/notes.py http://127.0.0.1:8000` to check the Euler figures, page navigation, exercise return links and layouts.
 
-The [recitation directory](https://kaclark.github.io/scholastic/diffeq/study/recitations.html) links all 22 pairs of problem sheets and worked solutions. In `recitations.typ`, keep the same numbered `#step` headings on both sides of each pair. These headings generate the links between each problem and its solution.
+The [recitation directory](https://kaclark.github.io/scholastic/diffeq/study/recitations.html) links all 22 pairs of problem sheets and worked solutions. Recitations use the problem sets’ Typst answer editor and save drafts on the device by recitation and problem number. In `recitations.typ`, keep the same numbered `#step` headings on both sides of each pair. These headings generate the links between each problem and its solution.
 
 ### Exercises
 

@@ -182,3 +182,17 @@ a.note-return,.connections a[href*="problemset"],.note-end a,.note-link {
 }
 .note-content a.rec-pair:hover {outline:1px solid}
 .rec-pair + h2 {border-top:1px solid var(--line);padding-top:28px;margin-top:22px}
+
+/* Single-question recitation view and shared Typst workspace. */
+.note-page nav a[aria-current] {color:var(--lab-ink);font-weight:650}
+.note-content .worksheet {scroll-margin-top:12px}
+.note-content .worksheet article {scroll-margin-top:96px}
+.note-content .worksheet article h2 {margin-top:8px}
+.note-content .answer-heading h2 {margin:0}
+.note-content .expand-answer {margin-left:auto}
+.note-content .worksheet .answer-panel {margin-top:14px}
+.reference .rec-intro {margin-top:14px;padding-top:10px;border-top:1px solid var(--line)}
+.note-content details.earlier-problems {margin:16px 0}
+.earlier-problems h3 {font:600 1rem DM,sans-serif;margin:12px 0 8px}
+.earlier-problems h3:not(:first-of-type) {border-top:1px solid var(--line);padding-top:14px}
+.reference .earlier-problems summary {padding-left:0;color:var(--lab-ink)}

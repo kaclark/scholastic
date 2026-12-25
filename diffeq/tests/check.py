@@ -35,7 +35,7 @@ used_notes = set()
 for key, count in pages.items():
     note = course / f"study/note-{key}.html"
     body = note.read_text()
-    assert '<article class="prompt note-content">' in body and '<h2 id="part-1">' in body
+    assert '<article class="prompt note-content">' in body and 'id="part-1"' in body
     assert 'class="typst-frame" role="img" aria-label="' in body
     assert "<iframe" not in body and "<embed" not in body
     for i in range(1, count + 1):
@@ -53,10 +53,16 @@ for key, solutions in zip(recitations[::2], recitations[1::2], strict=True):
     assert solutions == key + "_sol"
     for source, target in [(key, solutions), (solutions, key)]:
         html = (course / f"study/note-{source}.html").read_text()
-        sections = re.findall(r'<h2 id="part-(\d+)">(.*?)</h2>', html)
         if source == key:
+            sections = re.findall(r'<article id="part-(\d+)"><h2>(.*?)</h2>', html)
+            assert html.count('id="answer-source"') == 1
+            assert f'data-recitation="{int(key.split("_")[1])}"' in html
+            assert f'<progress max="{len(sections)}"' in html
             questions = sections
             problem_count += len(questions)
+        else:
+            sections = re.findall(r'<h2 id="part-(\d+)">(.*?)</h2>', html)
+            assert 'id="answer-source"' not in html
         assert sections == questions, key
         assert re.findall(r'class="rec-pair" href="([^"]+)"', html) == [
             f"note-{target}.html#part-{n}" for n, _ in sections

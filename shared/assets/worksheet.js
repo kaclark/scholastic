@@ -6,7 +6,10 @@ const previous = pager.querySelector(".previous");
 const next = pager.querySelector(".next");
 const sections = [...sheet.querySelectorAll("section")];
 const exercises = [...sheet.querySelectorAll("article")];
-const links = sheet.querySelectorAll(".set-index a");
+const recitation = sheet.dataset.recitation;
+const links = recitation
+  ? document.querySelectorAll('.note-page nav a[href^="#part-"]')
+  : sheet.querySelectorAll(".set-index a");
 const strip = sheet.querySelector(".section-links");
 const workspaces = sheet.querySelector(".workspace-menu");
 
@@ -24,16 +27,20 @@ if (workspaces) {
 
 // Reveal the selected section without scrolling the page away from the question.
 function revealSection() {
-  const active = strip.querySelector("[aria-current]");
+  const active = strip?.querySelector("[aria-current]");
   if (!active) return;
   const row = strip.getBoundingClientRect();
   const item = active.getBoundingClientRect();
   if (item.left < row.left) strip.scrollLeft += item.left - row.left;
   else if (item.right > row.right) strip.scrollLeft += item.right - row.right;
 }
-new ResizeObserver(revealSection).observe(strip);
+if (strip) new ResizeObserver(revealSection).observe(strip);
 
 for (const [index, exercise] of exercises.entries()) {
+  if (recitation) {
+    jump.add(new Option(exercise.querySelector("h2").textContent, exercise.id));
+    continue;
+  }
   const group = exercise.parentElement;
   const section = group.dataset.session || "§ " + group.querySelector("h2 span").textContent;
   const label = exercise.querySelector("h3 a").textContent;
@@ -61,10 +68,11 @@ function show(hash, scroll = false) {
   previous.disabled = index === 0;
   next.disabled = index === exercises.length - 1;
   jump.selectedIndex = index;
-  pager.querySelector("label span").textContent = `Exercise ${index + 1} of ${exercises.length}`;
+  const name = recitation ? "Problem" : "Exercise";
+  pager.querySelector("label span").textContent = `${name} ${index + 1} of ${exercises.length}`;
   pager.querySelector("progress").value = index + 1;
   sheet.dispatchEvent(new CustomEvent("exercise", { detail: exercise }));
-  if (scroll && pager.parentElement.getBoundingClientRect().top < 0)
+  if (scroll && (recitation || pager.parentElement.getBoundingClientRect().top < 0))
     pager.parentElement.scrollIntoView({ block: "start" });
 }
 
@@ -89,5 +97,11 @@ for (const link of links) {
     }
   };
 }
-window.addEventListener("hashchange", () => show(location.hash, true));
-show(location.hash, !!location.hash);
+// Visiting the original pages or the top of a reading keeps the current draft open.
+function isReadingAnchor() {
+  return recitation && (location.hash === "#original" || location.hash === "#top");
+}
+window.addEventListener("hashchange", () => {
+  if (!isReadingAnchor()) show(location.hash, true);
+});
+show(location.hash, !!location.hash && !isReadingAnchor());

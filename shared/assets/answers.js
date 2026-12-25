@@ -180,17 +180,49 @@ new ResizeObserver(() => {
 const sheet = document.querySelector(".worksheet");
 const home = sheet.querySelector(".answer-home");
 const expand = panel.querySelector(".expand-answer");
+
+// Some recitation questions build on a model or calculation in a previous prompt.
+function recitationReference(article, prompt) {
+  const intro = document.querySelector(".rec-intro");
+  if (intro) prompt.append(intro.cloneNode(true));
+  sheet.querySelector("article > .earlier-problems")?.remove();
+  const earlier = document.createElement("details");
+  earlier.className = "earlier-problems";
+  earlier.innerHTML = "<summary>Earlier problems</summary>";
+  for (const item of sheet.querySelectorAll("article")) {
+    if (item === article) break;
+    const title = document.createElement("h3");
+    title.textContent = item.querySelector("h2").textContent;
+    const text = item.querySelector(".prompt").cloneNode(true);
+    earlier.append(title, ...text.childNodes);
+  }
+  if (earlier.querySelector("h3")) {
+    article.querySelector(".prompt").after(earlier);
+    prompt.append(earlier.cloneNode(true));
+  }
+}
+
 function selectExercise(article) {
-  const storageKey = "answer:" + article.id.slice(1);
+  const recitation = sheet.dataset.recitation;
+  const storageKey = recitation
+    ? `answer:recitation:${recitation}:${article.id}`
+    : "answer:" + article.id.slice(1);
   if (storageKey === key) return;
   if (dialog.open) dialog.close();
   key = storageKey;
-  const group = article.closest("section");
-  const section = group.dataset.session || "Section " + group.querySelector("h2 span").textContent;
-  const problem = article.querySelector("h3 a").textContent;
-  panel.querySelector("#answer-context").textContent = `${section} · ${problem}`;
+  const context = panel.querySelector("#answer-context");
+  const prompt = article.querySelector(".prompt").cloneNode(true);
+  if (recitation) {
+    context.textContent = `R${recitation} · ${article.querySelector("h2").textContent}`;
+    recitationReference(article, prompt);
+  } else {
+    const group = article.closest("section");
+    const section = group.dataset.session || "Section " + group.querySelector("h2 span").textContent;
+    const problem = article.querySelector("h3 a").textContent;
+    context.textContent = `${section} · ${problem}`;
+  }
   reference.querySelector(".prompt")?.remove();
-  reference.append(article.querySelector(".prompt").cloneNode(true));
+  reference.append(prompt);
   editor.value = unsaved.get(key) ?? read(key) ?? "";
   editor.scrollTop = 0;
   paint();
