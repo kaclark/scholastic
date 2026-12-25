@@ -17,6 +17,11 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
+      - name: Check out the compressed Typst editions
+        uses: actions/checkout@v7
+        with:
+          ref: 14ffb865aa624ebfa2fdabd30f8ea2bd8e2f23a8
+          path: reader-assets
       - name: Install Typst
         run: |
           python3 linalg/src/problemsets/install-typst.py "$RUNNER_TEMP"
@@ -24,11 +29,11 @@ jobs:
       - name: Check Typst calculations
         run: python3 linalg/tests/labs.py
       - name: Build courses from MIT OpenCourseWare
-        run: make build
+        run: make publish-build
       - name: Check course links and exercises
         run: |
           python3 linalg/tests/guide.py dist/linalg
-          python3 diffeq/tests/check.py
+          python3 diffeq/tests/check.py dist --readers
       - uses: actions/upload-pages-artifact@v5
         with:
           path: dist

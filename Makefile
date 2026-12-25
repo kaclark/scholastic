@@ -3,6 +3,10 @@
 build: materials
 	bash compile-html.sh
 
+.PHONY: publish-build
+publish-build: materials
+	python3 build.py --readers
+
 materials:
 	@set -eu; for spec in linalg:18-06-linear-algebra:18.06 diffeq:18-03-differential-equations:18.03; do \
 		dir="$${spec%%:*}/src/archive"; slug="$${spec#*:}"; slug="$${slug%:*}-spring-2010"; \

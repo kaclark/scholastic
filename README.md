@@ -13,9 +13,15 @@ Run `make serve` and open http://localhost:8000, or use `make build` to generate
 
 Each course has its own source, archive, output and tests in `linalg/` or `diffeq/`. Make downloads each missing archive from MIT. The builds accept the extracted contents or the original ZIP in the course’s `src/archive/`. Common templates, browser assets, worksheet layout and Typst helpers live in `shared/`. The top-level build assembles `dist/linalg/`, `dist/diffeq/` and the catalog. Old 18.06 HTML links preserve exercise fragments and filters.
 
-Serve the site over HTTP to load the WebAssembly editor and local WebVTT captions. Recordings stream from Internet Archive with links to YouTube. GitHub Pages publishes only `dist/`. Both books and the generated private editions are ignored by Git.
+Serve the site over HTTP to load the WebAssembly editor and local WebVTT captions. Recordings stream from Internet Archive with links to YouTube. GitHub Pages publishes only `dist/`. The original source PDFs and local build caches stay out of Git. The published site includes both HTML readers.
 
-## Private readers
+## Published readers
+
+GitHub Actions checks out a pinned commit from the `reader-assets` branch into `reader-assets/` and runs `make publish-build`. To reproduce the site locally, run `git clone --single-branch -b reader-assets https://github.com/kaclark/scholastic.git reader-assets` once, then `make publish-build`. Serve `dist/` over HTTP. The smaller `make build` and `make serve` targets work without that checkout and omit the readers.
+
+Each reader has HTML navigation, a search index and individually compressed SVG pages. The browser fetches just the graphic for the current page and expands it with DecompressionStream. The books retain their original copyrights. To refresh the exported material, build both local editions, run `python3 shared/pack.py reader-assets`, then update the assets branch and its pinned revision in the Pages workflow.
+
+## Local editions
 
 Install Poppler’s `pdftotext` and run `make book` with either or both source books present. Preview with `python3 -m http.server 8034 --bind 127.0.0.1 --directory local`. Open http://127.0.0.1:8034/. Typst exports a separate HTML page for each original page, preserving equations and illustrations as SVG. The accompanying searchable text can contain extraction errors. These readers are page facsimiles, with native Typst math for the study material and adapted exercises.
 
@@ -23,9 +29,9 @@ Install Poppler’s `pdftotext` and run `make book` with either or both source b
 
 The [2010 readings](https://ocw.mit.edu/courses/18-03-differential-equations-spring-2010/pages/readings/) organize the guide. Arthur Mattuck’s recordings are from 2003. The numbers in `diffeq/src/study/videos.json` follow MIT’s video correlation table. Selected clips and prerequisite links are curated separately in `diffeq/src/problemsets/problems.txt`. Lecture 18 is absent from the recordings. MIT supplies practice final solutions only for the final exam.
 
-The 33 Part II problems retain the original mathematical layout using Typst excerpts. The interactive sets also include 40 assigned textbook exercises, including repeated assignments. Concise adaptations in `ep.typ` use Typst HTML export. The full worksheets preserve the remaining Part I instructions and references to Mattuck’s exercises. Each interactive question has a study topic and an answer editor. Section and page references in `diffeq/src/textbook/assignments.txt` use the sixth edition of Edwards and Penney. The private build adds the complete reader at `local/diffeq/textbook/index.html`.
+The 33 Part II problems retain the original mathematical layout using Typst excerpts. The interactive sets also include 40 assigned textbook exercises, including repeated assignments. Concise adaptations in `ep.typ` use Typst HTML export. The full worksheets preserve the remaining Part I instructions and references to Mattuck’s exercises. Each interactive question has a study topic and an answer editor. Section and page references in `diffeq/src/textbook/assignments.txt` use the sixth edition of Edwards and Penney. The published reader starts at `diffeq/textbook/index.html`.
 
-Use `uv run --with playwright python diffeq/tests/browser.py http://127.0.0.1:8034` to check the served private site in Chromium. Run `python3 diffeq/tests/check.py` after the public build or `python3 diffeq/tests/check.py local` after the private build. The checks cover every exercise and its guide links, local resources, and the 784 reader pages when present.
+Use `uv run --with playwright python diffeq/tests/browser.py http://127.0.0.1:8034` to check the served local site in Chromium. Run `python3 diffeq/tests/check.py` after the standard build or `python3 diffeq/tests/check.py local` after the local book build. The checks cover every exercise and its guide links, local resources, and the 784 reader pages when present.
 
 ## Linear Algebra
 
@@ -45,9 +51,9 @@ The homepage links to a searchable HTML guide with a filter for each problem set
 
 **Study more** opens a first step, a formula, a short explanation, textbook references, and a timed video excerpt with its transcript. Select another topic or follow **Review first** to work back through prerequisites. Each lecture’s notes link to the associated exercises. You can select your fourth-edition PDF for direct page links in a browser tab. The file stays on your device.
 
-The study index in `linalg/src/study/` uses printed fourth-edition page numbers and clip boundaries in seconds. Define prerequisites before dependent concepts in `topics.txt`. The build validates these against all 35 caption files, pairs them with `ideas.txt` and `problems.txt`, and compiles the linked study guide. Page zero denotes an OCW-only problem. Use `python3 linalg/tests/guide.py dist/linalg` after the public build or `python3 linalg/tests/guide.py local/linalg` after the private build to check the HTML pages and links. Run `uv run --with playwright python linalg/tests/study.py http://127.0.0.1:8000/linalg` against a served build with Playwright Chromium installed.
+The study index in `linalg/src/study/` uses printed fourth-edition page numbers and clip boundaries in seconds. Define prerequisites before dependent concepts in `topics.txt`. The build validates these against all 35 caption files, pairs them with `ideas.txt` and `problems.txt`, and compiles the linked study guide. Page zero denotes an OCW-only problem. Use `python3 linalg/tests/guide.py dist/linalg` after the standard build or `python3 linalg/tests/guide.py local/linalg` after the local book build to check the HTML pages and links. Run `uv run --with playwright python linalg/tests/study.py http://127.0.0.1:8000/linalg` against a served build with Playwright Chromium installed.
 
-For a private study copy, install Poppler’s `pdftotext`, put the supplied PDF at `linalg/src/textbook/linalg.pdf`, run `make book`, then serve `local/` over HTTP. The edition in `linalg/src/textbook/edition.typ` imports the original 586 pages with their existing layout. It adds PDF bookmarks, links from readings and assigned problems, and 72 native Typst review pages. The local HTML reader in `local/linalg/textbook/index.html` pairs each scanned page with searchable OCR text, which can contain errors in equations. Typst’s HTML export of the scans is cached on subsequent builds. Both the original PDF and `local/` are excluded from Git.
+For a local study copy, install Poppler’s `pdftotext`, put the supplied PDF at `linalg/src/textbook/linalg.pdf`, run `make book`, then serve `local/` over HTTP. The edition in `linalg/src/textbook/edition.typ` imports the original 586 pages with their existing layout. It adds PDF bookmarks, links from readings and assigned problems, and 72 native Typst review pages. The local HTML reader in `local/linalg/textbook/index.html` pairs each scanned page with searchable OCR text, which can contain errors in equations. Typst’s HTML export of the scans is cached on subsequent builds. Both the original PDF and `local/` are excluded from Git.
 
 ## Credits
 

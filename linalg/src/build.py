@@ -201,7 +201,7 @@ for num, scope in enumerate(
 
 course.publish()
 
-if "--book" in sys.argv:
+if "--book" in sys.argv or "--readers" in sys.argv:
     from study.local import build
 
-    build(page, study)
+    build(page, study, published="--readers" in sys.argv)

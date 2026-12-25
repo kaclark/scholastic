@@ -24,9 +24,9 @@ def bookmark(key, title):
 
 
 class Course:
-    def __init__(self, SRC, code, name, authors, url, private=False):
+    def __init__(self, SRC, code, name, authors, url, output="dist"):
         self.code, self.name, self.authors, self.url = code, name, authors, url
-        OUT = SRC.parent / ("local" if private else "dist")
+        OUT = SRC.parent / output
         ARCHIVE = SRC / "archive"
         MEDIA = Path("archive/static_resources")
         if not (ARCHIVE / "data.json").exists():

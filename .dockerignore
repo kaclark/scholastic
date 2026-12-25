@@ -3,3 +3,6 @@
 **/local/
 **/dist/
 **/previous-dist/
+
+reader-assets/
+**/published/

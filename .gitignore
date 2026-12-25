@@ -6,3 +6,6 @@ previous-dist/
 __pycache__/
 /*/src/archive/
 /*/src/textbook/*.pdf
+
+/reader-assets/
+/*/published/

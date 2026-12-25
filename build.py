@@ -8,17 +8,19 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
 private = "--book" in sys.argv
+readers = "--readers" in sys.argv
 target = ROOT / ("local" if private else "dist")
 target.mkdir(exist_ok=True)
 for name in ("linalg", "diffeq"):
     folder = ROOT / name
     book = private and (folder / "src/textbook" / (name + ".pdf")).is_file()
+    options = ["--readers"] if readers else ["--book"] if book else []
     subprocess.run(
-        [sys.executable, str(folder / "src/build.py")] + (["--book"] if book else []),
+        [sys.executable, str(folder / "src/build.py")] + options,
         check=True,
         cwd=folder,
     )
-    source = folder / ("local" if book else "dist")
+    source = folder / ("published" if readers else "local" if book else "dist")
     dest = target / name
     if dest.exists():
         shutil.rmtree(dest)
@@ -47,4 +49,7 @@ for group in ("lectures", "problemsets", "exams", "study"):
             <title>Linear Algebra · Scholastic</title>
             <script>location.replace("{path}"+location.search+location.hash)</script>
             <a href="{path}">Open Linear Algebra →</a>""")
-print("Built", target)
+size = sum(p.stat().st_size for p in target.rglob("*") if p.is_file())
+print(f"Built {target} ({size / 1024**2:.1f} MiB)")
+if readers and size >= 1_000_000_000:
+    raise ValueError("Site exceeds GitHub Pages size limit")

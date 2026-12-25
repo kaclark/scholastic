@@ -46,3 +46,30 @@ if (search) {
   search.oninput = find;
   window.addEventListener("pageshow", find);
 }
+
+// A separate gzip file keeps the original Typst vectors at any zoom level.
+const art = document.querySelector(".scan img[data-art]");
+async function showPage(image) {
+  const status = document.createElement("p");
+  status.setAttribute("role", "status");
+  status.textContent = "Loading page…";
+  image.before(status);
+  try {
+    const response = await fetch(image.dataset.art);
+    if (!response.ok) throw Error(response.status);
+    const data = await response.blob();
+    const bytes = new Uint8Array(await data.slice(0, 2).arrayBuffer());
+    // A server may already have decompressed the asset via Content-Encoding.
+    const raw = bytes[0] === 31 && bytes[1] === 139
+      ? await new Response(data.stream().pipeThrough(new DecompressionStream("gzip"))).blob()
+      : data;
+    image.src = URL.createObjectURL(new Blob([raw], {type:"image/svg+xml"}));
+    await image.decode();
+    status.remove();
+  } catch {
+    status.textContent = "Page image unavailable. Reload the page or read the searchable text below.";
+    const text = document.querySelector(".ocr");
+    if (text) text.open = true;
+  }
+}
+if (art) showPage(art);

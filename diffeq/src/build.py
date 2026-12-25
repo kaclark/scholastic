@@ -19,14 +19,15 @@ from captions import transcript, timestamp
 from typst_html import articles
 from runtime import render_math, prepare, RUNTIME
 
-private = "--book" in sys.argv
+published = "--readers" in sys.argv
+with_book = "--book" in sys.argv or published
 course = Course(
     SRC,
     "18.03",
     "Differential Equations",
     "Haynes Miller and Arthur Mattuck",
     "https://ocw.mit.edu/courses/18-03-differential-equations-spring-2010/",
-    private=private,
+    output="published" if published else "local" if with_book else "dist",
 )
 out = course.out
 (out / "study").mkdir(exist_ok=True)
@@ -99,14 +100,16 @@ def ep_entries(key):
 
 
 course.shortcuts = [("study/readings.html", "Readings"), ("study/recitations.html", "Recitations")]
-if private:
+if with_book:
     course.shortcuts.insert(0, ("textbook/index.html", "Textbook"))
-    cache, pages = reader.export()
+    from pack import load_reader
+
+    cache, pages = load_reader("diffeq", out) if published else reader.export()
     toc = reader.contents(pages)
     starts = {name.split(" · ")[0]: page for page, name in toc.items() if " · " in name}
     course.readings.insert(0, ("textbook/index.html", "Textbook reader"))
 
-book_link = '<a href="../textbook/index.html">Textbook →</a>' if private else ""
+book_link = '<a href="../textbook/index.html">Textbook →</a>' if with_book else ""
 
 
 def guide_page(path, title, body):
@@ -296,7 +299,7 @@ def bind_readings(key, s):
     for sec, _, _ in ep_problems[key]:
         if sec not in sections:
             sections.append(sec)
-    if private:
+    if with_book:
         links = ""
         for sec in sections:
             n = starts[sec]
@@ -308,7 +311,7 @@ def bind_readings(key, s):
     refs = ""
     for sec, printed, nums in ep_problems[key]:
         label = f"EP §{sec} · {', '.join(nums)} (p. {printed})"
-        if private:
+        if with_book:
             n = printed + 13
             assert starts[sec] <= n < min(p for p in toc if p > starts[sec])
             refs += f'<a href="../textbook/page-{n}.html">{label} →</a>'
@@ -407,7 +410,7 @@ for num, assignment in assignments.items():
             related_topics = " ".join(dict.fromkeys([method, k]))
             reading = (
                 f'<a href="../textbook/page-{printed + 13}.html">Textbook p. {printed} →</a>'
-                if private
+                if with_book
                 else ""
             )
             extra += f"""<article id="{anchor}"><h3><a href="#{anchor}">EP §{sec} · {number}</a>
@@ -486,5 +489,5 @@ for i, (label, practice_cell, exam_cell, solutions_cell) in enumerate(table("exa
 assert len(videos) == 32 and len(questions) == 33 and len(sessions) == 37 and len(recitations) == 22
 assert len(assignments) == 9 and len(course.items["exams"]) == 4
 course.publish()
-if private:
+if with_book:
     reader.build(course, cache, pages, toc, backlinks)

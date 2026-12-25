@@ -7,17 +7,21 @@ from urllib.parse import urlsplit
 
 root = Path(sys.argv[1] if len(sys.argv) > 1 else "dist")
 course = root / "diffeq"
-private = (course / "textbook").exists()
-if root.name == "dist":
-    assert not private and not list(root.rglob("*textbook*.pdf"))
+with_book = (course / "textbook").exists()
+if "--readers" in sys.argv:
+    assert with_book and (root / "linalg/textbook/page-586.html").exists()
 assert len(list((course / "lectures").glob("*.html"))) == 32
 assert len(list((course / "study").glob("session-*.html"))) == 37
 assert len(list((course / "exams").glob("*.html"))) == 4
 assert len(list((course / "archive/static_resources").glob("*.pdf"))) == 213
-if private:
+if with_book:
     for n in range(1, 785):
         page = (course / f"textbook/page-{n}.html").read_text()
-        assert '<div class="scan"><img src="data:image/' in page, n
+        if "data-art=" in page:
+            assert f'data-art="page-{n}.svg.gz"' in page
+            assert (course / f"textbook/page-{n}.svg.gz").is_file()
+        else:
+            assert '<div class="scan"><img src="data:image/' in page, n
         if n < 784:
             assert f'href="page-{n + 1}.html"' in page
         if n > 1:
@@ -41,7 +45,7 @@ for n in range(1, 10):
         assert target in full
         guide = (course / f"study/session-{topic}.html").read_text()
         assert target in guide and f"session-{topic}.html" in question
-        if private and key.startswith("pep"):
+        if with_book and key.startswith("pep"):
             page = re.search(r"textbook/page-(\d+).html", question)[1]
             assert target in (course / f"textbook/page-{page}.html").read_text()
     for parent in re.findall(r'data-parents="([^"]*)"', sheet):
@@ -58,4 +62,6 @@ for path in [root / "index.html", *course.rglob("*.html")]:
             continue
         assert (path.parent / url.path).is_file(), (path, link)
     assert set(re.findall(r'xlink:href="#([^"]+)"', html)) <= set(re.findall(r'id="([^"]+)"', html))
-print("Checked", len(seen), "18.03 exercises, course links and", 784 if private else 0, "textbook pages")
+print(
+    "Checked", len(seen), "18.03 exercises, course links and", 784 if with_book else 0, "textbook pages"
+)
