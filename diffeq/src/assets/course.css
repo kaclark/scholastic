@@ -168,3 +168,17 @@ a.note-return,.connections a[href*="problemset"],.note-end a,.note-link {
   .page-tools button:last-child {flex-basis:100%}
   .page-tools select {flex:1}
 }
+.note-content a.rec-pair {
+  display:inline-flex;
+  align-items:center;
+  min-height:44px;
+  padding:8px 14px;
+  margin:0 0 8px;
+  border-radius:9px;
+  color:var(--lab-ink);
+  background:var(--lab-paper);
+  font-size:.95rem;
+  font-weight:600;
+}
+.note-content a.rec-pair:hover {outline:1px solid}
+.rec-pair + h2 {border-top:1px solid var(--line);padding-top:28px;margin-top:22px}

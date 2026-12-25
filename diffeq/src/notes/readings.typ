@@ -1,40 +1,5 @@
 #import "web.typ": *
 #show: worksheet
-#note("rec_01","Natural growth and harvesting")[
-  An oryx population grows at a constant per-capita rate $k$. Hunters remove $a$ animals per year. How would a change in the permitted harvest affect the long-term population?
-
-  #step("Build the model")
-  1. Choose a variable for population, specify units for each quantity and write an equation for its rate of change.
-  2. Set $a=0$. How long does it take a positive population to double when $k>0$?
-  3. Restore the harvest and find the general solution. Consider zero growth separately.
-  4. Substitute your solution into the original equation to verify it.
-
-  #step("Interpret the equilibrium")
-  5. Find a constant solution. Check its units and how it changes with $a$ and $k$.
-  6. Sketch the equilibrium and trajectories starting above and below it. Why is the equilibrium unstable for $k>0$? Find the time $t_0$ at which a population below equilibrium reaches zero. Simplify for an initial population equal to half the equilibrium value.
-
-  A negative value can satisfy the differential equation mathematically. Decide when the population interpretation must stop.
-]
-
-#note("rec_01_sol","Natural growth and harvesting · Solutions")[
-  Let $x(t)$ count oryx and measure $t$ in years. The growth constant $k$ has units of inverse years. The harvest $a$ is measured in oryx per year.
-
-  #step("1–2 · From a balance to doubling time")
-  Over a short interval, births net of natural losses add approximately $k x(t) Delta t$, and hunting removes $a Delta t$. Divide the net change by $Delta t$ and take the limit.
-  $ x'=k x-a. $
-  With no harvest, separation gives $x=C e^(k t)$, including the zero solution. For $k>0$ and $C>0$, doubling requires $e^(k T)=2$, so $T=ln(2)/k$.
-
-  #step("3–4 · Solve and verify")
-  If $k=0$, direct integration gives $x=x_0-a t$. Otherwise subtract $a/k$ to get a homogeneous growth equation for the difference.
-  $ x(t)=a/k+(x_0-a/k)e^(k t). $
-  The derivative is $k(x_0-a/k)e^(k t)$, which equals $k x-a$ after the constants cancel.
-
-  #step("5–6 · Equilibrium and extinction")
-  For positive $a,k$, the equilibrium $a/k$ increases with the harvest and decreases with the growth rate. A larger initial population grows, while a smaller one declines. For $0<x_0<a/k$, solve $x(t_0)=0$.
-  $ t_0=1/k ln(a/(a-k x_0)). $
-  Starting halfway to equilibrium gives $t_0=ln(2)/k$. The model ceases to describe living animals at that point. For the lecture graph with $k=2$ and $a=2000$, plot $1000+C e^(2t)$ for $C=-1000,-500,0,500,1000$.
-]
-
 #note("d","Definite integral solutions")[
   A definite integral can carry an initial condition directly. For $y'=f(x)$ and $y(a)=b$ write
   $ y(x)=b+integral_a^x f(t) dif t. $

@@ -15,6 +15,9 @@ if (/^problemset-[1-9]\.html#p(?:ep-)?[\d-]+$/.test(origin)) {
   const back = document.querySelector(".note-return");
   back.href = "../problemsets/" + origin;
   back.textContent = "← Back to exercise";
+  for (const link of document.querySelectorAll(".rec-pair, .connections .note-link")) {
+    link.search = new URLSearchParams({ from: origin }).toString();
+  }
 }
 
 // Keep the page images out of the critical path, even on long readings.

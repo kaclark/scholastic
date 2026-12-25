@@ -43,6 +43,27 @@ for key, count in pages.items():
         with gzip.open(svg) as image:
             assert image.read().strip().endswith(b"</svg>"), svg
 
+directory = (course / "study/recitations.html").read_text()
+assert not re.search(r'href="[^"]*rec_\d+(_sol)?\.pdf', directory)
+recitations = re.findall(r'href="\.\./study/note-(rec_\w+)\.html"', directory)
+assert len(recitations) == 44
+assert set(recitations) == {key for key in pages if key.startswith("rec_")}
+problem_count = 0
+for key, solutions in zip(recitations[::2], recitations[1::2], strict=True):
+    assert solutions == key + "_sol"
+    for source, target in [(key, solutions), (solutions, key)]:
+        html = (course / f"study/note-{source}.html").read_text()
+        sections = re.findall(r'<h2 id="part-(\d+)">(.*?)</h2>', html)
+        if source == key:
+            questions = sections
+            problem_count += len(questions)
+        assert sections == questions, key
+        assert re.findall(r'class="rec-pair" href="([^"]+)"', html) == [
+            f"note-{target}.html#part-{n}" for n, _ in sections
+        ], source
+assert problem_count == 106
+print(f"Checked {problem_count} paired recitation problems and solutions.")
+
 seen = set()
 for n in range(1, 10):
     sheet = (course / f"problemsets/problemset-{n}.html").read_text()

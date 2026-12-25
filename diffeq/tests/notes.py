@@ -45,6 +45,17 @@ def check(engine, width, theme):
         expect(page.locator(".worksheet article:visible")).to_have_count(1)
         expect(page.locator("#p2")).to_be_visible()
 
+    page.goto(base + "study/recitations.html")
+    expect(page.locator(".resource-row .note-link")).to_have_count(44)
+    page.locator('a[href$="note-rec_03.html"]').tap()
+    page.locator(".rec-pair").first.tap()
+    page.wait_for_url("**/note-rec_03_sol.html#part-1")
+    expect(page.locator(".note-table")).to_contain_text("−0.875")
+    page.locator(".rec-pair").nth(2).tap()
+    page.wait_for_url("**/note-rec_03.html#part-3")
+    expect(page.locator("#part-3")).to_be_in_viewport()
+    page.locator(".note-return").tap()
+    page.wait_for_url("**/study/recitations.html")
     for key in inventory:
         page.goto(base + f"study/note-{key}.html", wait_until="domcontentloaded")
         page.evaluate("document.fonts.ready")

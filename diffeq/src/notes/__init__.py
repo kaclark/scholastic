@@ -37,7 +37,8 @@ def credit(key):
     if re.match(r"c\d", key):
         return f"L{int(key[1:3])} · Lecture notes", "MIT 18.03"
     if key.startswith("rec_"):
-        return "R1 · Recitation", "MIT 18.03"
+        kind = "Solutions" if key.endswith("_sol") else "Problems"
+        return f"Recitation {int(key.split('_')[1])} · {kind}", "MIT 18.03"
     if key.startswith(("chapter_", "Appendix_")):
         return key.replace("chapter_", "Chapter ").replace("_", " "), "Haynes Miller"
     if key == "Reading_Lec29":
@@ -45,17 +46,23 @@ def credit(key):
     return key.upper() + " · Notes", "Arthur Mattuck"
 
 
-def section_links(html):
+def section_links(html, partner=None):
     jumps = []
     choices = []
+
+    def pair_link(n):
+        if not partner or not n:
+            return ""
+        action = "View solution" if partner.endswith("_sol") else "Back to problem"
+        return f'<a class="rec-pair" href="note-{partner}.html#part-{n}">{action} {n} →</a>'
 
     def section(match):
         n = len(jumps) + 1
         choices.append(f'<option value="part-{n}">{match[1]}</option>')
         jumps.append(f'<a href="#part-{n}">{match[1]}</a>')
-        return f'<h2 id="part-{n}">{match[1]}</h2>'
+        return pair_link(n - 1) + f'<h2 id="part-{n}">{match[1]}</h2>'
 
-    body = re.sub(r"<h2>(.*?)</h2>", section, html)
+    body = re.sub(r"<h2>(.*?)</h2>", section, html) + pair_link(len(jumps))
     return body, "".join(jumps), "".join(choices)
 
 
@@ -66,7 +73,7 @@ class Notes:
         self.bodies = {}
         self.sessions = defaultdict(list)
         self.titles = {}
-        for name in ("methods", "lectures", "miller", "readings"):
+        for name in ("methods", "lectures", "miller", "readings", "recitations"):
             path = HERE / (name + ".typ")
             raw = dict(re.findall(r'#note\("([\w-]+)"(.*?)(?=#note\(|\Z)', path.read_text(), re.DOTALL))
             for key, body in articles(path, root=HERE.parents[2]).items():
@@ -83,8 +90,8 @@ class Notes:
     def link(self, file, label, session=None):
         key = key_for(file)
         if key not in self.bodies:
-            if session is not None:
-                raise ValueError(f"Missing Typst reading for session {session}: {file}")
+            if session is not None or key.startswith("rec_"):
+                raise ValueError(f"Missing Typst reading: {file}")
             return doc("../" + file, label)
         if self.files.setdefault(key, file) != file:
             raise ValueError(f"Conflicting sources for {key}")
@@ -106,15 +113,21 @@ class Notes:
             )
             title = self.titles[key]
             label, author = credit(key)
-            body, jumps, choices = section_links(self.bodies[key])
+            breadcrumb = '<a href="readings.html">Notes</a>'
+            back_url, back_label = "index.html", "Study guide"
+            partner = None
+            if key.startswith("rec_"):
+                partner = key.removesuffix("_sol") if key.endswith("_sol") else key + "_sol"
+                breadcrumb = '<a href="recitations.html">Recitations</a>'
+                back_url, back_label = "recitations.html", "Recitations"
+            body, jumps, choices = section_links(self.bodies[key], partner)
             related = []
             for session in dict.fromkeys(self.sessions[key]):
                 related.append(session_link(session))
                 if session in questions:
                     related.append(practice(session))
-            if key.startswith("rec_"):
-                other = "rec_01_sol" if key == "rec_01" else "rec_01"
-                related.append(self.link(self.files[other], "R1 · " + self.titles[other]))
+            if partner:
+                related.append(self.link(self.files[partner], credit(partner)[0]))
             links = "".join(related)
             count = PAGES[key]
             pages = "".join(
@@ -126,11 +139,11 @@ class Notes:
                 f"""
             <div class="wrap note-page" id="top">
               <div class="crumb"><a href="../index.html">Differential Equations</a> /
-                <a href="readings.html">Notes</a></div>
+                {breadcrumb}</div>
               <div class="note-grid">
                 <aside>
                   <div class="note-shortcuts">
-                    <a class="note-return" href="index.html">← Study guide</a>
+                    <a class="note-return" href="{back_url}">← {back_label}</a>
                     <label>Contents
                       <select aria-label="On this page"><option value="">Contents</option>
                         {choices}<option value="original">Original pages</option>

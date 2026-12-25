@@ -48,6 +48,8 @@ All 68 documents used in 18.03 **Study more** open as HTML. The [reading directo
 
 The files in `diffeq/src/notes/` use `#note` with an OCW filename suffix, title and article body. `#step` creates headings shared by the sidebar and the mobile contents menu. Register a new document’s content-page count in `pages.json`, excluding the last OCW attribution sheet. The builder resolves links from the course archive and associates each reading with every session that uses it. Run `uv run --with playwright python diffeq/tests/notes.py http://127.0.0.1:8000` to check the Euler figures, page navigation, exercise return links and layouts.
 
+The [recitation directory](https://kaclark.github.io/scholastic/diffeq/study/recitations.html) links all 22 pairs of problem sheets and worked solutions. In `recitations.typ`, keep the same numbered `#step` headings on both sides of each pair. These headings generate the links between each problem and its solution.
+
 ### Exercises
 
 The 33 Part II problems and the Part I instructions are adapted in `mit.typ` and `part-one.typ`. Typst exports responsive HTML with the same term colors as the answer preview. Each Part II question links to the original MIT page. The interactive sets also include 40 assigned textbook exercises, including repeated assignments. Concise adaptations in `ep.typ` use Typst HTML export. The full worksheets preserve the remaining Part I instructions and references to Mattuck’s exercises. Each interactive question has a study topic and an answer editor. Section and page references in `diffeq/src/textbook/assignments.txt` use the sixth edition of Edwards and Penney. The published reader starts at `diffeq/textbook/index.html`.
