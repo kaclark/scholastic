@@ -1,5 +1,7 @@
 """Check the assembled site from the repo root. Pass 'local' for the book edition."""
 
+import gzip
+import json
 import re
 import sys
 from pathlib import Path
@@ -27,6 +29,20 @@ if with_book:
         if n > 1:
             assert f'href="page-{n - 1}.html"' in page
 
+# Every document offered in Study more has an HTML reading, even in prerequisite topics.
+pages = json.loads((Path(__file__).parents[1] / "src/notes/pages.json").read_text())
+used_notes = set()
+for key, count in pages.items():
+    note = course / f"study/note-{key}.html"
+    body = note.read_text()
+    assert '<article class="prompt note-content">' in body and '<h2 id="part-1">' in body
+    assert 'class="typst-frame" role="img" aria-label="' in body
+    assert "<iframe" not in body and "<embed" not in body
+    for i in range(1, count + 1):
+        svg = course / f"study/originals/{key}-{i}.svg.gz"
+        with gzip.open(svg) as image:
+            assert image.read().strip().endswith(b"</svg>"), svg
+
 seen = set()
 for n in range(1, 10):
     sheet = (course / f"problemsets/problemset-{n}.html").read_text()
@@ -35,6 +51,16 @@ for n in range(1, 10):
         assert 'class="original"' not in html
         assert 'class="typst-frame"' in html and 'fill="#006b62"' in html
         assert 'fill="#79429c"' in html and 'fill="#ae431c"' in html
+    for key, template in re.findall(r'<template id="topic-(\d+)"[^>]*>(.*?)</template>', sheet, re.S):
+        links = re.findall(r'href="([^"]+)"', template)
+        assert not any(urlsplit(link).path.endswith(".pdf") for link in links), key
+        notes = re.findall(r'\.\./study/note-([\w-]+)\.html', template)
+        assert notes and set(notes) <= pages.keys(), key
+        used_notes.update(notes)
+        if key == "2":
+            assert {"c02", "g"} <= set(notes)
+        for note in notes:
+            assert f"session-{key}.html" in (course / f"study/note-{note}.html").read_text()
     questions = re.findall(r'<article id="([^"]+)">(.*?)</article>', sheet, re.S)
     assert len(questions) == int(re.search(r'<progress max="(\d+)"', sheet)[1])
     for key, question in questions:
@@ -59,6 +85,8 @@ for n in range(1, 10):
         for key in parent.split():
             assert f'id="topic-{key}"' in sheet
 assert len(seen) == 73
+assert len(used_notes) == 68
+print(f"Checked {len(used_notes)} Study more readings, {len(pages)} notes and {sum(pages.values())} pages.")
 for path in [root / "index.html", *course.rglob("*.html")]:
     if path.name.startswith("page-"):
         continue

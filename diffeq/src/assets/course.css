@@ -55,3 +55,116 @@
   .mit-task ul {padding-left:1.1em}
   .mit-task .formula {padding:16px 9px;font-size:1.12rem}
 }
+
+/* Typst readings share the exercise palette and adapt to the available measure. */
+.note-page {max-width:1040px}
+.note-grid {
+  display:grid;
+  grid-template-columns:minmax(200px, 24%) minmax(0, 720px);
+  gap:clamp(32px,6vw,76px);
+  align-items:start;
+}
+.note-page aside {position:sticky;top:24px;max-height:calc(100dvh - 48px);overflow:auto}
+.note-page nav,.connections {display:grid;margin-top:22px;gap:4px;border-top:1px solid var(--line);padding-top:20px}
+.note-page nav a,.connections a {padding:6px 0;font-size:.94rem;color:var(--sub);line-height:1.45}
+.note-page nav .eyebrow {margin-bottom:6px}
+a.note-return,.connections a[href*="problemset"],.note-end a,.note-link {
+  color:var(--lab-ink);
+  font-weight:600;
+}
+.note-page a:hover {color:var(--accent)}
+.note-return {padding:11px 14px;background:var(--lab-paper);border-radius:9px}
+.note-page,.reading,.resource-row {--lab-ink:#11685e;--lab-paper:#e5f6f0;--math-paper:#f0f6fc}
+.dark :is(.note-page,.reading,.resource-row) {--lab-ink:#8fe1cc;--lab-paper:#18362f;--math-paper:#1e2d3b}
+.reading a.note-link {display:flex;width:100%;padding:12px 14px;gap:12px;background:var(--lab-paper);border-radius:10px;line-height:1.4}
+.reading a.note-link:after {content:"→";margin-left:auto}
+.reading a.note-link:hover {color:var(--lab-ink);outline:1px solid}
+.reading .downloads:has(.note-link) {gap:8px;margin:10px 0}
+.note-content {min-width:0}
+.note-content h1 {font-size:clamp(2.4rem,4.5vw,4rem);margin:10px 0 14px;line-height:1.05;text-wrap:balance}
+.note-meta {color:var(--sub);font-size:.92rem;padding-bottom:22px;border-bottom:1px solid var(--line);margin-bottom:24px}
+.note-content p,.note-content li {font:1.25rem/1.68 var(--serif);color:var(--ink);margin:16px 0}
+.note-content li p {margin:0}
+.note-content strong {font:700 1em var(--serif);display:inline}
+.note-content h2 {font-size:clamp(1.65rem,3vw,2.1rem);margin:40px 0 16px;line-height:1.15;text-wrap:balance;scroll-margin-top:30px}
+.note-content .formula {margin:20px 0;font-size:1.32rem}
+.note-content .formula svg {max-width:100%;height:auto!important}
+.note-table {border:1px solid var(--line);border-radius:12px;overflow:auto;margin:22px 0}
+.note-table table {border-collapse:collapse;text-align:center;font-variant-numeric:tabular-nums;width:100%}
+.note-table :is(td,th) {padding:13px 10px}
+.note-table thead {color:var(--lab-ink);background:var(--lab-paper);font-weight:600}
+.note-table tbody tr+tr {border-top:1px solid var(--line)}
+.note-content details {background:var(--panel);border-radius:12px;margin:26px 0;padding:0 18px;scroll-margin-top:15px}
+.note-content summary {color:var(--lab-ink);cursor:pointer;font-weight:600;padding:16px 0}
+.note-content details[open] {padding-bottom:12px}
+.note-content details p {margin:0 0 8px}
+#original summary span {float:right;font-variant-numeric:tabular-nums}
+.page-tools,.note-end {display:flex;align-items:center;justify-content:space-between;gap:6px}
+.page-tools :is(button,select) {min-height:44px;min-width:44px;justify-content:center;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:inherit;padding:5px 9px;font:inherit}
+.page-tools select {margin-right:auto}
+.page-tools button:disabled {opacity:.42}
+.original-page {overflow:auto;border-radius:6px;background:white;margin-top:12px}
+.original-page img {display:block;width:100%}
+.original-page img:not([src]) {display:none}
+.original-page.big img {width:max(175%,760px)}
+.dark .original-page {background:#181818}
+.dark .original-page img {filter:invert(1) hue-rotate(180deg)}
+.note-end {border-top:1px solid var(--line);padding-top:16px}
+.note-end a {min-height:44px;font-size:.94rem}
+.euler-demo,.field-demo {border:1px solid var(--line);border-radius:16px;padding:14px;margin:22px 0}
+.note-content :is(.euler-demo,.field-demo) svg {display:block;width:100%;max-width:510px;margin:auto;overflow:hidden}
+.note-content polyline {stroke:var(--sub);fill:none;stroke-width:1;stroke-linejoin:round;stroke-linecap:round}
+.note-content .grid-line {stroke:var(--line)}
+.note-content text {font:12px DM,sans-serif;fill:var(--sub)}
+.note-content .slope {opacity:.54}
+.note-content .curve {stroke:var(--lab-ink);stroke-width:2.6}
+.note-content :is(.polygon,.guide-line) {stroke:var(--accent);stroke-width:2}
+.note-content .guide-line {stroke-dasharray:5 5}
+.note-content circle {fill:var(--accent)}
+.legend,.steps {display:flex;gap:18px;justify-content:center;align-items:center;font-size:.9rem;font-weight:550}
+.legend span:before {content:"";width:20px;display:inline-block;margin-right:7px;vertical-align:middle;border-top:3px solid var(--lab-ink)}
+.legend span+span:before {border-color:var(--accent)}
+.field-demo .legend span+span:before {border-top-style:dashed}
+.steps {gap:6px;margin:15px auto}
+.steps button {min-width:44px;min-height:44px;justify-content:center;background:var(--chip);border-radius:8px}
+.steps button[aria-pressed=true] {color:white;background:#12695c}
+.euler-demo output {display:block;white-space:pre-wrap;text-align:center;color:var(--lab-ink);font-weight:600;font-variant-numeric:tabular-nums}
+@media(max-width:840px){
+  .note-grid {display:flex;flex-direction:column;gap:12px}
+  .note-page aside {display:contents}
+  .note-page nav {display:none}
+  .note-content {width:100%;max-width:100%}
+  .connections {order:2;width:100%;margin-top:5px;padding-top:8px}
+  .connections a {min-height:44px}
+  .note-content p,.note-content li {font-size:1.15rem}
+  .note-content h1 {font-size:clamp(2rem,8.5vw,2.8rem)}
+  .note-content h2 {margin-top:30px}
+  .note-content .formula {font-size:1.14rem;padding:18px 8px}
+  .note-content details {padding-inline:10px}
+  .note-content :is(td,th) {font-size:.91rem;padding:10px 6px}
+  .note-content .note-meta {margin-bottom:14px;padding-bottom:14px;font-size:.85rem}
+  .note-return {font-size:.92rem;margin-bottom:6px}
+  .page-tools {flex-wrap:wrap;gap:4px}
+  .page-tools :is(button,select) {padding-inline:5px}
+}
+@media(max-width:390px){
+  .steps {gap:3px}
+  .steps button {min-width:40px}
+  .euler-demo,.field-demo {padding:10px 6px}
+  .page-tools button:last-child {flex:1}
+}
+.note-content span:has(> .typst-frame) {white-space:nowrap;display:inline-block;max-width:100%}
+.note-shortcuts label {display:none}
+.page-tools button {white-space:nowrap}
+@media(max-width:840px){
+  .note-shortcuts {display:flex;align-items:center;width:100%;justify-content:space-between;gap:4px;margin-bottom:6px}
+  .note-return {margin:0;padding-inline:10px}
+  .note-shortcuts label {display:flex;position:relative;align-items:center;min-height:44px;font-weight:550;font-size:.92rem;color:var(--sub);padding:0 10px}
+  .note-shortcuts label:after {content:"";width:6px;height:6px;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:rotate(45deg);margin:-4px 0 0 10px}
+  .note-shortcuts label:focus-within {outline:2px solid var(--accent);border-radius:8px}
+  .note-shortcuts select {position:absolute;inset:0;opacity:0;width:100%;font-size:1rem;cursor:pointer}
+}
+@media(max-width:365px){
+  .page-tools button:last-child {flex-basis:100%}
+  .page-tools select {flex:1}
+}

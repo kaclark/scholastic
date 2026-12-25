@@ -91,6 +91,12 @@ function select(id) {
   const template = topic(id);
   body.querySelector("video")?.pause();
   body.replaceChildren(template.content.cloneNode(true));
+  // Multiple exercises can share a note, including prerequisite and textbook drills.
+  for (const link of body.querySelectorAll(".note-link")) {
+    const url = new URL(link.href);
+    url.searchParams.set("from", location.pathname.split("/").pop() + "#" + plan.closest("article").id);
+    link.href = url.href;
+  }
   for (const btn of tabs.children) btn.setAttribute("aria-pressed", btn.dataset.topic === id);
   const prerequisites = template.dataset.parents.split(" ").filter(Boolean);
   parents.replaceChildren();

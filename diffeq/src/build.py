@@ -12,6 +12,7 @@ SRC = Path(__file__).resolve().parent
 ROOT = SRC.parents[1]
 sys.path.insert(0, str(ROOT / "shared"))
 from textbook import reader
+from notes import Notes, key_for
 from course import Course, doc, icon, watch
 from worksheet import layout
 from problemsets.render import exercises, ep_hint, worksheet_html
@@ -30,6 +31,7 @@ course = Course(
     output="published" if published else "local" if with_book else "dist",
 )
 out = course.out
+edition = Notes(course)
 (out / "study").mkdir(exist_ok=True)
 prepare()
 shutil.copytree(RUNTIME, out / "problemsets/runtime", dirs_exist_ok=True)
@@ -152,7 +154,8 @@ library = "<h2>Haynes Miller · Supplementary Notes</h2>" + doc("../" + complete
 headings = re.findall(r'([^<>\n]+?)\s*\(<a href="[^"]*/resources/', supplement)
 for name, file in zip(headings[-len(chapters) :], chapters, strict=True):
     reading_names[file] = plain(name)
-    library += row_html(plain(name), doc("../" + file, "Read PDF"))
+    label = "Preface PDF" if key_for(file) == "preface" else "Read"
+    library += row_html(plain(name), edition.link(file, label))
 notes = list(table("readings/notes_exe"))
 library += "<h2>Additional chapter files</h2>"
 for chapter, title in [(19, "Convolution"), (20, "Laplace transforms"), (24, "General systems")]:
@@ -165,7 +168,7 @@ for code, cell in notes[:-14]:
     for i, file in enumerate(files(cell), 1):
         section = plain(code) + (str(i) if plain(code) == "LS" else "")
         reading_names[file] = f"{section} · {title}"
-        links += doc("../" + file, section)
+        links += edition.link(file, section)
     library += row_html(title, links)
 library += '<h2 id="exercises">Arthur Mattuck · Exercises</h2>'
 for (code, cell), (_, answers) in zip(notes[-14:-7], notes[-7:], strict=True):
@@ -173,14 +176,16 @@ for (code, cell), (_, answers) in zip(notes[-14:-7], notes[-7:], strict=True):
         f"{plain(code)} · {plain(cell)}",
         doc("../" + files(cell)[0], "Exercises") + doc("../" + files(answers)[0], "Solutions"),
     )
-guide_page("readings", "Notes and exercises", library)
+
 
 recitations = {}
 for num, topic, sheet, answers in table("recitations"):
     if files(sheet):
+        session = "0" if plain(num) == "1" else None
         recitations[plain(num)] = row_html(
             f"R{plain(num)} · {plain(topic)}",
-            doc("../" + files(sheet)[0], "Problems") + doc("../" + files(answers)[0], "Solutions"),
+            edition.link(files(sheet)[0], "Problems", session)
+            + edition.link(files(answers)[0], "Solutions", session),
         )
 guide_page("recitations", "Recitations", "".join(recitations.values()))
 
@@ -214,6 +219,14 @@ lecture_notes = {
     for n, topic, *extra in table("lecture-notes")
     if "resources/" in topic
 }
+lecture_library = "<h2>Lecture notes</h2>"
+for n, (file, _) in lecture_notes.items():
+    lecture_library += row_html(f"L{n} · {edition.titles[key_for(file)]}", edition.link(file, "Read"))
+lecture_library += row_html(
+    "L29 · Difference equations and Z-transforms",
+    edition.link(resource("MIT18_03S10_Reading_Lec29.pdf"), "Read"),
+)
+guide_page("readings", "Notes and exercises", lecture_library + library)
 sessions = {}
 directory = ""
 for session, name, readings in table("readings"):
@@ -226,9 +239,9 @@ for session, name, readings in table("readings"):
         sources = recitations["1"]
     else:
         note, applets = lecture_notes[key]
-        sources = downloads(doc("../" + note, code + " lecture notes") + applets)
+        sources = downloads(edition.link(note, code + " lecture notes", key) + applets)
     for file in files(readings):
-        sources += downloads(doc("../" + file, reading_names.get(file, code + " additional reading")))
+        sources += downloads(edition.link(file, reading_names.get(file, code + " additional reading"), key))
     sessions[key] = dict(code=code, title=title, sources=sources, text=text)
     num = q["num"] if q else ""
     sub = f"Set {num} · Problem {key}" if q else "Lecture notes"
@@ -320,6 +333,8 @@ def bind_readings(key, s):
             refs += f"<span>{label}</span>"
     return "<h3>Part I · Textbook exercises</h3>" + downloads(refs) if refs else ""
 
+
+edition.publish(questions, session_link, practice)
 
 templates = {}
 for key, s in sessions.items():

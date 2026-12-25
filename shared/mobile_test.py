@@ -83,7 +83,17 @@ def check(engine, width, height, theme):
         expect(page.locator(".pager label span")).to_contain_text("Exercise 2 ")
         page.locator(".study-button").tap()
         observe(course + "-study")
-        page.locator(".close-answer").tap()
+        if course == "diffeq":
+            target = page.locator(".worksheet article:visible").get_attribute("id")
+            page.locator(".topic-body .note-link").first.tap()
+            expect(page.locator(".note-content .typst-frame").first).to_be_visible()
+            observe("offline-reading")
+            page.locator(".note-return").tap()
+            page.wait_for_url(f"**/problemset-1.html#{target}")
+            expect(page.locator(".worksheet article:visible")).to_have_count(1)
+            expect(page.locator(".worksheet article:visible")).to_have_attribute("id", target)
+        else:
+            page.locator(".close-answer").tap()
         page.locator(".expand-answer").tap()
         answer = page.locator("#answer-source")
         answer.fill("$ y' + 2y = x $")

@@ -76,7 +76,7 @@ if (search) {
 
 // A separate gzip file keeps the original Typst vectors at any zoom level.
 const art = document.querySelector(".scan img[data-art]");
-async function showPage(image) {
+export async function showPage(image) {
   const status = document.createElement("p");
   status.setAttribute("role", "status");
   status.textContent = "Loading page…";
@@ -94,8 +94,10 @@ async function showPage(image) {
     await image.decode();
     status.remove();
   } catch {
-    status.textContent = "Page image unavailable. Reload the page or read the searchable text below.";
     const text = document.querySelector(".ocr");
+    status.textContent = text
+      ? "Page image unavailable. Reload the page or read the searchable text below."
+      : "Page unavailable. Reconnect to view the original.";
     if (text) text.open = true;
   }
 }

@@ -42,6 +42,14 @@ Install Poppler’s `pdftotext` and run `make book` with either or both source b
 
 The [2010 readings](https://ocw.mit.edu/courses/18-03-differential-equations-spring-2010/pages/readings/) organize the guide. Arthur Mattuck’s recordings are from 2003. The numbers in `diffeq/src/study/videos.json` follow MIT’s video correlation table. Selected clips and prerequisite links are curated separately in `diffeq/src/problemsets/problems.txt`. Lecture 18 is absent from the recordings. MIT supplies practice final solutions only for the final exam.
 
+### Lecture notes and readings
+
+All 68 documents used in 18.03 **Study more** open as HTML. The [reading directory](https://kaclark.github.io/scholastic/diffeq/study/readings.html) also covers the remaining lecture sessions and supplementary chapters. The mobile text is an adapted edition with worked examples. **Original pages** loads individual zoomable Typst exports with the source layout and illustrations. The offline course download includes the reflowable text, equations and interactive figures. Opening an uncached original page requires a connection.
+
+The files in `diffeq/src/notes/` use `#note` with an OCW filename suffix, title and article body. `#step` creates headings shared by the sidebar and the mobile contents menu. Register a new document’s content-page count in `pages.json`, excluding the last OCW attribution sheet. The builder resolves links from the course archive and associates each reading with every session that uses it. Run `uv run --with playwright python diffeq/tests/notes.py http://127.0.0.1:8000` to check the Euler figures, page navigation, exercise return links and layouts.
+
+### Exercises
+
 The 33 Part II problems and the Part I instructions are adapted in `mit.typ` and `part-one.typ`. Typst exports responsive HTML with the same term colors as the answer preview. Each Part II question links to the original MIT page. The interactive sets also include 40 assigned textbook exercises, including repeated assignments. Concise adaptations in `ep.typ` use Typst HTML export. The full worksheets preserve the remaining Part I instructions and references to Mattuck’s exercises. Each interactive question has a study topic and an answer editor. Section and page references in `diffeq/src/textbook/assignments.txt` use the sixth edition of Edwards and Penney. The published reader starts at `diffeq/textbook/index.html`.
 
 Use `uv run --with playwright python diffeq/tests/browser.py http://127.0.0.1:8034` to check the served local site in Chromium. Run `python3 diffeq/tests/check.py` after the standard build or `python3 diffeq/tests/check.py local` after the local book build. The checks cover every exercise and its guide links, local resources, and the 784 reader pages when present.
