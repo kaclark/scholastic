@@ -200,10 +200,20 @@ panel.hidden = false;
 sheet.addEventListener("exercise", (e) => selectExercise(e.detail));
 selectExercise(sheet.querySelector("article:not([hidden])"));
 
+// In mobile browsers the keyboard can reduce only the visual viewport.
+function fitDialog() {
+  if (!window.visualViewport || !dialog.open) return;
+  dialog.classList.toggle("compact", window.visualViewport.height < 520);
+  dialog.style.setProperty("--visible-height", window.visualViewport.height + "px");
+  dialog.style.setProperty("--visible-top", window.visualViewport.offsetTop + "px");
+}
+window.visualViewport?.addEventListener("resize", fitDialog);
+window.visualViewport?.addEventListener("scroll", fitDialog);
 expand.onclick = () => {
   dialog.append(panel);
   reference.open = matchMedia("(min-width: 760px) and (min-height: 700px)").matches;
   dialog.showModal();
+  fitDialog();
   editor.focus({ preventScroll: true });
   panel.querySelector(".answer-body").scrollTop = 0;
 };

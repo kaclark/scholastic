@@ -1669,10 +1669,7 @@ body:has(dialog[open]) {
   .pager button span {
     display: none;
   }
-  .answer-tools {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-  }
+  .answer-tools button span span {display:none}
 }
 .typst-input {
   position: relative;
@@ -2244,7 +2241,6 @@ body:has(dialog[open]) {
 .reader .scan img {
   display: block;
   width: 100%;
-  min-width: 560px;
 }
 .reader summary {
   cursor: pointer;
@@ -2312,3 +2308,264 @@ body:has(dialog[open]) {
 }
 @media(max-width:700px){header nav{gap:10px}#info,#saved{font-size:0;gap:0;padding:6px}}
 @media(max-width:400px){header nav{gap:4px}header nav a:first-child{font-size:.83rem}.brand{font-size:1.35rem;gap:4px}}
+
+/* Installed window and reading controls */
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  scroll-padding-top: env(safe-area-inset-top);
+}
+body {
+  padding: env(safe-area-inset-top) env(safe-area-inset-right)
+    env(safe-area-inset-bottom) env(safe-area-inset-left);
+}
+#connection {
+  background: var(--chip);
+  color: var(--sub);
+  font-size: .86rem;
+  padding: 6px 12px;
+  text-align: center;
+}
+.mobile-tabs, .mobile-heading {display:none}
+.reader-tools {
+  display: flex;
+  justify-content: space-between;
+  color: var(--lab-ink);
+  font-size: .93rem;
+  font-weight: 600;
+}
+.reader-tools > *, .reader-nav a, .reader-nav select {min-height:44px}
+.reader .scan {margin-top:0}
+.reader .enlarged img {width:max(160%, 680px)}
+.reader-links {scroll-margin-top:80px;margin-bottom:18px}
+.book-list a {overflow-wrap:break-word}
+.book-list span {flex:none;white-space:nowrap}
+.dark .scan img {filter:invert(1) hue-rotate(180deg)}
+.dark .scan {background:#000}
+#notice:not(:empty) {z-index:5;border-radius:10px}
+@media (max-width:760px) {
+  :root {
+    --dock: calc(62px + env(safe-area-inset-bottom));
+    scroll-padding-bottom: calc(var(--dock) + 10px);
+    --accent: #ba4118;
+    --muted: #646966;
+  }
+  :root.dark {--accent:#ff9469;--muted:#adb3af}
+  body:has(.mobile-tabs) {padding-bottom:var(--dock)}
+  .mobile-tabs {
+    position:fixed;
+    z-index:3;
+    inset:auto 0 0;
+    height:var(--dock);
+    background:var(--bg);
+    border-top:1px solid var(--line);
+    display:grid;
+    grid-template-columns:1fr 1.26fr 1fr 1fr 1fr;
+    padding:0 env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+    box-shadow:0 -4px 18px #091b2307;
+  }
+  .mobile-tabs a {
+    height:100%;
+    flex-direction:column;
+    justify-content:center;
+    gap:4px;
+    font-size:clamp(.66rem,3vw,.78rem);
+    font-weight:600;
+    line-height:1.2;
+    color:var(--sub);
+    position:relative;
+  }
+  .mobile-tabs a[aria-current] {color:var(--accent)}
+  .mobile-tabs a[aria-current]::before {
+    content:"";
+    position:absolute;
+    top:0;
+    height:3px;
+    width:36px;
+    border-radius:0 0 5px 5px;
+    background:currentColor;
+  }
+  .mobile-tabs .icon {height:22px;width:22px}
+  #notice:not(:empty) {bottom:calc(var(--dock) + 8px)}
+  body:has(input:focus, textarea:focus) .mobile-tabs {visibility:hidden}
+  header .wrap {height:58px}
+  header nav {gap:4px}
+  header #saved, header .separator, .toolbar nav {display:none}
+  header nav a:first-child {font-size:.9rem;min-height:44px;padding-inline:6px}
+  header #theme, header #info, .save, dialog form button, .close-answer, .expand-answer {
+    min-width:44px;
+    height:44px;
+    justify-content:center;
+    margin-block:0;
+    padding:0;
+  }
+  header #info {font-size:0;gap:0}
+  header #theme {margin-left:0}
+  .brand {min-height:44px}
+  .brand img {width:27px}
+  button, a, summary {touch-action:manipulation}
+  .search-box, #transcript input, .reader-nav select, .pager select {
+    font-size:1rem;
+    min-height:44px;
+  }
+  .toolbar {flex-direction:column;align-items:stretch;gap:12px;padding:20px 0 16px}
+  .mobile-heading {display:block;font-size:1.68rem}
+  .mobile-heading::first-letter {text-transform:uppercase}
+  .library:has(#saved-heading:not([hidden])) .mobile-heading {display:none}
+  .library:has(#saved-heading:not([hidden])) .toolbar {border:0;padding-bottom:0}
+  #saved-heading {margin:18px 0;border-bottom:1px solid var(--line);padding-bottom:12px}
+  .row {padding:16px 0 6px}
+  .actions a {min-height:44px;padding:0}
+  .actions .save {right:-8px;top:8px}
+  .primary {padding-right:40px}
+  .primary > span:last-child, .heading h1 {min-width:0;overflow-wrap:anywhere}
+  .primary small {color:var(--sub)}
+  .heading {gap:16px}
+  .crumb, .guide .crumb, .reader .crumb {
+    padding-block:10px;
+    font-size:.88rem;
+    word-spacing:2px;
+  }
+  .crumb a {min-height:36px}
+  .downloads a, .resources > :is(a,button), .topic-list button, .prerequisites button,
+  .clip-text summary, .study-button, .reader-links a, .concept-links a, .book-list a,
+  .reader summary, .answer-tools button, .pager button, .pager label {min-height:44px}
+  .downloads, .resources, .sheet-intro .downloads {row-gap:0}
+  .study-scroll, .answer-body {scroll-padding-block:10px}
+  .answer-tools button {font-size:.84rem}
+  .detail:has(.worksheet) .crumb {padding-block:8px 2px}
+  .detail:has(.worksheet) .heading {margin:3px 0 10px}
+  .sheet-intro {gap:8px;padding-bottom:10px}
+  .sheet-intro .downloads {
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    width:100%;
+    gap:6px;
+  }
+  .sheet-intro .downloads a {
+    justify-content:center;
+    font-size:.89rem;
+    background:var(--panel);
+    border-radius:9px;
+  }
+  .sheet-intro .downloads a:last-child:nth-child(odd) {grid-column:span 2}
+  .set-index {margin:12px 0 10px}
+  .workspace-menu summary {padding:10px 12px}
+  .section-links {scrollbar-width:none;overscroll-behavior-x:contain}
+  .pager {padding:6px 0 10px;margin:0 0 10px}
+  .pager progress {margin-top:2px}
+  .problems h2 {font-size:1.62rem}
+  .pager:not([hidden]) ~ section article {padding-top:16px}
+  .problems article h3 {margin-bottom:12px}
+  .answer-panel {scroll-margin-top:82px}
+  .study-more, .answer-dialog {
+    width:100%;
+    margin:auto auto 0;
+    border-radius:20px 20px 0 0;
+    max-height:calc(97dvh - env(safe-area-inset-top));
+    padding-bottom:env(safe-area-inset-bottom);
+    padding-inline:env(safe-area-inset-left) env(safe-area-inset-right);
+  }
+  .answer-dialog {
+    top:var(--visible-top, 0px);
+    bottom:auto;
+    height:var(--visible-height, 100dvh);
+    max-height:100dvh;
+    padding-top:env(safe-area-inset-top);
+    border-radius:0;
+  }
+  .answer-dialog .answer-panel {flex:1}
+  .answer-dialog .answer-body {flex:1}
+  .answer-dialog .answer-panes {--pane-height:clamp(130px,26dvh,290px)}
+  .answer-dialog .answer-heading {padding-block:10px}
+  .answer-home .answer-heading h2 {font-size:clamp(1.14rem,5vw,1.45rem)}
+  .study-heading {padding-block:10px}
+  .study-scroll {padding-bottom:26px}
+  .paper iframe {display:none}
+  .paper .downloads {display:grid;gap:8px}
+  .paper .downloads a {padding:12px 16px;background:var(--panel);border-radius:10px}
+  .reader .reader-nav {padding-block:6px}
+  .reader-nav a {font-size:.9rem}
+  .reader .reader-nav select {padding:8px;max-width:32vw}
+  .reader h1, .guide h1 {font-size:1.9rem;text-wrap:balance}
+  .reader:has(.scan) h1 {font-size:1.6rem;margin:5px 0 10px}
+  .reader .scan {border-radius:8px}
+  .guide .intro {font-size:1rem;margin-bottom:16px}
+  .guide .guide-controls {margin-top:14px}
+  footer.wrap {margin:36px auto 20px}
+}
+@media(max-width:580px){
+  .hero .wrap {padding:22px 0 20px}
+  .hero .wrap h1 {font-size:clamp(2.35rem,10vw,3.1rem);max-width:none;margin:6px 0 12px}
+  .hero .metadata {font-size:.875rem}
+  .course-links {
+    margin-top:16px;
+    display:grid;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:6px;
+  }
+  .hero .course-links a {
+    margin:0 !important;
+    font-size:.89rem;
+    background:var(--bg);
+    border:1px solid var(--line);
+    min-height:44px;
+    border-radius:9px;
+    justify-content:center;
+  }
+  .course-links .icon {display:none}
+  .actions {gap:14px}
+  .actions a {font-size:.86rem}
+  .paper-icon {width:56px;height:56px}
+  .row:not([data-group="lectures"]) .actions {padding-left:68px}
+  .row:not([data-group="lectures"]) .number {display:none}
+  .primary small {font-size:.85rem}
+  .row .save {margin:0}
+  .guide .crumb {line-height:1.2}
+}
+@media(max-width:365px){
+  .hero .metadata span+span {display:none}
+  .pager label {display:flex;align-items:center}
+  .hero .course-links a, .sheet-intro .downloads a {font-size:.82rem}
+  .answer-home .answer-heading {gap:4px}
+  .answer-tools button {font-size:.8rem;padding-inline:4px}
+  .answer-home .study-button {padding:8px}
+  .book-list span {font-size:.84rem}
+  .reader-nav a {font-size:.83rem}
+}
+@media(max-height:500px) and (max-width:760px){
+  .mobile-tabs {display:none}
+  .toolbar nav {display:flex}
+  .mobile-heading {display:none}
+  header #saved {display:inline-flex}
+  :root {--dock:0px}
+  .pager {position:static}
+}
+@media (max-height:650px) and (max-width:760px) {
+  .answer-dialog .answer-panes {--pane-height:clamp(96px,18dvh,118px)}
+  .answer-dialog .answer-footer {padding-block:6px}
+  .answer-dialog .reference {margin-bottom:8px}
+}
+.answer-dialog.compact {
+  max-height:var(--visible-height, 94dvh);
+}
+.answer-dialog.compact .answer-heading, .answer-dialog.compact .answer-footer {
+  padding-block:5px;
+}
+.answer-dialog.compact .answer-body {scroll-padding-block:0}
+.answer-dialog.compact .answer-panes {--pane-height:100px}
+.answer-dialog.compact .answer-heading > .icon,
+.answer-dialog.compact #answer-context {display:none}
+.answer-dialog.compact .answer-heading h2 {font-size:1.25rem}
+.answer-dialog.compact .answer-tools {margin-bottom:6px}
+@media (max-height:500px) and (orientation:landscape) {
+  .hero .wrap {padding-block:16px}
+  .hero .wrap h1 {font-size:2.25rem;margin-block:6px 10px}
+  .hero .guide-entry {margin-top:10px}
+  .answer-dialog .answer-panes {grid-template-columns:repeat(2,minmax(0,1fr))}
+  .answer-dialog .answer-tools button {min-height:44px}
+  .answer-dialog .reference {margin-bottom:6px}
+  .answer-dialog .answer-body {padding-bottom:6px}
+  .answer-dialog .answer-panes .typst-input {padding:0}
+  .answer-dialog .answer-panes :is(label,.preview-title) {padding-block:5px}
+}

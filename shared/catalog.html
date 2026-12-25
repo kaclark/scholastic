@@ -2,7 +2,13 @@
 <html lang="en" data-course="18.06">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Scholastic">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="icon-180.png">
+  <script src="app.js"></script>
   <title>Courses · Scholastic</title>
   <link rel="icon" href="linalg/assets/book.svg">
   <link rel="stylesheet" href="linalg/assets/site.css">
@@ -16,14 +22,23 @@
 <body>
   <header><div class="wrap">
     <a class="brand" href="index.html"><img src="linalg/assets/book.svg" alt="" width="35" height="34">Scholastic</a>
+    <div class="app-actions">
+    <button id="manage" aria-haspopup="dialog" hidden>
+      <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>Offline study
+    </button>
     <button id="theme" aria-label="Toggle dark mode">
       <svg class="icon moon" viewBox="0 0 24 24"><path d="M21 14a9 9 0 1 1-11-11 8 8 0 0 0 11 11Z"/></svg>
       <svg class="icon sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1 1m12 12 1 1M5 19l1-1M18 6l1-1"/></svg>
     </button>
+    </div>
   </div></header>
+  <div id="connection" role="status" hidden>Offline · Using materials on this device</div>
   <main class="wrap">
     <div class="eyebrow">MIT OpenCourseWare &nbsp; / &nbsp; Spring 2010</div>
-    <h1>Mathematics</h1>
+    <div class="catalog-heading">
+      <h1>Mathematics</h1>
+      <button id="install" hidden>Install app</button>
+    </div>
     <div class="courses">
       <a href="linalg/index.html">
         <div class="art"><img src="linalg/assets/planes.svg" alt=""></div>
@@ -42,6 +57,37 @@
     </div>
   </main>
   <footer class="wrap">Course materials from <a href="https://ocw.mit.edu/">MIT OpenCourseWare</a> · <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a></footer>
+  <dialog id="downloads" aria-labelledby="download-title" closedby="any">
+    <form method="dialog"><button aria-label="Close" class="close-answer">
+      <svg class="icon" viewBox="0 0 24 24"><path d="M6 6l12 12M6 18 18 6"/></svg>
+    </button></form>
+    <div class="eyebrow">Scholastic</div>
+    <h2 id="download-title">Offline study</h2>
+    <p>Download problem sets, the Typst editor, study guides and lecture transcripts. Keep this page open until the download finishes.</p>
+    <p class="loading" role="status">Preparing downloads…</p>
+    <div id="linalg" class="pack" hidden>
+      <div><strong id="algebra">Linear Algebra</strong><small role="status"></small></div>
+      <button class="primary-action" aria-describedby="algebra"></button>
+      <progress aria-label="Linear Algebra download" hidden></progress>
+    </div>
+    <div id="diffeq" class="pack" hidden>
+      <div><strong id="equations">Differential Equations</strong><small role="status"></small></div>
+      <button class="primary-action" aria-describedby="equations"></button>
+      <progress aria-label="Differential Equations download" hidden></progress>
+    </div>
+    <p>Videos, PDFs and new textbook pages need a connection. Removing a download keeps your drafts and bookmarks.</p>
+  </dialog>
+  <dialog id="install-help" aria-labelledby="install-title" closedby="any">
+    <form method="dialog"><button aria-label="Close" class="close-answer">
+      <svg class="icon" viewBox="0 0 24 24"><path d="M6 6l12 12M6 18 18 6"/></svg>
+    </button></form>
+    <div class="eyebrow">Scholastic</div>
+    <h2 id="install-title">Install app</h2>
+    <h3>iPhone or iPad</h3>
+    <p>Open this page in Safari. Tap Share, choose Add to Home Screen, then tap Add.</p>
+    <h3>Android</h3>
+    <p>Open your browser menu and choose Install app or Add to Home screen. Confirm to add Scholastic.</p>
+  </dialog>
   <div id="notice" role="status"></div>
 </body>
 </html>

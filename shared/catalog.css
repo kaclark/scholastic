@@ -12,3 +12,51 @@ h1 {margin: 10px 0 40px}
 .stats {display:flex;align-items:center;justify-content:space-between;border-top:1px solid var(--line);margin-top:26px;padding-top:16px;font-size:.92rem}
 .stats span {color:var(--accent);font-size:1.5rem}
 @media(max-width:760px){.courses{grid-template-columns:1fr}.stats{font-size:.85rem}h1{margin-bottom:24px}.art{padding:2% 12%}}
+
+.app-actions, #manage {display:flex; align-items:center; gap:10px}
+#manage {min-height:44px;color:var(--sub);font-weight:600;font-size:.93rem;gap:7px}
+#manage:hover {color:var(--accent)}
+.app-actions #theme {margin-left:0}
+dialog {width:min(94vw,480px);padding:clamp(18px,5vw,32px);max-height:90dvh;overscroll-behavior:contain;border-radius:20px}
+dialog h2 {margin:6px 0 12px}
+dialog p {font-size:.94rem;line-height:1.5}
+#downloads .loading {padding:18px 0}
+dialog::backdrop {background:#101c23a3;backdrop-filter:blur(4px)}
+.pack {display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center;padding:16px 0;border-block:1px solid var(--line)}
+#linalg {margin-top:20px;border-bottom:0}
+#diffeq {margin-bottom:14px}
+.pack strong {font-size:1rem}
+.pack small {margin-top:2px;color:var(--sub)}
+.pack progress {grid-column:1/-1;width:100%;height:6px;accent-color:#138274}
+.primary-action {background:#12695c;color:white;min-height:44px;border-radius:10px;font-size:.92rem;font-weight:600;padding:10px 15px}
+.primary-action:hover {background:#0b5146;color:white}
+.primary-action:disabled {opacity:.65}
+.available small {color:var(--lab-ink,#12695c)}
+.available button {color:var(--sub);background:var(--chip)}
+.catalog-heading {display:flex;justify-content:space-between;align-items:center;gap:8px;margin:10px 0 36px}
+.catalog-heading h1 {margin:0}
+#install {color:var(--accent);background:var(--tint);border-radius:10px;padding:10px 14px;min-height:44px;font-size:.92rem;font-weight:650}
+@media(max-width:600px){
+  .catalog-heading {margin:6px 0 18px}
+  .catalog-heading h1 {font-size:clamp(2rem,10vw,2.5rem)}
+  #install {padding-inline:10px;font-size:.84rem}
+}
+.unavailable {max-width:520px;margin:10dvh auto}
+.unavailable p {margin-bottom:24px}
+.unavailable a {margin-left:14px}
+.dark .available small {color:#8fe1cc}
+@media(max-width:600px){
+  main.wrap {padding:26px 0 0}
+  main .eyebrow {font-size:clamp(.665rem,3.1vw,.74rem);letter-spacing:1px}
+  h1 {margin:6px 0 20px;font-size:2.5rem}
+  .courses {gap:16px}
+  .art {padding:6px 10%}
+  .art img {height:clamp(94px,27vw,132px)}
+  .copy {padding:14px 17px 10px}
+  .copy h2 {font-size:clamp(1.55rem,7.1vw,2rem);margin:4px 0}
+  .copy p {font-size:.925rem}
+  .stats {margin-top:10px;padding-top:6px;font-size:clamp(.75rem,3.6vw,.9rem)}
+  #manage {font-size:.86rem}
+  .app-actions {gap:6px}
+  footer.wrap {margin-top:26px}
+}

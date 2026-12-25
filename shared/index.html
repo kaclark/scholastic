@@ -2,7 +2,13 @@
 <html lang="en" data-course="$code">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Scholastic">
+  <link rel="manifest" href="${root}../manifest.webmanifest">
+  <link rel="apple-touch-icon" href="${root}../icon-180.png">
+  <script src="${root}../app.js"></script>
   <title>$title · Scholastic</title>
   <meta name="description" content="Study MIT $code $course. Browse lecture videos, notes, transcripts, assignments, exams and solutions from MIT OpenCourseWare.">
   <link rel="icon" href="${root}assets/book.svg">
@@ -22,7 +28,9 @@
       <button id="theme" aria-label="Toggle dark mode">$moon$sun</button>
     </nav>
   </div></header>
+  <div id="connection" role="status" hidden>Offline · Using materials on this device</div>
   <main>$body</main>
+  <nav class="mobile-tabs" aria-label="Course sections">$mobile</nav>
   <footer class="wrap">Adapted from ${authors}’s <a href="$url">$code $course</a>, Spring 2010. MIT OpenCourseWare · <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>. Textbooks retain their original copyrights.</footer>
   <dialog aria-labelledby="about">
     <form method="dialog"><button aria-label="Close">$close</button></form>

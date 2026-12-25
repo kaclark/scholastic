@@ -2,6 +2,33 @@ const bookLabels = JSON.parse(document.querySelector(".reader")?.dataset.labels 
 const jump = document.querySelector(".reader-nav select");
 if (jump) jump.onchange = () => location.assign("page-" + jump.value + ".html");
 
+// Show the entire page first, with zoom and cross-references in reach.
+const scan = document.querySelector(".scan");
+if (scan) {
+  const tools = document.createElement("div");
+  tools.className = "reader-tools";
+  const zoom = document.createElement("button");
+  zoom.textContent = "Enlarge page";
+  zoom.setAttribute("aria-pressed", "false");
+  zoom.onclick = () => {
+    const enlarged = scan.classList.toggle("enlarged");
+    zoom.textContent = enlarged ? "Fit to width" : "Enlarge page";
+    zoom.setAttribute("aria-pressed", enlarged);
+    scan.scrollLeft = 0;
+  };
+  tools.append(zoom);
+  scan.before(tools);
+  const links = document.querySelector(".reader-links");
+  if (links.children.length) {
+    links.id = "related";
+    scan.after(links);
+    const related = document.createElement("a");
+    related.href = "#related";
+    related.textContent = "Related (" + links.children.length + ") ↓";
+    tools.append(related);
+  }
+}
+
 const search = document.querySelector("#search-book");
 if (search) {
   const status = document.querySelector(".reader [role=status]");

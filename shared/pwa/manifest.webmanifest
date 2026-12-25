@@ -1,0 +1,21 @@
+{
+  "id": "./",
+  "name": "Scholastic Mathematics",
+  "short_name": "Scholastic",
+  "description": "Study MIT Linear Algebra and Differential Equations with lectures, interactive problem sets and study guides.",
+  "lang": "en",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f8f7f3",
+  "theme_color": "#ffffff",
+  "icons": [
+    {"src": "icon-192.png", "sizes": "192x192", "type": "image/png"},
+    {"src": "icon-512.png", "sizes": "512x512", "type": "image/png"},
+    {"src": "maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ],
+  "shortcuts": [
+    {"name": "Linear Algebra", "url": "linalg/index.html"},
+    {"name": "Differential Equations", "url": "diffeq/index.html"}
+  ]
+}

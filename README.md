@@ -15,6 +15,19 @@ Each course has its own source, archive, output and tests in `linalg/` or `diffe
 
 Serve the site over HTTP to load the WebAssembly editor and local WebVTT captions. Recordings stream from Internet Archive with links to YouTube. GitHub Pages publishes only `dist/`. The original source PDFs and local build caches stay out of Git. The published site includes both HTML readers.
 
+## Mobile and offline study
+
+Open the [course catalog](https://kaclark.github.io/scholastic/) and tap **Install app**. On an iPhone or iPad, use **Share** and **Add to Home Screen** in Safari. The bottom navigation switches between lectures, problem sets, exams, the study guide and saved materials. In the reader, **Enlarge page** opens a wider view and **Fit to width** restores the entire page.
+
+Under **Offline study**, download either course and leave the catalog open until it shows **Available offline**. This includes the HTML exercises and worksheets, Typst compiler, study guide and lecture transcripts. Videos, PDFs and new textbook pages require a connection. The app also caches up to 80 recently fetched resources, including individual textbook pages and their illustrations. Browser storage limits and clearing site data can affect offline access. Removing a course download preserves your bookmarks and answer drafts.
+
+The root build generates a scoped service worker and a versioned inventory for each course. Run the assembled site over HTTPS or on localhost. To check touch navigation, installation metadata, offline downloads, editor previews and reader zoom, run the following against a local server. Set `SCREENSHOTS` to a directory to retain the browser captures.
+
+```sh
+uv run --with playwright python -m playwright install chromium webkit
+uv run --with playwright python shared/mobile_test.py http://127.0.0.1:8000
+```
+
 ## Published readers
 
 GitHub Actions checks out a pinned commit from the `reader-assets` branch into `reader-assets/` and runs `make publish-build`. To reproduce the site locally, run `git clone --single-branch -b reader-assets https://github.com/kaclark/scholastic.git reader-assets` once, then `make publish-build`. Serve `dist/` over HTTP. The smaller `make build` and `make serve` targets work without that checkout and omit the readers.

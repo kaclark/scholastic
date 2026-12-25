@@ -6,6 +6,8 @@ import subprocess
 import sys
 from pathlib import Path
 
+from shared.offline import build_app
+
 ROOT = Path(__file__).resolve().parent
 private = "--book" in sys.argv
 readers = "--readers" in sys.argv
@@ -49,6 +51,7 @@ for group in ("lectures", "problemsets", "exams", "study"):
             <title>Linear Algebra · Scholastic</title>
             <script>location.replace("{path}"+location.search+location.hash)</script>
             <a href="{path}">Open Linear Algebra →</a>""")
+build_app(target)
 size = sum(p.stat().st_size for p in target.rglob("*") if p.is_file())
 print(f"Built {target} ({size / 1024**2:.1f} MiB)")
 if readers and size >= 1_000_000_000:

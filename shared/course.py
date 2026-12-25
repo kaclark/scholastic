@@ -37,13 +37,13 @@ class Course:
             self.workspace = TemporaryDirectory()
             ARCHIVE = Path(self.workspace.name)
             with ZipFile(package) as course:
-                for name in course.namelist():
+                for member in course.namelist():
                     if (
-                        name == "data.json"
-                        or name.startswith(("static_resources/", "resources/", "pages/"))
-                        and (name.endswith("/data.json") or name.endswith((".vtt", ".pdf", ".jpg")))
+                        member == "data.json"
+                        or member.startswith(("static_resources/", "resources/", "pages/"))
+                        and member.endswith(("/data.json", ".vtt", ".pdf", ".jpg"))
                     ):
-                        course.extract(name, ARCHIVE)
+                        course.extract(member, ARCHIVE)
 
         (OUT / MEDIA).mkdir(parents=True, exist_ok=True)
         shutil.copytree(HERE / "assets", OUT / "assets", dirs_exist_ok=True)
@@ -82,7 +82,21 @@ class Course:
             if (self.out / "assets/course.css").exists()
             else ""
         )
+        mobile = []
+        for group, (label, glyph) in {
+            **self.groups,
+            "study": ("Guide", "notes"),
+            "saved": ("Saved", "bookmark"),
+        }.items():
+            link = (
+                root + "study/index.html"
+                if group == "study"
+                else (root + "index.html" if root else "") + "#" + group
+            )
+            active = ' aria-current="page"' if path.startswith(group + "/") else ""
+            mobile.append(f'<a href="{link}" data-group="{group}"{active}>{icon(glyph)}{label}</a>')
         html = self.template.substitute(
+            mobile="".join(mobile),
             home=root + "../index.html",
             styles=styles,
             code=self.code,
@@ -112,7 +126,7 @@ class Course:
                 path = f"{group}/{slug}.html"
                 save = bookmark(slug, item["title"])
                 if group == "lectures":
-                    cover = f'<span class="thumb"><img alt="" src="{item["thumb"]}"><i></i></span>'
+                    cover = f'<span class="thumb"><img alt="" loading="lazy" src="{item["thumb"]}"><i></i></span>'
                     actions = f'<a href="{path}#notes">{icon("notes")}Notes</a><a href="{path}#transcript">{icon("text")}Transcript</a>'
                     heading = f"Lecture {num}"
                 else:
@@ -163,10 +177,11 @@ class Course:
             <div class="eyebrow">MIT OpenCourseWare <b>/</b> {self.code}</div>
             <h1>{self.name}</h1>
             <div class="metadata"><span>{icon("person")}{self.authors}</span><span>{icon("calendar")}Spring 2010</span><span>{icon("cap")}Undergraduate</span></div>
-            <div><a class="guide-entry" href="study/index.html">{icon("notes")}Study guide →</a>{shortcuts}</div>
+            <div class="course-links"><a class="guide-entry" href="study/index.html">{icon("notes")}Study guide →</a>{shortcuts}</div>
           </div></section>
           <section class="wrap library" aria-label="Course materials">
             <div class="toolbar">
+              <h2 class="mobile-heading" aria-live="polite"></h2>
               <nav aria-label="Materials">{"".join(tabs)}</nav>
               <label class="search-box">{icon("search")}<input type="search" aria-label="Search materials" placeholder="Search lectures…" id="filter"><kbd>/</kbd></label>
             </div>

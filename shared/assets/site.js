@@ -20,14 +20,19 @@ function write(key, value) {
 
 function setTheme(dark) {
   document.documentElement.classList.toggle("dark", dark);
+  $('meta[name="theme-color"]').content = dark ? "#191c1b" : "#ffffff";
   $("#theme").setAttribute("aria-pressed", dark);
   document.dispatchEvent(new Event("themechange"));
 }
-setTheme(read("theme") === "dark");
+const preference = matchMedia("(prefers-color-scheme: dark)");
+setTheme(read("theme") ? read("theme") === "dark" : preference.matches);
+preference.addEventListener("change", () => {
+  if (!read("theme")) setTheme(preference.matches);
+});
 $("#theme").onclick = () => {
   const dark = !document.documentElement.classList.contains("dark");
-  setTheme(dark);
   write("theme", dark ? "dark" : "light");
+  setTheme(dark);
 };
 
 const dialog = $('dialog[aria-labelledby="about"]');
@@ -85,6 +90,8 @@ function filterRows() {
     row.hidden = !included || !words.every((word) => content.includes(word));
     if (!row.hidden) count++;
   }
+  const heading = $(".mobile-heading");
+  heading.textContent = groups[group] + " · " + count;
   $("#empty").hidden = count > 0;
   $("#empty").textContent =
     group === "saved" && !saved.size
@@ -95,7 +102,7 @@ function filterRows() {
 function selectGroup() {
   const hash = location.hash.slice(1);
   group = Object.hasOwn(groups, hash) ? hash : "lectures";
-  for (const link of $$(".toolbar a, #saved")) {
+  for (const link of $$(".toolbar a, .mobile-tabs a, #saved")) {
     if (link.hash === "#" + group) link.setAttribute("aria-current", "page");
     else link.removeAttribute("aria-current");
   }
@@ -109,6 +116,11 @@ if (search) {
   selectGroup();
   search.oninput = filterRows;
   window.addEventListener("hashchange", selectGroup);
+  for (const link of $$(".mobile-tabs a[href^='#']")) {
+    link.onclick = () => {
+      if ($(".library").getBoundingClientRect().top < 0) $(".library").scrollIntoView();
+    };
+  }
   document.addEventListener("keydown", (event) => {
     if (
       event.key === "/" &&

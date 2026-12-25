@@ -30,7 +30,7 @@ def layout(num, count, links, sections, solutions, introduction, templates, defs
               <div class="answer-body">
                 <details class="reference"><summary>Problem statement</summary></details>
                 <div class="answer-tools" role="group" aria-label="Insert Typst">
-                  <button><i aria-hidden="true">x²</i>Inline math</button>
+                  <button aria-label="Inline math"><i aria-hidden="true">x²</i><span>Inline<span> math</span></span></button>
                   <button><i aria-hidden="true">=</i>Equation</button>
                   <button><i aria-hidden="true">½</i>Fraction</button>
                   <button><i aria-hidden="true">[ ]</i>Matrix</button>
