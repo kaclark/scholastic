@@ -5,7 +5,7 @@ services:
       ports:
         - 9996:8000
       volumes:
-      - ./src/:/var/www/src
-
-volumes:
-  src:
+      - ./linalg/src:/var/www/linalg/src
+      - ./diffeq/src:/var/www/diffeq/src
+      - ./shared:/var/www/shared
+      - ./build.py:/var/www/build.py

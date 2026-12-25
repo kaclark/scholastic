@@ -2310,3 +2310,5 @@ body:has(dialog[open]) {
   font-size: 1.24rem;
   margin: 20px 0;
 }
+@media(max-width:700px){header nav{gap:10px}#info,#saved{font-size:0;gap:0;padding:6px}}
+@media(max-width:400px){header nav{gap:4px}header nav a:first-child{font-size:.83rem}.brand{font-size:1.35rem;gap:4px}}

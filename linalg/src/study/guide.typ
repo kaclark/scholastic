@@ -1,6 +1,6 @@
 #import "../problemsets/colors.typ": color-terms
 #let study = json("/dist/problemsets/study.json")
-#let site = "https://kaclark.github.io/scholastic"
+#let site = "https://kaclark.github.io/scholastic/linalg"
 #let teal = rgb("#006b62")
 #let rust = rgb("#ac3e16")
 #let ink = rgb("#182a36")

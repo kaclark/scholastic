@@ -26,6 +26,7 @@ function bookPage(n) {
 function reading() {
   const link = body.querySelector(".book-link");
   const choose = body.querySelector(".choose-book");
+  if (!choose) return;
   choose.hidden = Boolean(modal.dataset.book);
   choose.onclick = () => picker.click();
   if (book) {
@@ -100,7 +101,7 @@ function select(id) {
     links(parents, prerequisites);
   }
   const button = body.querySelector(".play-clip");
-  button.onclick = () => play(button);
+  if (button) button.onclick = () => play(button);
   reading();
   modal.querySelector(".study-scroll").scrollTop = 0;
 }

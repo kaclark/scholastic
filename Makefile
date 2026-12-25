@@ -1,17 +1,24 @@
-.PHONY: materials build serve dcompose dcompile dclean quickstart
+.PHONY: build materials serve book dcompose dcompile dclean quickstart upload
 
 build: materials
 	bash compile-html.sh
 
 materials:
-	@if [ ! -f src/archive/data.json ] && [ ! -f src/archive/18.06-spring-2010.zip ]; then \
-		mkdir -p src/archive && cd src/archive && \
-		curl -fL --retry 3 https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/18.06-spring-2010.zip -o course.zip.part && \
-		mv course.zip.part 18.06-spring-2010.zip; \
-	fi
+	@set -eu; for spec in linalg:18-06-linear-algebra:18.06 diffeq:18-03-differential-equations:18.03; do \
+		dir="$${spec%%:*}/src/archive"; slug="$${spec#*:}"; slug="$${slug%:*}-spring-2010"; \
+		zip="$${spec##*:}-spring-2010.zip"; \
+		if [ ! -f "$$dir/data.json" ] && [ ! -f "$$dir/$$zip" ]; then \
+			mkdir -p "$$dir"; \
+			curl -fL --retry 3 "https://ocw.mit.edu/courses/$$slug/$$zip" -o "$$dir/$$zip.part"; \
+			mv "$$dir/$$zip.part" "$$dir/$$zip"; \
+		fi; \
+	done
 
 serve: build
 	python3 -m http.server 8000 --directory dist
+
+book: materials
+	python3 build.py --book
 
 dcompose: materials
 	docker compose up --build
@@ -26,10 +33,6 @@ quickstart: materials
 	docker compose up --build -d
 
 upload:
-	git add -- src ':!src/archive' ':!src/textbook'
+	git add -- linalg diffeq shared build.py Makefile README.md compile-html.sh .github/workflows/jekyll-gh-pages.yml Dockerfile compose.yml .gitignore .dockerignore
 	git commit -m "$(msg)"
 	git push
-
-.PHONY: book
-book: materials
-	python3 src/build.py --book

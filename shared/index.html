@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en" data-course="$code">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>$title · Scholastic</title>
+  <meta name="description" content="Study MIT $code $course. Browse lecture videos, notes, transcripts, assignments, exams and solutions from MIT OpenCourseWare.">
+  <link rel="icon" href="${root}assets/book.svg">
+  <link rel="stylesheet" href="${root}assets/site.css">
+  $styles
+  <script src="${root}assets/site.js" defer></script>
+</head>
+<body>
+  $symbols
+  <header><div class="wrap">
+    <a class="brand" href="${home}" aria-label="Scholastic courses"><img src="${root}assets/book.svg" alt="" width="35" height="34">Scholastic</a>
+    <nav aria-label="Course">
+      <a href="${home}">Courses</a>
+      <button id="info">$info Course info</button>
+      <a id="saved" href="${root}index.html#saved">$bookmark Saved</a>
+      <span class="separator"></span>
+      <button id="theme" aria-label="Toggle dark mode">$moon$sun</button>
+    </nav>
+  </div></header>
+  <main>$body</main>
+  <footer class="wrap">Adapted from ${authors}’s <a href="$url">$code $course</a>, Spring 2010. MIT OpenCourseWare · <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a></footer>
+  <dialog aria-labelledby="about">
+    <form method="dialog"><button aria-label="Close">$close</button></form>
+    <div class="eyebrow">MIT $code</div>
+    <h2 id="about">Course information</h2>
+    <p>$description</p>
+    $details
+    <br>
+    <p><a href="$url">Original course on MIT OpenCourseWare</a></p>
+  </dialog>
+  <div id="notice" role="status"></div>
+</body>
+</html>

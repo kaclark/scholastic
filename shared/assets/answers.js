@@ -185,9 +185,10 @@ function selectExercise(article) {
   if (storageKey === key) return;
   if (dialog.open) dialog.close();
   key = storageKey;
-  const section = article.closest("section").querySelector("h2 span").textContent;
+  const group = article.closest("section");
+  const section = group.dataset.session || "Section " + group.querySelector("h2 span").textContent;
   const problem = article.querySelector("h3 a").textContent;
-  panel.querySelector("#answer-context").textContent = `Section ${section} · ${problem}`;
+  panel.querySelector("#answer-context").textContent = `${section} · ${problem}`;
   reference.querySelector(".prompt")?.remove();
   reference.append(article.querySelector(".prompt").cloneNode(true));
   editor.value = unsaved.get(key) ?? read(key) ?? "";

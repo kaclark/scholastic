@@ -1,10 +1,10 @@
 const $ = (selector) => document.querySelector(selector);
 const $$ = (selector) => [...document.querySelectorAll(selector)];
-const store = "scholastic:18.06:";
+const store = `scholastic:${document.documentElement.dataset.course}:`;
 
 function read(key) {
   try {
-    return localStorage.getItem(store + key);
+    return localStorage.getItem((key === "theme" ? "scholastic:18.06:" : store) + key);
   } catch {
     return null;
   }
@@ -12,7 +12,7 @@ function read(key) {
 
 function write(key, value) {
   try {
-    localStorage.setItem(store + key, value);
+    localStorage.setItem((key === "theme" ? "scholastic:18.06:" : store) + key, value);
   } catch {
     $("#notice").textContent = "Storage unavailable. Changes will last only on this page.";
   }
@@ -31,8 +31,8 @@ $("#theme").onclick = () => {
 };
 
 const dialog = $('dialog[aria-labelledby="about"]');
-$("#info").onclick = () => dialog.showModal();
-dialog.onclick = (event) => {
+if (dialog) $("#info").onclick = () => dialog.showModal();
+if (dialog) dialog.onclick = (event) => {
   const rect = dialog.getBoundingClientRect();
   if (
     event.clientX < rect.left ||

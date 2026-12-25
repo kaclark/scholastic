@@ -1,12 +1,12 @@
 """Resolve exercise → concept → caption and reading links at build time."""
 
 import json
-import re
 import subprocess
 from html import escape
 from pathlib import Path
 
 from .html_export import articles
+from captions import timestamp
 
 HERE = Path(__file__).parent
 
@@ -15,23 +15,6 @@ def rows(name):
     for line in (HERE / name).read_text().splitlines():
         if line and not line.startswith("#"):
             yield [part.strip() for part in line.split("|")]
-
-
-def seconds(stamp):
-    h, m, s = stamp.split(":")
-    return 3600 * int(h) + 60 * int(m) + float(s)
-
-
-def timestamp(value):
-    return f"{value // 60}:{value % 60:02}"
-
-
-def transcript(path):
-    for block in path.read_text().split("\n\n"):
-        match = re.search(r"([\d:.]+) --> ([\d:.]+).*?\n([\s\S]+)", block)
-        if match:
-            start, end, text = match.groups()
-            yield seconds(start), seconds(end), " ".join(text.split())
 
 
 class Study:

@@ -34,9 +34,10 @@ function revealSection() {
 new ResizeObserver(revealSection).observe(strip);
 
 for (const [index, exercise] of exercises.entries()) {
-  const section = exercise.parentElement.querySelector("h2 span").textContent;
+  const group = exercise.parentElement;
+  const section = group.dataset.session || "§ " + group.querySelector("h2 span").textContent;
   const label = exercise.querySelector("h3 a").textContent;
-  jump.add(new Option(`${index + 1}.  § ${section} · ${label}`, exercise.id));
+  jump.add(new Option(`${index + 1}.  ${section} · ${label}`, exercise.id));
 }
 pager.hidden = false;
 

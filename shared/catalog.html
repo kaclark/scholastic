@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en" data-course="18.06">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Courses · Scholastic</title>
+  <link rel="icon" href="linalg/assets/book.svg">
+  <link rel="stylesheet" href="linalg/assets/site.css">
+  <link rel="stylesheet" href="catalog.css">
+  <script>
+    if (/^#(lectures|problemsets|exams|saved)$/.test(location.hash))
+      location.replace("linalg/index.html"+location.search+location.hash)
+  </script>
+  <script defer src="linalg/assets/site.js"></script>
+</head>
+<body>
+  <header><div class="wrap">
+    <a class="brand" href="index.html"><img src="linalg/assets/book.svg" alt="" width="35" height="34">Scholastic</a>
+    <button id="theme" aria-label="Toggle dark mode">
+      <svg class="icon moon" viewBox="0 0 24 24"><path d="M21 14a9 9 0 1 1-11-11 8 8 0 0 0 11 11Z"/></svg>
+      <svg class="icon sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1 1m12 12 1 1M5 19l1-1M18 6l1-1"/></svg>
+    </button>
+  </div></header>
+  <main class="wrap">
+    <div class="eyebrow">MIT OpenCourseWare &nbsp; / &nbsp; Spring 2010</div>
+    <h1>Mathematics</h1>
+    <div class="courses">
+      <a href="linalg/index.html">
+        <div class="art"><img src="linalg/assets/planes.svg" alt=""></div>
+        <div class="copy"><div class="eyebrow">MIT 18.06</div><h2>Linear Algebra</h2>
+          <p>Gilbert Strang</p>
+          <div class="stats">35 lectures · 10 problem sets · 4 exams <span>→</span></div>
+        </div>
+      </a>
+      <a href="diffeq/index.html">
+        <div class="art"><img src="diffeq/assets/wave.svg" alt=""></div>
+        <div class="copy"><div class="eyebrow">MIT 18.03</div><h2>Differential Equations</h2>
+          <p>Haynes Miller and Arthur Mattuck</p>
+          <div class="stats">32 lectures · 9 problem sets · 4 exams <span>→</span></div>
+        </div>
+      </a>
+    </div>
+  </main>
+  <footer class="wrap">Course materials from <a href="https://ocw.mit.edu/">MIT OpenCourseWare</a> · <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a></footer>
+  <div id="notice" role="status"></div>
+</body>
+</html>

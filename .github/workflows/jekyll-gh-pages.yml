@@ -19,12 +19,16 @@ jobs:
       - uses: actions/checkout@v7
       - name: Install Typst
         run: |
-          python3 src/problemsets/install-typst.py "$RUNNER_TEMP"
+          python3 linalg/src/problemsets/install-typst.py "$RUNNER_TEMP"
           echo "$RUNNER_TEMP" >> "$GITHUB_PATH"
       - name: Check Typst calculations
-        run: python3 tests/labs.py
-      - name: Build course from MIT OpenCourseWare
+        run: python3 linalg/tests/labs.py
+      - name: Build courses from MIT OpenCourseWare
         run: make build
+      - name: Check course links and exercises
+        run: |
+          python3 linalg/tests/guide.py dist/linalg
+          python3 diffeq/tests/check.py
       - uses: actions/upload-pages-artifact@v5
         with:
           path: dist

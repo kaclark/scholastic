@@ -1,8 +1,8 @@
-dist/*
+dist/
+local/
+previous-dist/
 *.wasm
-
+!/linalg/src/labs/det.wasm
 __pycache__/
-/src/textbook/*.pdf
-!/src/labs/det.wasm
-
-/local/
+/*/src/archive/
+/*/src/textbook/*.pdf

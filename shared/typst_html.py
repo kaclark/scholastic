@@ -2,17 +2,14 @@
 
 import re
 import subprocess
-from pathlib import Path
-
-ROOT = Path(__file__).resolve().parents[2]
 
 
-def articles(path, **inputs):
+def articles(path, root, **inputs):
     command = [
         "typst",
         "compile",
         "--root",
-        str(ROOT),
+        str(root),
         "--ignore-system-fonts",
         "--features",
         "html",

@@ -1,3 +1,4 @@
+const bookLabels = JSON.parse(document.querySelector(".reader")?.dataset.labels || "null");
 const jump = document.querySelector(".reader-nav select");
 if (jump) jump.onchange = () => location.assign("page-" + jump.value + ".html");
 
@@ -27,7 +28,9 @@ if (search) {
         const link = document.createElement("a");
         link.href = "page-" + (i + 1) + ".html";
         const number = document.createElement("span");
-        number.textContent = i >= 11 ? i - 10 : "Intro";
+        number.textContent = bookLabels
+          ? bookLabels[i]
+          : i >= 11 ? i - 10 : "Intro";
         link.append(line.slice(Math.max(0, at - 36), at + 75), number);
         item.append(link);
         results.append(item);
