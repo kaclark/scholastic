@@ -82,6 +82,8 @@ class Course:
             if (self.out / "assets/course.css").exists()
             else ""
         )
+        if path.startswith("textbook/"):
+            styles += f'<link rel="stylesheet" href="{root}assets/reader.css">'
         mobile = []
         for group, (label, glyph) in {
             **self.groups,

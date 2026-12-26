@@ -17,7 +17,7 @@ Serve the site over HTTP to load the WebAssembly editor and local WebVTT caption
 
 ## Mobile and offline study
 
-Open the [course catalog](https://kaclark.github.io/scholastic/) and tap **Install app**. On an iPhone or iPad, use **Share** and **Add to Home Screen** in Safari. The bottom navigation switches between lectures, problem sets, exams, the study guide and saved materials. In the reader, **Enlarge page** opens a wider view and **Fit to width** restores the entire page.
+Open the [course catalog](https://kaclark.github.io/scholastic/) and tap **Install app**. On an iPhone or iPad, use **Share** and **Add to Home Screen** in Safari. The bottom navigation switches between lectures, problem sets, exams, the study guide and saved materials.
 
 Under **Offline study**, download either course and leave the catalog open until it shows **Available offline**. This includes the HTML exercises and worksheets, Typst compiler, study guide and lecture transcripts. Videos, PDFs and new textbook pages require a connection. The app also caches up to 80 recently fetched resources, including individual textbook pages and their illustrations. Browser storage limits and clearing site data can affect offline access. Removing a course download preserves your bookmarks and answer drafts.
 
@@ -30,13 +30,19 @@ uv run --with playwright python shared/mobile_test.py http://127.0.0.1:8000
 
 ## Published readers
 
+Both [Linear Algebra](https://kaclark.github.io/scholastic/linalg/textbook/index.html) (586 pages) and [Differential Equations](https://kaclark.github.io/scholastic/diffeq/textbook/index.html) open in **Typst** by default. The text reflows to fit your screen. Use **A−** and **A+** to adjust it. Tap a displayed equation or a figure to zoom. Some wide tables and equations scroll horizontally. The page number between **Previous** and **Next** opens a jump menu for printed pages and other parts of the book. **Answer** and **Problem** connect exercises to the selected answers in the back of each book.
+
+Switch to **Original** on the contents page or any reading page to see the source layout. **Enlarge page** opens a wider view and **Fit to width** restores the whole page. Search uses the selected edition. The browser remembers your view and text size separately for each course. You can share a specific view with `?view=original` or `?view=typst`. Automatic transcription can introduce errors in text and equations. Use **Check the original** to verify notation. The reprints preserve the source illustrations and blank pages.
+
 GitHub Actions checks out a pinned commit from the `reader-assets` branch into `reader-assets/` and runs `make publish-build`. To reproduce the site locally, run `git clone --single-branch -b reader-assets https://github.com/kaclark/scholastic.git reader-assets` once, then `make publish-build`. Serve `dist/` over HTTP. The smaller `make build` and `make serve` targets work without that checkout and omit the readers.
 
-Each reader has HTML navigation, a search index and individually compressed SVG pages. The browser fetches just the graphic for the current page and expands it with DecompressionStream. The books retain their original copyrights. To refresh the exported material, build both local editions, run `python3 shared/pack.py reader-assets`, then update the assets branch and its pinned revision in the Pages workflow.
+To correct a transcription, edit `reader-assets/reprint/<course>/page-N.typ` using the one-based PDF page number. The shared template in `shared/reprint/book.typ` provides headings, exercises, tables and figures. The compiler exports HTML with colored SVG math and shares a single set of glyph outlines across each book. Rebuild and run `python3 shared/reprint/check.py dist` to check every page, illustration, math reference and answer link. Commit source changes on the assets branch and update its pinned revision in the Pages workflow.
+
+The original page images are individually compressed SVG files. The browser fetches the current original on demand and expands it with DecompressionStream. To refresh these facsimiles, build both local editions, run `python3 shared/pack.py reader-assets`, then update the assets branch and workflow revision. Packing the originals leaves the editable transcriptions in place. Both books retain their original copyrights.
 
 ## Local editions
 
-Install Poppler’s `pdftotext` and run `make book` with either or both source books present. Preview with `python3 -m http.server 8034 --bind 127.0.0.1 --directory local`. Open http://127.0.0.1:8034/. Typst exports a separate HTML page for each original page, preserving equations and illustrations as SVG. The accompanying searchable text can contain extraction errors. These readers are page facsimiles, with native Typst math for the study material and adapted exercises.
+Install Poppler’s `pdftotext` and run `make book` with either or both source books present. Preview with `python3 -m http.server 8034 --bind 127.0.0.1 --directory local`. Open http://127.0.0.1:8034/. Typst exports a separate HTML page for each original page, preserving equations and illustrations as SVG. The accompanying searchable text can contain extraction errors. If the `reader-assets` checkout is present the local build also compiles the reflowable Typst edition.
 
 ## Differential Equations
 

@@ -8,19 +8,24 @@ from html import escape
 from .html_export import ROOT
 from .scans import export
 from pack import load_reader
+from reprint import edition, navigation
 
 LOCAL = ROOT / "local"
 
 
 def page_title(n):
+    if n == 586:
+        return "Back cover"
     return f"Page {n - 11}" if n > 11 else f"Front matter {n}"
 
 
-def reader(page, study, dest, cache, total):
+def reader(page, study, dest, cache, total, published):
+    articles = edition("linalg", dest, total, required=published)
     contents = [(1, "Cover"), (4, "Contents"), (6, "Preface")]
     contents += [(item["page"] + 11, item["title"]) for item in study.contents]
+    contents.append((586, "Back cover"))
     items = "".join(
-        f'<li><a href="page-{n}.html">{escape(title)}<span>{n - 11 if n > 11 else ""}</span></a></li>'
+        f'<li><a href="page-{n}.html">{escape(title)}<span>{n - 11 if 11 < n < 586 else ""}</span></a></li>'
         for n, title in contents
     )
     page(
@@ -31,6 +36,7 @@ def reader(page, study, dest, cache, total):
         <div class="crumb"><a href="../index.html">Linear Algebra</a> / <a href="../study/index.html">Study guide</a></div>
         <div class="eyebrow">Gilbert Strang · Fourth edition</div>
         <h1>Introduction to Linear Algebra</h1>
+        {'<div class="reader-tools book-view"></div>' if articles[0] else ''}
         <input type="search" id="search-book" aria-label="Search textbook" placeholder="Search the textbook…">
         <p role="status"></p><ol class="book-list" id="book-results" hidden></ol>
         <ol class="book-list" id="book-contents">{items}</ol>
@@ -38,7 +44,7 @@ def reader(page, study, dest, cache, total):
       </div><script type="module" src="../assets/reader.js"></script>""",
         destination=dest,
     )
-    options = "".join(f'<option value="{n}">{page_title(n)}</option>' for n in range(1, total + 1))
+    parts = [("Front matter", 11), ("Printed pages", 585), ("Back cover", total)]
     for n in range(1, total + 1):
         printed = n - 11
         section = next(title for start, title in reversed(contents) if start <= n)
@@ -52,21 +58,16 @@ def reader(page, study, dest, cache, total):
             for key, q in study.questions.items()
             if printed > 0 and q["page"] == printed
         ]
-        previous = f'<a href="page-{n - 1}.html" rel="prev">← Previous</a>' if n > 1 else "<span></span>"
-        following = (
-            f'<a href="page-{n + 1}.html" rel="next">Next →</a>' if n < total else "<span></span>"
-        )
-        choices = options.replace(f'value="{n}"', f'value="{n}" selected')
         body = f"""<div class="wrap reader">
           <div class="crumb"><a href="index.html">Textbook</a> / <a href="../study/index.html">Study guide</a></div>
           <h1>{escape(section)}</h1>
-          <nav class="reader-nav" aria-label="Textbook pages">{previous}
-            <select aria-label="Go to page">{choices}</select>{following}
-          </nav>
+          {navigation(n, page_title(n), parts)}
           <div class="reader-links">{"".join(links)}</div>
+          {articles[n - 1]}
           {(cache / f"page-{n}").read_text()}
         </div><script type="module" src="../assets/reader.js"></script>"""
         page(f"textbook/page-{n}.html", f"{section} · {page_title(n)}", body, destination=dest)
+    return bool(articles[0])
 
 
 def build(page, study, published=False):
@@ -96,11 +97,12 @@ def build(page, study, published=False):
             check=True,
         )
         cache, total = export()
-    reader(page, study, dest, cache, total)
+    reprint = reader(page, study, dest, cache, total, published)
+    reader_data = 'data-book="../textbook/"' + (" data-reprint" if reprint else "")
     for path in book.parent.glob("problemset-*.html"):
         path.write_text(
             path.read_text()
-            .replace('<dialog class="study-more"', '<dialog class="study-more" data-book="../textbook/"')
+            .replace('<dialog class="study-more"', f'<dialog class="study-more" {reader_data}')
             .replace(
                 '<div class="downloads">',
                 '<div class="downloads"><a href="../textbook/index.html">Textbook</a>',

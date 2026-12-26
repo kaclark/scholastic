@@ -66,6 +66,6 @@ self.addEventListener("fetch", event => {
   // Filters and fragments change the client view of a single static document.
   let path = req.url.slice(scope.length).split(/[?#]/)[0];
   if (!path || path.endsWith("/")) path += "index.html";
-  if (assets.has(path) || /^(linalg|diffeq)\/(?:.*\.(html|vtt|svg\.gz)|textbook\/pages\.json|problemsets\/runtime\/[^/]+)$/.test(path))
+  if (assets.has(path) || /^(linalg|diffeq)\/(?:.*\.(html|vtt|svg\.gz)|textbook\/(?:(?:pages|reprint)\.json|illustrations\/[\w.-]+)|problemsets\/runtime\/[^/]+)$/.test(path))
     event.respondWith(respond(event, path));
 });

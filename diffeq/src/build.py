@@ -105,8 +105,10 @@ course.shortcuts = [("study/readings.html", "Readings"), ("study/recitations.htm
 if with_book:
     course.shortcuts.insert(0, ("textbook/index.html", "Textbook"))
     from pack import load_reader
+    from reprint import SOURCE
 
     cache, pages = load_reader("diffeq", out) if published else reader.export()
+    has_reprint = (SOURCE / "diffeq").is_dir()
     toc = reader.contents(pages)
     starts = {name.split(" · ")[0]: page for page, name in toc.items() if " · " in name}
     course.readings.insert(0, ("textbook/index.html", "Textbook reader"))
@@ -327,7 +329,8 @@ def bind_readings(key, s):
         if with_book:
             n = printed + 13
             assert starts[sec] <= n < min(p for p in toc if p > starts[sec])
-            refs += f'<a href="../textbook/page-{n}.html">{label} →</a>'
+            fragment = f"#p{sec}-{nums[0]}" if has_reprint else ""
+            refs += f'<a href="../textbook/page-{n}.html{fragment}">{label} →</a>'
             backlinks[n] += [practice(key), session_link(key)]
         else:
             refs += f"<span>{label}</span>"
@@ -425,8 +428,9 @@ for num, assignment in assignments.items():
             }.get((k, sec), k)
             queue.append(method)
             related_topics = " ".join(dict.fromkeys([method, k]))
+            fragment = f"#p{sec}-{number}" if with_book and has_reprint else ""
             reading = (
-                f'<a href="../textbook/page-{printed + 13}.html">Textbook p. {printed} →</a>'
+                f'<a href="../textbook/page-{printed + 13}.html{fragment}">Textbook p. {printed} →</a>'
                 if with_book
                 else ""
             )
@@ -507,4 +511,4 @@ assert len(videos) == 32 and len(questions) == 33 and len(sessions) == 37 and le
 assert len(assignments) == 9 and len(course.items["exams"]) == 4
 course.publish()
 if with_book:
-    reader.build(course, cache, pages, toc, backlinks)
+    reader.build(course, cache, pages, toc, backlinks, published)

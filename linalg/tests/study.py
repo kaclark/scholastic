@@ -77,6 +77,10 @@ with sync_playwright() as playwright:
             help_button.click()
             q = data["questions"][key]
             assert modal.locator(".hint p").inner_text() == q["hint"]
+            if q["page"] and modal.get_attribute("data-reprint") is not None:
+                assert modal.locator(".source-page").get_attribute("href").endswith(
+                    f"page-{q['page'] + 11}.html#p{key}"
+                )
             for link in modal.locator(".topic-list button").all():
                 link.click()
                 topic = data["topics"][link.get_attribute("data-topic")]

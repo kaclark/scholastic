@@ -56,14 +56,73 @@ def check(engine, width, height, theme):
     observe("lectures")
     reader = page.locator(".course-links a[href='textbook/index.html']").count()
     if reader:
+        for course, first, label, number, question in (
+            ("linalg", 13, "vectors", 21, "1.2-23"),
+            ("diffeq", 67, "euler", 54, "1.5-1"),
+        ):
+            book = BASE + course + "/textbook/"
+            page.goto(book + "index.html")
+            if not page.locator(".book-view").count():
+                continue
+            page.locator("#search-book").fill(label)
+            expect(page.locator("#book-results mark").first).to_be_visible()
+            observe(course + "-search")
+            page.goto(book + f"page-{first}.html")
+            expect(page.locator(".reprint")).to_be_visible()
+            expect(page.locator(".scan")).to_be_hidden()
+            page.wait_for_function("""() => {
+                const ink = [...document.querySelectorAll('.reprint use')];
+                return ink.length && ink.every(x => x.getBBox().width > 0);
+            }""")
+            observe(course + "-reprint")
+            page.get_by_role("button", name="Increase text size").tap()
+            size = page.locator(".reprint").evaluate("el => getComputedStyle(el).fontSize")
+            page.locator(".display.magnifiable").first.tap()
+            detail = page.locator(".magnifier")
+            expect(detail).to_be_visible()
+            page.get_by_role("button", name="Zoom in").tap()
+            observe(course + "-zoom")
+            detail.locator(".close").tap()
+            page.locator(".reader-nav button").tap()
+            page.locator("#book-jump input").fill(str(number))
+            observe(course + "-jump")
+            page.locator('#book-jump button[type="submit"]').tap()
+            problem = page.locator(f'[id="p{question}"]')
+            expect(problem).to_be_visible()
+            assert page.locator(".reprint").evaluate("el => getComputedStyle(el).fontSize") == size
+            problem.locator("a.question-number").tap()
+            solution = page.locator(f'[id="answer-{question}"]')
+            expect(solution).to_be_in_viewport()
+            assert solution.locator(".question-number span").evaluate(
+                "el => el.clientHeight < 20 && el.scrollWidth <= el.clientWidth"
+            )
+            observe(course + "-solution")
+            solution.locator("a.question-number").tap()
+            expect(problem).to_be_in_viewport()
+            page.get_by_role("button", name="Check the original").tap()
+            page.wait_for_function("document.querySelector('.scan img').naturalWidth > 0")
+            expect(page.locator(".reprint")).to_be_hidden()
+            expect(page.get_by_role("button", name="Original page")).to_be_in_viewport()
+            page.get_by_role("button", name="Typst reprint").tap()
+            expect(problem).to_be_in_viewport()
+            page.get_by_role("button", name="Original page").tap()
+            page.locator('.reader-nav [rel="next"]').tap()
+            expect(page.locator(".scan")).to_be_visible()
+            expect(page.locator(".reprint")).to_be_hidden()
+            page.get_by_role("button", name="Typst reprint").tap()
+            expect(page.locator(".reprint")).to_be_visible()
+            page.get_by_role("button", name="Decrease text size").tap()
+
         page.goto(BASE + "diffeq/textbook/page-67.html")
+        if page.locator(".reprint").count():
+            page.get_by_role("button", name="Original page").tap()
         page.wait_for_function("document.querySelector('.scan img').naturalWidth > 0")
         observe("reader")
         scan = page.locator(".scan")
         assert scan.evaluate("el => el.scrollWidth <= el.clientWidth")
-        page.locator(".reader-tools button").tap()
+        page.get_by_role("button", name="Enlarge page").tap()
         assert scan.evaluate("el => el.scrollWidth > el.clientWidth")
-        page.locator(".reader-tools button").tap()
+        page.get_by_role("button", name="Fit to width").tap()
 
     # Exercise a cold navigation with no network, including the worker's WASM and fonts.
     context.set_offline(True)
@@ -126,6 +185,10 @@ def check(engine, width, height, theme):
     if reader:
         page.goto(BASE + "diffeq/textbook/page-67.html")
         page.wait_for_function("document.querySelector('.scan img').naturalWidth > 0")
+        if page.locator(".reprint").count():
+            page.get_by_role("button", name="Typst reprint").tap()
+            page.wait_for_function("document.querySelector('.reprint use').getBBox().width > 0")
+            observe("offline-reprint")
     page.goto(BASE + "linalg/textbook/page-584.html")
     expect(page.locator(".unavailable")).to_be_visible()
     page.locator(".unavailable a").tap()

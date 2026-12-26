@@ -58,7 +58,10 @@ with sync_playwright() as pw:
     page.locator(".preview img").wait_for(timeout=40000)
     if private:
         page.locator('.worksheet article:visible a[href*="page-67."]').click()
-        page.locator(".scan img").wait_for()
+        if page.locator(".reprint").count():
+            page.locator('[id="p1.5-1"]:target').wait_for()
+        else:
+            page.locator(".scan img").wait_for()
         page.locator('.reader-links a[href$="#pep-0-1-5-1"]').click()
         page.locator("#pep-0-1-5-1").wait_for()
         assert page.locator("#answer-source").input_value() == "$ y' + y = 2 $"

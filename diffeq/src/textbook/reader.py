@@ -1,4 +1,4 @@
-"""Generate a private searchable edition using Typst HTML export."""
+"""Build the searchable textbook reader from the original and the Typst reprint."""
 
 import json
 import re
@@ -72,7 +72,10 @@ def contents(pages):
     return toc
 
 
-def build(course, cache, pages, toc, backlinks):
+def build(course, cache, pages, toc, backlinks, published):
+    from reprint import edition, navigation
+
+    articles = edition("diffeq", course.out, len(pages), required=published)
     index = "".join(
         f'<li><a href="page-{n}.html">{escape(title)}<span>{label(n)}</span></a></li>'
         for n, title in toc.items()
@@ -87,25 +90,25 @@ def build(course, cache, pages, toc, backlinks):
         <div class="wrap reader" data-labels="{labels}">{crumb}</div>
         <div class="eyebrow">Edwards &amp; Penney · Sixth edition</div>
         <h1>Elementary Differential Equations with Boundary Value Problems</h1>
+        {'<div class="reader-tools book-view"></div>' if articles[0] else ''}
         <input type="search" id="search-book" aria-label="Search textbook" placeholder="Search the textbook…">
         <p role="status"></p><ol class="book-list" id="book-results" hidden></ol>
         <ol class="book-list" id="book-contents">{index}</ol></div>{script}""",
     )
-    options = "".join(f'<option value="{n}">{label(n)}</option>' for n in range(1, len(pages) + 1))
+    parts = [("Front matter", 13), ("Printed pages", 773), ("Index", 780), ("Tables", len(pages))]
     for n in range(1, len(pages) + 1):
         section = max(k for k in toc if k <= n)
         title = escape(toc[section])
         links = "".join(dict.fromkeys(backlinks.get(n, []) + backlinks.get(section, [])))
-        prev = f'<a rel="prev" href="page-{n - 1}.html">← Previous</a>' if n > 1 else "<span></span>"
-        nxt = f'<a rel="next" href="page-{n + 1}.html">Next →</a>' if n < len(pages) else "<span></span>"
-        choices = options.replace(f'value="{n}"', f'value="{n}" selected')
         course.page(
             f"textbook/page-{n}.html",
             label(n),
             f"""
-            <div class="wrap reader">{crumb} / <a href="index.html">Textbook</a></div>
+            <div class="wrap reader">
+            <div class="crumb"><a href="index.html">Textbook</a> / <a href="../study/index.html">Study guide</a></div>
             <h1>{title}</h1>
-            <nav class="reader-nav">{prev}<select aria-label="Go to page">{choices}</select>{nxt}</nav>
+            {navigation(n, label(n), parts)}
             <div class="reader-links">{links}</div>
+            {articles[n - 1]}
             {(cache / f"page-{n}").read_text()}</div>{script}""",
         )

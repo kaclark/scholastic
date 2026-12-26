@@ -17,10 +17,10 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
-      - name: Check out the compressed Typst editions
+      - name: Check out the original pages and Typst sources
         uses: actions/checkout@v7
         with:
-          ref: 14ffb865aa624ebfa2fdabd30f8ea2bd8e2f23a8
+          ref: 6518ef2b79c2b135075804073e971b984b6f740a
           path: reader-assets
       - name: Install Typst
         run: |
@@ -34,6 +34,7 @@ jobs:
         run: |
           python3 linalg/tests/guide.py dist/linalg
           python3 diffeq/tests/check.py dist --readers
+          python3 shared/reprint/check.py dist
       - uses: actions/upload-pages-artifact@v5
         with:
           path: dist

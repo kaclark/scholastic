@@ -38,6 +38,7 @@ function reading() {
       const source = document.createElement("a");
       source.className = "source-page";
       source.href = bookPage(Number(plan.dataset.page) + 11);
+      if (modal.hasAttribute("data-reprint")) source.hash = plan.closest("article").id;
       source.textContent = "Exercise on p. " + plan.dataset.page + " ↗";
       source.target = "_blank";
       source.rel = "noopener";

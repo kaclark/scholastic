@@ -1,0 +1,537 @@
+@font-face {
+  font-family: Libertinus;
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("../problemsets/runtime/LibertinusSerif-Regular.otf") format("opentype");
+}
+@font-face {
+  font-family: Libertinus;
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url("../problemsets/runtime/LibertinusSerif-Italic.otf") format("opentype");
+}
+@font-face {
+  font-family: Libertinus;
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("../problemsets/runtime/LibertinusSerif-Bold.otf") format("opentype");
+}
+
+/* The page picker stays within reach when the reading controls scroll away. */
+.reader-nav button {
+  justify-content: center;
+  min-width: 7rem;
+  padding: .45rem .75rem;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: var(--panel);
+  font-size: 1rem;
+  -webkit-tap-highlight-color: transparent;
+}
+.reader-nav button::after {
+  content: "";
+  width: .38em;
+  height: .38em;
+  border: solid currentColor;
+  border-width: 0 2px 2px 0;
+  transform: translateY(-.13em) rotate(45deg);
+}
+#book-jump {
+  width: min(92vw, 23rem);
+  padding: 1.35rem;
+  border: 1px solid var(--line);
+}
+#book-jump form {float: none; display: grid; gap: 1rem}
+#book-jump h2 {margin: 0; font-size: 1.55rem}
+#book-jump .range {color: var(--sub)}
+#book-jump input {margin-top: .45em; width: 100%}
+#book-jump form > div {display: flex; gap: .7em}
+#book-jump button {
+  min-height: 44px;
+  flex: 1;
+  justify-content: center;
+  font-weight: 600;
+  background: var(--panel);
+  border-radius: 10px;
+}
+#book-jump button[type="submit"] {background: var(--ink); color: var(--bg)}
+#book-jump a {
+  color: var(--lab-ink);
+  margin-top: 1rem;
+  min-height: 44px;
+  font-weight: 600;
+}
+.reader:has(.reprint) h1 {
+  margin: 0 0 12px;
+  font-size: clamp(1.5rem, 3vw, 2.2rem);
+  line-height: 1.2;
+}
+.reader:has(.reprint:not([hidden]) > :is(.chapter,.section):first-child) h1 {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+.reader-tools {
+  gap: 12px;
+  align-items: center;
+  margin: 14px 0 26px;
+  scroll-margin-top: 76px;
+}
+.edition-picker, .type-size {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px;
+  border: 1px solid var(--line);
+  border-radius: 13px;
+}
+.edition-picker {
+  background: var(--panel);
+}
+.reader-tools button {
+  border-radius: 9px;
+  justify-content: center;
+  white-space: nowrap;
+  min-height: 44px;
+}
+.reader-tools button:disabled {
+  cursor: default;
+  color: var(--muted);
+  opacity: .62;
+}
+.edition-picker button {
+  color: var(--sub);
+  padding: 0 20px;
+}
+.edition-picker button[aria-pressed="true"] {
+  background: var(--ink);
+  color: var(--bg);
+}
+.type-size {
+  margin-right: auto;
+}
+.reader .book-view {
+  justify-content: flex-start;
+  flex-wrap: wrap;
+}
+.book-view p {
+  max-width: 34em;
+  color: var(--sub);
+  font-weight: 400;
+}
+.reader .book-list .passage {
+  color: inherit;
+  white-space: normal;
+  flex: 1;
+  min-width: 0;
+  font-size: .96rem;
+  overflow-wrap: anywhere;
+}
+.reader .book-list mark {
+  color: var(--label-ink);
+  background: var(--label-paper);
+  border-radius: 3px;
+}
+.type-size button {
+  min-width: 44px;
+  font-weight: 650;
+}
+.type-size button + button {font-size: 1.18em}
+.type-size button:not(:disabled):hover,
+.edition-picker button[aria-pressed="false"]:hover {background: var(--lab-paper)}
+.reader-bottom {
+  justify-content: space-between;
+  margin: 24px 0 8px;
+  border-top: 1px solid var(--line);
+  padding-top: 8px;
+}
+.reader-bottom a {
+  min-height: 44px;
+  font-weight: 600;
+}
+.reader-bottom [rel="next"] {margin-left: auto}
+.reader .scan img:not([src]) {display: none}
+.reader .scan [role="status"] {padding: 2rem; text-align: center}
+
+.reprint {
+  --reading-size: 1.285rem;
+  --serif: Libertinus, Georgia, serif;
+  font: calc(var(--reading-size) * var(--type-scale, 1))/1.7 var(--serif);
+  margin: 1.2em auto 0;
+  max-width: 36em;
+  overflow-wrap: anywhere;
+  text-wrap: pretty;
+}
+.reprint > * {margin: .94em 0}
+.reprint p {color: inherit; line-height: inherit}
+.reprint strong {
+  display: inline;
+  font: inherit;
+  font-weight: 700;
+  letter-spacing: normal;
+}
+.reprint .chapter, .reprint .section, .reprint h3 {
+  text-wrap: balance;
+  margin: 1.4em 0 .55em;
+  font: 700 1.15em/1.28 DM, Arial, sans-serif;
+  letter-spacing: -.02em;
+}
+.reprint .chapter {
+  font: 700 1.95em/1.16 var(--serif);
+  letter-spacing: -.035em;
+}
+.reprint .section {
+  color: var(--math-ink);
+  font-size: 1.4em;
+  padding-top: .7em;
+  border-top: 1px solid var(--line);
+}
+.reprint > :first-child {margin-top: 0; border-top: 0; padding-top: 0}
+.reprint .example, .reprint .theorem, .reprint .step {
+  font-size: .93em;
+  letter-spacing: normal;
+  color: var(--lab-ink);
+  display: table;
+  padding: .38em .68em;
+  border-radius: 8px;
+  background: var(--lab-paper);
+}
+.reprint .step {background: none; padding: 0}
+.reprint .theorem {
+  display: block;
+  padding: .8em .95em;
+  line-height: 1.45;
+  color: var(--label-ink);
+  background: var(--label-paper);
+}
+.reprint .question {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: baseline;
+  gap: .7em;
+  padding-top: .95em;
+  border-top: 1px solid var(--line);
+  scroll-margin-top: 72px;
+}
+.reprint .question-number {
+  min-width: 2em;
+  font: 700 .85em/1.4 DM, Arial, sans-serif;
+  padding: .24em .4em;
+  color: var(--label-ink);
+  background: var(--label-paper);
+  border-radius: 7px;
+  text-align: center;
+}
+.reprint .question[id] {grid-template-columns: max(2em, 3.5rem) minmax(0, 1fr)}
+.reprint .question[id] > div.question-number {justify-self: center}
+.reprint a.question-number {
+  display: block;
+  min-width: 44px;
+  min-height: 44px;
+  padding: .18em 2px .35em;
+  white-space: nowrap;
+}
+.reprint .question-number span {
+  display: block;
+  font-size: .75rem;
+  font-weight: 600;
+  line-height: 1.25;
+  text-decoration: underline;
+  text-underline-offset: .13em;
+}
+.reprint a.question-number:is(:hover, :focus-visible),
+.reprint .question:target .question-number {
+  background: var(--label-ink);
+  color: var(--label-paper);
+}
+.reprint .question:target {border-color: var(--label-ink)}
+.reprint .highlight {
+  padding: .72em 1em;
+  background: var(--lab-paper);
+  border-left: 3px solid var(--lab-ink);
+  border-radius: 0 9px 9px 0;
+}
+.reprint .entry {margin: .48em 0; line-height: 1.42}
+.reprint .page-ref {
+  display: inline-block;
+  min-width: 1.6em;
+  margin: .08em .03em;
+  padding: .12em .24em;
+  border-radius: .28em;
+  text-align: center;
+  font-variant-numeric: lining-nums tabular-nums;
+  color: var(--math-ink);
+  background: var(--math-paper);
+}
+.reprint .page-ref:is(:hover, :focus-visible) {
+  color: var(--lab-ink);
+  background: var(--lab-paper);
+  text-decoration: underline;
+}
+.reprint .quiet, .reprint .edition-note, .reprint .caption {
+  font: .81em/1.56 DM, Arial, sans-serif;
+  color: var(--sub);
+}
+.reprint .edition-note {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: .2em .65em;
+  margin-top: 2rem;
+  font-size: .86rem;
+}
+.edition-note button {
+  color: var(--lab-ink);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: .19em;
+  min-height: 44px;
+}
+.reprint .caption strong {color: var(--math-ink)}
+.reprint .diagram {
+  margin: 1.45em auto .78em;
+  text-align: center;
+}
+.reprint img {max-width: 100%; height: auto; vertical-align: top}
+.reprint .cover {border-radius: 4px; box-shadow: 0 3px 16px #0002}
+.reprint .ink {vertical-align: middle}
+.dark .reprint :is(.plate, .ink) {filter: invert(1) hue-rotate(180deg); mix-blend-mode: screen}
+.reprint .notation {
+  display: inline-flex;
+  align-items: baseline;
+  vertical-align: baseline;
+  white-space: nowrap;
+  max-width: 100%;
+}
+.reprint .notation svg {
+  overflow: visible;
+  fill: currentColor;
+  min-width: 0;
+  max-width: 100%;
+  height: auto !important;
+}
+.reprint .notation:has(.wide) {
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  vertical-align: middle;
+  padding-block: .6em;
+  margin-block: -.6em;
+  scrollbar-width: thin;
+}
+/* Typst lets inline matrix brackets extend above and below the SVG box. */
+.reprint .notation:has(svg:is([aria-label*="mat("], [aria-label*="vec("], [aria-label*="cases("])) {
+  vertical-align: middle;
+  padding-block: .65em;
+  margin-block: 0;
+}
+.reprint .expression .notation {
+  align-items: center;
+  vertical-align: middle;
+  line-height: 1;
+}
+.reprint .display {
+  display: flex;
+  align-items: center;
+  justify-content: safe center;
+  gap: .7em;
+  background: var(--math-paper);
+  color: var(--math-ink);
+  padding: 1em .83em;
+  border-radius: 12px;
+  margin: 1.15em 0;
+}
+.reprint .expression {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: .7em .28em;
+  justify-content: center;
+  text-align: center;
+  min-width: 0;
+}
+.reprint .expression p {max-width: 100%; margin: 0}
+.reprint .equations {min-width: 0; max-width: 100%}
+.reprint .equations .expression + .expression {margin-top: 1em}
+.reprint .display:has(.pan) {
+  position: relative;
+  padding-bottom: 2.1em;
+}
+.reprint .display:has(.pan)::after {
+  content: "Scroll or tap to enlarge";
+  position: absolute;
+  bottom: .9em;
+  left: 0;
+  width: 100%;
+  text-align: center;
+  color: var(--sub);
+  font: 500 .75rem/1.25 DM, Arial, sans-serif;
+}
+.reprint .equation-number {
+  font: 500 .74em/1.3 DM, Arial, sans-serif;
+  color: var(--sub);
+  flex: none;
+}
+.reprint .contents-link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 44px;
+  gap: 1.5em;
+  border-bottom: 1px solid var(--line);
+  margin: 0;
+  padding-block: .5em;
+  line-height: 1.34;
+}
+.reprint .contents-link:hover {color: var(--lab-ink)}
+.reprint .contents-link span:last-child {
+  flex: none;
+  color: var(--math-ink);
+  font: 600 .8em DM, Arial, sans-serif;
+}
+.reprint .mapping {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  justify-items: center;
+  padding: .85em;
+  gap: .75em;
+  background: var(--math-paper);
+  border-radius: 10px;
+}
+.reprint .mapping > div {min-width: 0; max-width: 100%; text-align: center}
+.reprint .mapping .notation, .reprint .data-table .notation {vertical-align: middle}
+.reprint .maps-to {color: var(--lab-ink)}
+.reprint .identity {align-items: center}
+.reprint .identity .expression {justify-content: flex-start}
+.reprint .data-table {
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  font-size: .92em;
+  font-variant-numeric: lining-nums tabular-nums;
+  color: var(--math-ink);
+}
+.reprint table {width: 100%; border-collapse: collapse}
+.reprint :is(th, td) {
+  text-align: center;
+  overflow-wrap: normal;
+  padding: .55em .7em;
+  line-height: 1.4;
+}
+.reprint th {background: var(--math-paper)}
+.reprint td {border-top: 1px solid var(--line)}
+.reprint tr:nth-child(even) td {background: var(--panel)}
+.reprint .data-table .notation, .reprint .data-table svg {max-width: none}
+.reprint .data-table.pan :is(th, td):first-child {
+  position: sticky;
+  left: 0;
+  box-shadow: 1px 0 var(--line);
+  z-index: 1;
+}
+.reprint .data-table.pan tr:nth-child(odd) td:first-child {background: var(--bg)}
+.reprint .comparison {container-type: inline-size}
+.reprint .column-label {display: none}
+@container (max-width: 30em) {
+  .reprint .stackable :is(table, tbody, tr, td) {display: block}
+  .reprint .stackable thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .reprint .stackable td {
+    padding: .6em .9em;
+    text-align: left;
+    overflow-wrap: anywhere;
+    border-top: 0;
+  }
+  .reprint .stackable tr + tr {border-top: 1px solid var(--line)}
+  .reprint .stackable td:first-child {padding-top: 1em}
+  .reprint .stackable td:last-child {padding-bottom: 1em}
+  .reprint .stackable td :is(.notation, svg) {max-width: 100%}
+  .reprint .stackable .column-label {
+    display: block;
+    margin-bottom: .25em;
+    color: var(--lab-ink);
+    font: 600 .94em/1.4 DM, Arial, sans-serif;
+  }
+}
+.reprint pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  line-height: 1.55;
+  tab-size: 2;
+  background: var(--panel);
+  font-size: .8em;
+  padding: .85em;
+  border-radius: 8px;
+}
+
+/* Inspect a formula or figure independently at its natural aspect ratio. */
+.reprint .magnifiable {cursor: zoom-in}
+.reprint .magnifiable:focus-visible {
+  outline: 2px solid var(--lab-ink);
+  outline-offset: 3px;
+}
+.reader .magnifier {
+  padding: 0;
+  max-width: min(96vw, 1100px);
+  max-height: 90dvh;
+  margin: auto;
+  background: var(--bg);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+}
+.reader .magnifier::backdrop {background: #080e19a6}
+.magnifier .reader-tools {
+  margin: 0;
+  padding: 7px 12px;
+  background: var(--panel);
+  border-bottom: 1px solid var(--line);
+  font: 600 1rem DM, Arial, sans-serif;
+}
+.magnifier button {min-width: 44px; padding: 0 .45em}
+.magnifier button:hover:not(:disabled) {background: var(--line)}
+.magnifier .close {margin-left: auto}
+.magnifier .detail-view {
+  overflow: auto;
+  overscroll-behavior: contain;
+  max-height: calc(90dvh - 60px);
+}
+.magnifier .detail-view > div {padding: max(16px, .7em); width: max-content}
+.magnifier .detail-view :is(img, .notation, svg) {max-width: none}
+.magnifier .detail-view :is(img, svg) {display: block}
+.magnifier .detail-view .notation {overflow: visible}
+.magnifier .detail-view .expression {flex-wrap: nowrap}
+.magnifier .detail-view .display {margin: 0; flex-wrap: nowrap}
+@media (max-width: 760px) {
+  .reader-tools {margin-block: 8px 20px; gap: 6px}
+  .reader-tools .edition-picker button {padding: 0 13px}
+  .reprint {--reading-size: 1.18rem; line-height: 1.57}
+  .reprint .chapter {font-size: 1.65em}
+  .reprint .section {font-size: 1.25em}
+  .reprint .display {flex-wrap: wrap; padding: .85em .5em; gap: .45em}
+  .reprint .expression {max-width: 100%}
+  .reprint .question {gap: .5em}
+  .reprint .equation-number {text-align: right}
+  .reprint .mapping {grid-template-columns: minmax(0, 1fr); gap: .5em}
+  .reprint .maps-to {transform: rotate(90deg); line-height: 1}
+  .reprint .mapping:has(.notation) svg {display: block}
+  .reprint .data-table {font-size: .88em}
+  .reprint :is(th, td) {padding: .55em}
+}
+@media (max-width: 460px) {
+  .reader-tools {flex-wrap: wrap}
+  .reader-tools > .reader-related {display: none}
+  .reader-tools .type-size {margin-right: 0}
+}
+@media (max-width: 355px) {
+  .reader-tools .edition-picker button {padding: 0 10px}
+}

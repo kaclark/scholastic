@@ -1238,16 +1238,16 @@ p .typst-frame {
 }
 
 /* Term colors correspond to the print and preview rules in colors.typ. */
-.dark .prompt [fill="#006b62"] {
+.dark :is(.prompt, .reprint) [fill="#006b62"] {
   fill: #65dcc9;
 }
-.dark .prompt [fill="#2353a3"] {
+.dark :is(.prompt, .reprint) [fill="#2353a3"] {
   fill: #8ebcff;
 }
-.dark .prompt [fill="#79429c"] {
+.dark :is(.prompt, .reprint) [fill="#79429c"] {
   fill: #d5a7ff;
 }
-.dark .prompt [fill="#ae431c"] {
+.dark :is(.prompt, .reprint) [fill="#ae431c"] {
   fill: #ffac88;
 }
 /* Exercise navigation */
@@ -2222,10 +2222,6 @@ body:has(dialog[open]) {
 .reader-nav :last-child {
   justify-self: end;
 }
-.reader-nav select {
-  max-width: 34vw;
-  padding: 8px;
-}
 .reader-links:not(:empty) {
   display: flex;
   gap: 8px;
@@ -2334,7 +2330,7 @@ body {
   font-size: .93rem;
   font-weight: 600;
 }
-.reader-tools > *, .reader-nav a, .reader-nav select {min-height:44px}
+.reader-tools > *, .reader-nav a, .reader-nav button {min-height:44px}
 .reader .scan {margin-top:0}
 .reader .enlarged img {width:max(160%, 680px)}
 .reader-links {scroll-margin-top:80px;margin-bottom:18px}
@@ -2404,7 +2400,7 @@ body {
   .brand {min-height:44px}
   .brand img {width:27px}
   button, a, summary {touch-action:manipulation}
-  .search-box, #transcript input, .reader-nav select, .pager select {
+  .search-box, #transcript input, .pager select {
     font-size:1rem;
     min-height:44px;
   }
@@ -2486,7 +2482,6 @@ body {
   .paper .downloads a {padding:12px 16px;background:var(--panel);border-radius:10px}
   .reader .reader-nav {padding-block:6px}
   .reader-nav a {font-size:.9rem}
-  .reader .reader-nav select {padding:8px;max-width:32vw}
   .reader h1, .guide h1 {font-size:1.9rem;text-wrap:balance}
   .reader:has(.scan) h1 {font-size:1.6rem;margin:5px 0 10px}
   .reader .scan {border-radius:8px}
