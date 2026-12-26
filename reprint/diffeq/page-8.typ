@@ -1,0 +1,14 @@
+#import "/shared/reprint/book.typ": *
+#show: reprint
+
+#chapter[Preface]
+
+#para[The evolution of the present text in successive editions is based on experience teaching the introductory differential equations course with an emphasis on conceptual ideas and the use of applications and projects to involve students in active problem-solving experiences. At various points our approach reflects the widespread use of technical computing environments like #emph[Maple], #emph[Mathematica], and MATLAB for the graphical, numerical, or symbolic solution of differential equations. Nevertheless, we continue to believe that the traditional elementary analytical methods of solution are important for students to learn and use. One reason is that effective and reliable use of computer methods often requires preliminary analysis using standard symbolic techniques; the construction of a realistic computational model often is based on the study of a simpler analytical model.]
+
+#heading[Principal Features of This Revision]
+
+#para[While the successful features of preceding editions have been retained, the exposition has been significantly enhanced in every chapter and in most individual sections of the text. Both new graphics and new text have been inserted where needed for improved student understanding of key concepts. However, the solid class-tested chapter and section structure of the book is unchanged, so class notes and syllabi will not require revision for use of this new edition. The following examples of this revision illustrate the way the local structure of the text has been augmented and polished for this edition.]
+
+#para[#strong[Chapter 1:] New Figures 1.3.9 and 1.3.10 showing direction fields that illustrate failure of existence and uniqueness of solutions (page 24); new Problems 34 and 35 showing that small changes in initial conditions can make big differences in results, but big changes in initial conditions may sometimes make only small differences in results (page 30); new Remarks 1 and 2 clarifying the concept of implicit solutions (page 35); new Remark clarifying the meaning of homogeneity for first-order equations (page 61); additional details inserted in the derivation of the rocket propulsion equation (page 95), and new Problem 5 inserted to investigate the liftoff pause of a rocket on the launch pad sometimes observed before blastoff (page 97).]
+
+#para[#strong[Chapter 2:] New explanation of signs and directions of internal forces in mass-spring systems (page 101); new introduction of differential operators and clarification of the algebra of polynomial operators (page 127); new introduction and illustration of polar exponential forms of complex numbers (page 132); fuller explanation of method of undetermined coefficients in Examples 1 and 3 (page 149–150); new Remarks 1 and 2 introducing “shooting”]
